@@ -3,7 +3,7 @@ title: Privacy policy
 description: How symetric handles your data.
 ---
 
-**Last updated:** 3 November 2026
+**Last updated:** 2 December 2026\
 **Version:** 1.0
 
 ## Summary of key points
@@ -257,7 +257,8 @@ The current version is always available in the app and at [symetric.app/privacy]
 
 For any privacy question or request:
 
-**SCK Digital**
+**SCK Digital** (ABN 79 120 082 906)\
+435 Nepean Highway, Frankston VIC 3199\
 Email: [privacy@symetric.app](mailto:privacy@symetric.app)
 
 If you'd like to make a complaint about how we've handled your information, contact us first and we'll respond within 30 days. If you're not satisfied with our response, you can complain to:

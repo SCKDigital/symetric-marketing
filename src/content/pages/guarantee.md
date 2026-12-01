@@ -1,7 +1,7 @@
 ---
 title: "The 28-day guarantee"
 description: "How symetric's 28-day, no-questions-asked refund guarantee works."
-label: "AU$9.99, backed by a real guarantee"
+label: "AU$9.99 at launch, backed by a real guarantee"
 ---
 
 **The promise:** track twice a day for 28 days. If symetric hasn&rsquo;t been useful, you get a full refund. No questions asked.

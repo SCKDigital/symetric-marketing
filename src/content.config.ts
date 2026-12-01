@@ -47,7 +47,9 @@ const home = defineCollection({
     price: z.object({
       heading: z.string(),
       text: z.string(),
+      offer: z.string().optional(),
       amount: z.string(),
+      later: z.string().optional(),
       terms: z.string(),
       included: z.array(z.string()),
     }),

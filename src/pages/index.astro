@@ -187,8 +187,10 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
           <p class="muted" style="margin-top:14px;font-size:18px" set:html={inline(c.price.text)} />
         </div>
         <div class="card price" style="padding:40px;border-radius:28px">
+          {c.price.offer && <p class="offer">{c.price.offer}</p>}
           <p class="amt">{c.price.amount}</p>
           <p class="muted" style="margin-top:6px">{c.price.terms}</p>
+          {c.price.later && <p class="later">{c.price.later}</p>}
           <ul>
             {c.price.included.map((item) => (
               <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{item}</li>

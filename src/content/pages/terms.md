@@ -3,7 +3,7 @@ title: Terms of use
 description: Terms of use for symetric.
 ---
 
-**Last updated:** 3 November 2026
+**Last updated:** 2 December 2026\
 **Version:** 1.0
 
 ## Summary of key points
@@ -15,7 +15,7 @@ This summary gives you the highlights. We recommend reading the whole document, 
 * **Not medical advice:** symetric doesn't diagnose, treat, monitor you, or replace a qualified health professional, this is the single most important thing in this document. [Read more](#5-symetric-is-not-medical-advice)
 * **In a crisis:** symetric isn't a monitoring or emergency service. Call Lifeline (13 11 14) or 000. [Read more](#6-if-you-need-urgent-help)
 * **Your entries stay yours:** We only get the limited licence needed to run the app for you, never to sell, advertise with, or train AI on your data. [Read more](#8-your-information-and-your-entries)
-* **Cost:** AU$9.99 once. No subscription, no ads, no in-app purchases. [Read more](#9-fees)
+* **Cost:** AU$9.99 once at launch (until 31 March 2027), then AU$19.99 for new purchases. No subscription, no ads, no in-app purchases. [Read more](#9-fees)
 * **Ending things:** You can close your account and delete your data at any time; we can only suspend or close yours for serious breach, legal reasons, or discontinuing the app, normally with notice. [Read more](#11-suspending-or-closing-your-account)
 * **Your legal rights:** Nothing here overrides guarantees you have under the Australian Consumer Law. [Read more](#14-your-rights-under-the-australian-consumer-law)
 
@@ -112,9 +112,11 @@ You are responsible for what you do with reports you generate. Once you share a 
 
 ## 9. Fees
 
-<p class="in-short">In short: AU$9.99 once, no subscription. Covered by the 28-day guarantee. If paid add-ons come later, you'll get advance notice and your existing features won't be paywalled.</p>
+<p class="in-short">In short: AU$9.99 once at launch, AU$19.99 from 1 April 2027 for new purchases. No subscription. Covered by the 28-day guarantee. If paid add-ons come later, you'll get advance notice and your existing features won't be paywalled.</p>
 
-symetric is a one-off purchase of AU$9.99. There is no subscription and no recurring charge. This purchase is covered by the [28-day guarantee](/guarantee).
+symetric is a one-off purchase. There is no subscription and no recurring charge.
+
+The launch price is AU$9.99 for purchases made on or before 31 March 2027. From 1 April 2027 the price for new purchases is AU$19.99. If you bought at the launch price, you are not charged again and you keep everything you paid for. This purchase is covered by the [28-day guarantee](/guarantee).
 
 Your purchase is made and billed through the Apple App Store or Google Play under their terms, and you would manage any refund request through us as described in the guarantee, or through your App Store or Google Play account settings.
 
@@ -207,6 +209,7 @@ These terms are governed by the laws of Victoria, Australia, and the courts of V
 
 <p class="in-short">In short: Support and privacy contact details.</p>
 
-**SCK Digital**
-Support: [support@symetric.app](mailto:support@symetric.app)
+**SCK Digital** (ABN 79 120 082 906)\
+435 Nepean Highway, Frankston VIC 3199\
+Support: [support@symetric.app](mailto:support@symetric.app)\
 Privacy: [privacy@symetric.app](mailto:privacy@symetric.app)

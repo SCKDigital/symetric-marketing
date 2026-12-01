@@ -8,7 +8,7 @@ hero:
   reportLabel: Read the sample report
   trust:
     - No streaks. Miss a day and nothing breaks.
-    - 'AU$9.99 once, no subscription'
+    - 'AU$9.99 launch price, once. No subscription'
     - iOS and Android
 insights:
   - label: What moves with what
@@ -66,8 +66,10 @@ data:
   linkText: Read exactly where your data goes
 price:
   heading: Less than one month of most trackers. Once.
-  text: 'Australia only for now. Track twice a day for 28 days, and if it’s no use to you, [get a full refund](/guarantee) with no questions asked.'
+  text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. Bought at launch? Nothing changes for you. Australia only for now. Track twice a day for 28 days, and if it’s no use to you, [get a full refund](/guarantee) with no questions asked.'
+  offer: Launch offer · until 31 March 2027
   amount: AU$9.99
+  later: 'AU$19.99 from 1 April 2027'
   terms: once · no subscription · no ads · no in-app purchases
   included:
     - 'Mind and sleep check-ins, with optional body tracking'

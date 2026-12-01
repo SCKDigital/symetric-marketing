@@ -12,7 +12,7 @@
 
 **Product type:** Consumer mobile app, Android and iOS.
 
-**Business model:** One-off payment, AU$9.99. No subscription, no ads, no in-app purchases. Backed by a 28-day guarantee: track twice a day for 28 days, and if there's no use in it, a no-questions-asked refund.
+**Business model:** One-off payment. Launch price AU$9.99 until 31 March 2027, then AU$19.99 for new buyers (launch buyers are never charged again). No subscription, no ads, no in-app purchases. Backed by a 28-day guarantee: track twice a day for 28 days, and if there's no use in it, a no-questions-asked refund.
 
 **Launch geography:** Australia only at launch. Both platforms (Android and iOS) are ready; the restriction is geographic, not platform-based. International visitors are directed to a waitlist for the international launch, not turned away silently.
 
