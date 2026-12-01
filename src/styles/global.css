@@ -139,6 +139,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   cursor: pointer;
 }
 .theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .theme-label { display: none; }
+/* On a phone a fixed button sits on top of the page as you scroll, so the
+   toggle becomes the last row of the menu instead. */
+@media (max-width: 900px) {
+  .theme-toggle {
+    position: static;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 2px;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    border-radius: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+  }
+  .theme-toggle .theme-label { display: inline; }
+}
 .theme-toggle .icon-moon { display: none; }
 [data-theme="light"] .theme-toggle .icon-sun { display: none; }
 [data-theme="light"] .theme-toggle .icon-moon { display: block; }
@@ -240,6 +261,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .swipe::-webkit-scrollbar { display: none; }
   .swipe > * { flex: 0 0 82%; scroll-snap-align: center; }
   .grid-3:not(.swipe), .grid-4:not(.swipe) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* One column, every card visible: for content nobody should have to swipe to find. */
+  .grid-3.stack, .grid-4.stack { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- homepage: hero ---------- */
@@ -260,23 +283,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   padding: 9px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
 }
-.phone img { width: 100%; height: auto; border-radius: 38px; }
-.phone-cta {
-  position: absolute;
-  inset: 9px;
-  border-radius: 38px;
-  background: rgba(10, 12, 18, .72);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 28px;
-  text-align: center;
-}
-.phone-cta .btn { min-height: 52px; font-size: 16px; padding: 15px 24px; border-radius: 14px; background: #E7E2D9; color: #0A0C12; }
-.phone-cta p { font-size: 13px; color: #B0B8C8; max-width: 240px; line-height: 1.5; }
-/* The live demo, laid over the poster once started (see index.astro). */
+/* The recorded check-in, at full brightness: the product, shown working. */
+.phone-screen { display: block; width: 100%; height: auto; border-radius: 38px; background: #0A0C12; }
+/* Says it's sample data, and what the live demo costs to open. */
+.stage-note { max-width: 30em; margin: 18px auto 0; font-size: 13px; line-height: 1.5; color: var(--mute); }
+/* The live demo, laid over the video once started (see index.astro). */
 .phone-app {
   position: absolute;
   top: 9px;
@@ -286,7 +297,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   transform-origin: top left;
   background: #0A0C12;
 }
-.phone.is-live .phone-cta { display: none; }
 .float {
   position: absolute;
   width: 260px;
@@ -326,19 +336,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .hero { padding-top: 28px; }
   .stage { margin-top: 36px; }
   .phone { width: 280px; border-radius: 40px; }
-  .phone img, .phone-cta { border-radius: 32px; }
+  .phone-screen { border-radius: 32px; }
   .float { display: none; }
-}
-
-/* ---------- homepage: facts ---------- */
-.facts { margin-top: 72px; }
-.fact { display: flex; gap: 12px; align-items: flex-start; padding: 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--rule); }
-.fact svg { flex-shrink: 0; margin-top: 2px; color: var(--acc, var(--brand)); }
-.fact p { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
-.fact b { display: block; font-size: 15px; color: var(--ink); }
-@media (max-width: 900px) {
-  .facts { margin-top: 48px; }
-  .fact { flex-direction: column; gap: 8px; padding: 14px; }
+  /* One finding stays on a phone: the second card (the body one, dizziness
+     by time of day), under the phone, so a phone visitor doesn't see a
+     mind-only hero. */
+  .stage { flex-direction: column; align-items: center; }
+  .float-2 { display: block; position: static; order: 1; width: auto; max-width: 298px; margin-top: 16px; animation: none; }
 }
 
 /* ---------- homepage: report panel ---------- */
@@ -372,6 +376,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
    the finished picture, which is what shows without JS. The script in
    index.astro adds .is-live and then the classes below as the page scrolls:
    .on per dot, then .has-baseline, .has-pattern and .has-appointment. */
+/* Who it's for: centred on wide screens; on a phone eight centred lines are
+   hard to read, so the section reads left-aligned there. */
+.who { text-align: center; }
+.who-text { font-size: 20px; line-height: 1.5; max-width: 34em; margin: 20px auto 0; }
+@media (max-width: 900px) {
+  .who { text-align: left; }
+  .who-text { font-size: 18px; }
+}
 .record { margin-top: 48px; text-align: left; }
 .record-chart { padding: 28px 28px 20px; }
 .record-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
@@ -399,7 +411,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .axis span { flex: 1; }
 
 .record-stages { margin-top: 16px; }
-.week { font: inherit; color: var(--ink); text-align: left; transition: opacity .3s var(--ease-out), border-color .3s var(--ease-out); }
+.week { display: flex; flex-direction: column; justify-content: flex-start; font: inherit; color: var(--ink); text-align: left; transition: opacity .3s var(--ease-out), border-color .3s var(--ease-out); }
 .week small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
 .week b { display: block; font-size: 18px; margin: 8px 0 6px; }
 .week span { display: block; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
@@ -410,7 +422,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .record.is-live:not(.has-pattern) .pt { background: var(--ink-2); }
 .record.is-live:not(.has-appointment) .appt { opacity: 0; }
 .record.is-live .week { cursor: pointer; }
-.record.is-live .week:not(.is-on) { opacity: .55; }
+.record.is-live .week:not(.is-on) { opacity: .72; }
 .record.is-live .week.is-on { border-color: var(--ink-2); }
 @media (max-width: 900px) {
   .record { margin-top: 32px; }
@@ -426,7 +438,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* ---------- pricing ---------- */
 .price .offer { display: inline-block; margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--ink); background: color-mix(in srgb, var(--acc, var(--brand)) 22%, transparent); }
 .price .later { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
-.price .amt { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.price .amt { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
 .price ul { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
 .price li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: var(--ink-2); }
 .price li svg { flex-shrink: 0; margin-top: 3px; color: var(--acc, var(--brand)); }

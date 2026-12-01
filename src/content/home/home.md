@@ -8,21 +8,22 @@ hero:
   reportLabel: Read the sample report
   trust:
     - No streaks. Miss a day and nothing breaks.
+    - No AI reads your entries
     - 'AU$9.99 launch price, once. No subscription'
     - iOS and Android
 insights:
   - label: What moves with what
     text: Your **gut** and your ==anxiety== tend to rise and fall together.
     colour: anxiety
-  - label: Day of the week
-    text: '==Sensory overwhelm== averages 5.3 on Wednesdays, against 3.5 on other days.'
-    colour: sensory
+  - label: Time of day
+    text: 'Your **dizziness** tends to be worse first thing than by evening: true on 58 of 59 days.'
+    colour: energy
   - label: What follows a poor night
     text: 'Next day, ==concentration== runs 2.9 points lower and **energy** 2.2 lower.'
     colour: concentration
 demo:
   buttonLabel: Start the demo
-  note: 'About 3 MB. Sample data, nothing you type leaves this page, and a reload starts it fresh.'
+  note: 'A real check-in, recorded in the app on sample data. The live demo is about 3 MB, and nothing you type in it leaves the page.'
 facts:
   - title: Worked out on your phone
     text: Patterns are calculated on-device.
@@ -59,20 +60,20 @@ data:
   cards:
     - title: Stored in your own encrypted account
       text: No other user and no unauthenticated request can reach it. That’s how it survives a lost phone.
-    - title: 'Named staff, and every access logged'
-      text: 'For support, technical or security reasons only. Most apps leave this part out.'
+    - title: Who can open your entries
+      text: 'Only named staff, and only to answer a support request, fix a fault or keep the service secure. Every access is logged. Your entries are never sold, and there are no ads or data partners.'
     - title: 'Take it or delete it, any time'
       text: 'Export as CSV or JSON, delete a date range, or lock the app with a PIN.'
   linkText: Read exactly where your data goes
 price:
-  heading: Less than one month of most trackers. Once.
-  text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. Bought at launch? Nothing changes for you. Australia only for now. Track twice a day for 28 days, and if it’s no use to you, [get a full refund](/guarantee) with no questions asked.'
+  heading: One-off payment. No subscription, no ads.
+  text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. Bought at launch? Nothing changes for you. Australia only for now. The guarantee: check in at least twice a day on any 28 of your first 60 days, so a bad week doesn’t cost you the refund, and a one-tap check-in in comfort mode counts. If it’s no use to you, [get a full refund](/guarantee) with no questions asked.'
   offer: Launch offer · until 31 March 2027
   amount: AU$9.99
   later: 'AU$19.99 from 1 April 2027'
-  terms: once · no subscription · no ads · no in-app purchases
+  terms: Every feature, from day one. No in-app purchases, nothing locked.
   included:
-    - 'Mind and sleep check-ins, with optional body tracking'
+    - 'Mind and sleep check-ins, plus fatigue, pain and dizziness if your body is part of it'
     - 'Comfort mode for bad days, with a one-tap entry'
     - 'Insights from your own baseline, worked out on your phone'
     - 'The full report, as often as you need it'
@@ -95,7 +96,7 @@ founder:
 closing:
   heading: Next time someone asks how you’ve been.
   getLabel: Get the app
-  demoLabel: Try the demo again
+  demoLabel: Read the sample report
   waitlistLabel: Not in Australia yet?
   waitlistButton: Join the waitlist
 ---

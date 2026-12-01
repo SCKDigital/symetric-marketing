@@ -27,12 +27,6 @@ const DEMO_URL = "https://symetric-demo.vercel.app";
 const icon = (d: string) =>
   `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const pick = (list: string[], i: number) => list[i % list.length];
-const factIcons = [
-  icon('<rect x="6" y="2" width="12" height="20" rx="3"></rect><path d="M11 18h2"></path>'),
-  icon('<circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path>'),
-  icon('<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path>'),
-  icon('<path d="M4 12a8 8 0 1 0 2.3-5.7L4 4v5h5"></path>'),
-];
 const dataIcons = [
   icon('<rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path>'),
   icon('<circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path>'),
@@ -63,7 +57,10 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
       <h1 id="hero-h">{c.hero.heading}</h1>
       <p class="lede" set:html={inline(c.hero.lede)} />
       <div class="cta-row">
-        <a class="btn btn-primary" href="#demo">{c.hero.tryLabel}</a>
+        <!-- The one control that starts the live demo. On a wide screen the
+             script below opens it inside the hero phone; on a narrow one, or
+             without JS, the link opens the full-screen demo page. -->
+        <a class="btn btn-primary" href={`${DEMO_URL}/demo?start`} data-demo-start>{c.hero.tryLabel}</a>
         <a class="btn btn-ghost" href="#report">{c.hero.reportLabel}</a>
       </div>
       <div class="trust">
@@ -77,31 +74,27 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
             <p set:html={inline(f.text)} />
           </div>
         ))}
+        <!-- A real check-in, recorded in the web demo and rendered by
+             symetric-native/scripts/data-film (the HeroLoop composition) to
+             public/hero/. No autoplay attribute: the script starts it, unless
+             the visitor has asked for reduced motion, so without JS or with
+             reduced motion the poster shows at full brightness. The poster is
+             frame 160 (the sliders mid check-in, not the near-empty opening),
+             and playback starts from that moment, data-start, so it doesn't
+             jump back; the opening only shows when the loop comes round. -->
         <div class="phone">
-          <img src="/demo-poster.webp" alt="The Symetric Today screen: sleep logged, the next mind check-in at 2:40 pm, and the body check-in opening at 6 pm." width="600" height="1365" />
-          <div class="phone-cta">
-            <!-- On a wide screen the script below swaps the poster for the app
-                 in this phone. On a narrow one, or without JS, the link opens
-                 the full-screen demo page instead. -->
-            <a class="btn" href={`${DEMO_URL}/demo?start`} data-demo-start>
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>
-              {c.demo.buttonLabel}
-            </a>
-            <p>{c.demo.note}</p>
-          </div>
+          <video class="phone-screen" data-start="5.33" muted loop playsinline preload="metadata" poster="/hero/check-in.jpg" width="624" height="1350" aria-label="A mind check-in in the Symetric app, on sample data: Log now, three sliders moved, Done, and back to Today.">
+            <source src="/hero/check-in.mp4" type="video/mp4" />
+          </video>
         </div>
       </div>
+      <p class="stage-note">{c.demo.note}</p>
     </section>
 
-    <!-- ============ FACTS ============ -->
-    <section class="facts grid-4" aria-label="At a glance">
-      {c.facts.map((f, i) => (
-        <div class="fact">
-          <Fragment set:html={pick(factIcons, i)} />
-          <p><b>{f.title}</b>{f.text}</p>
-        </div>
-      ))}
-    </section>
+    <!-- The at-a-glance facts grid was cut on 2026-12-02: every line repeated
+         the hero bullets, the data cards or the price card. "No AI reads your
+         entries" moved into the hero bullets. Its words are still in home.md
+         (facts) so the CMS schema didn't have to change. -->
 
     <!-- ============ SAMPLE REPORT ============ -->
     <section class="panel" id="report" aria-labelledby="report-h" style="margin-top:96px">
@@ -125,10 +118,10 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
   </div>
 
   <!-- ============ WHO IT'S FOR, and the first six weeks ============ -->
-  <section class="band" style="text-align:center" aria-labelledby="who-h">
+  <section class="band who" aria-labelledby="who-h">
     <div class="shell">
       <h2 id="who-h" style="max-width:16em;margin:0 auto">{c.who.heading}</h2>
-      <p class="muted" style="font-size:20px;line-height:1.5;max-width:34em;margin:20px auto 0" set:html={inline(c.who.text)} />
+      <p class="muted who-text" set:html={inline(c.who.text)} />
 
       <!-- Aisha's first 42 days of one domain. Without JS (or before it runs)
            this is the finished picture; the script at the bottom of the page
@@ -152,7 +145,9 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
             {weekLabels.map((w) => <span>{w}</span>)}
           </div>
         </div>
-        <div class="grid-4 swipe record-stages">
+        <!-- Two by two on phones, never a swipe row: the highlighted card was
+             the one hidden off-screen. -->
+        <div class="grid-4 record-stages">
           {c.who.weeks.map((w, i) => (
             <button type="button" class="card week" data-stage={i}>
               <small>{w.when}</small>
@@ -171,7 +166,9 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
     <!-- ============ YOUR DATA ============ -->
     <section class="panel" id="data" aria-labelledby="data-h" style="margin-top:96px">
       <h2 id="data-h" style="max-width:18em;margin-top:0">{c.data.heading}</h2>
-      <div class="grid-3 swipe" style="margin-top:32px">
+      <!-- Stacked on phones, not a swipe row: the privacy answers are what a
+           wary visitor came for, so none of them may hide behind a swipe. -->
+      <div class="grid-3 stack" style="margin-top:32px">
         {c.data.cards.map((d, i) => (
           <div class="card"><span class="iconwrap" set:html={pick(dataIcons, i)} /><h3 style="font-size:18px">{d.title}</h3><p set:html={inline(d.text)} /></div>
         ))}
@@ -219,7 +216,7 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
 
     <!-- ============ WHO BUILT IT ============ -->
     <section class="sec" aria-labelledby="founder-h">
-      <div class="card" style="padding:44px;border-radius:28px;max-width:860px">
+      <div class="card" style="padding:44px;border-radius:28px;max-width:860px;margin:0 auto">
         <h2 id="founder-h" style="margin-top:0">{c.founder.heading}</h2>
         <p class="muted" style="margin-top:16px;font-size:18px" set:html={inline(c.founder.text)} />
         <p style="margin-top:18px;font-weight:600"><a href="/about">{c.founder.linkText}</a></p>
@@ -231,7 +228,7 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
       <h2 id="close-h" style="margin-top:0">{c.closing.heading}</h2>
       <div class="cta-row">
         <a class="btn btn-primary" href="#get">{c.closing.getLabel}</a>
-        <a class="btn btn-ghost" href="#demo">{c.closing.demoLabel}</a>
+        <a class="btn btn-ghost" href="/symetric-sample-report.pdf">{c.closing.demoLabel}</a>
       </div>
       <p class="waitlist-label">{c.closing.waitlistLabel}</p>
       <!-- Posts to the app backend's site-forms function (symetric-native repo, supabase/functions/site-forms),
@@ -254,12 +251,43 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
   // keeps the poster's size, so nothing on the page moves.
   const APP_WIDTH = 390;
   const start = document.querySelector<HTMLAnchorElement>("[data-demo-start]");
-  const phone = start?.closest<HTMLElement>(".phone");
-  const poster = phone?.querySelector("img");
+  const phone = document.querySelector<HTMLElement>(".phone");
+  const poster = phone?.querySelector("video");
+
+  // The recorded check-in plays only while it's on screen, and never for a
+  // visitor who has asked for reduced motion (they keep the still poster).
+  if (poster && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let begun = false;
+    new IntersectionObserver(([entry]) => {
+      if (phone?.classList.contains("is-live")) return;
+      if (entry.isIntersecting) {
+        // First play starts where the poster is, so the screen doesn't jump.
+        if (!begun) poster.currentTime = Number(poster.dataset.start) || 0;
+        begun = true;
+        poster.play().catch(() => {});
+      }
+      else poster.pause();
+    }, { threshold: 0.25 }).observe(poster);
+  }
+
+  // The header's "Try the demo" does the same as the hero's on this page.
+  const navTry = document.querySelector<HTMLAnchorElement>(".nav-cta");
+  if (start && navTry) {
+    navTry.href = start.href;
+    navTry.addEventListener("click", (e) => {
+      e.preventDefault();
+      start.click();
+    });
+  }
 
   start?.addEventListener("click", (e) => {
     if (!phone || !poster || window.innerWidth < 600) return;
     e.preventDefault();
+    if (phone.classList.contains("is-live")) {
+      phone.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    poster.pause();
     const frame = document.createElement("iframe");
     frame.className = "phone-app";
     frame.title = "Symetric demo";
@@ -274,7 +302,7 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
     new ResizeObserver(fit).observe(poster);
     phone.append(frame);
     phone.classList.add("is-live");
-    // The button sits mid-phone, so the tab bar can be below the fold.
+    // The button is above the phone, so bring the whole phone into view.
     phone.scrollIntoView({ block: "center", behavior: "smooth" });
     frame.addEventListener("load", () => frame.focus(), { once: true });
   });
