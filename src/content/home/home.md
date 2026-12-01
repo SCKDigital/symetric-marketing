@@ -35,7 +35,7 @@ facts:
     text: No use in it? Full refund.
 report:
   heading: The report your clinician actually gets.
-  text: '**See it before you install it.** Built by the app from Aisha’s 90 days of sample check-ins, in both versions you can choose: a five-page summary, or the full report with every entry. Every pattern in them was found by the same code that runs on your phone.'
+  text: '**See it before you install it.** Built by the app from Aisha’s 90 days of sample check-ins, in both versions you can choose: a five-page summary, or the full report with every entry. Every pattern in them was found the way the app finds yours.'
   buttonLabel: Open the sample report
   fine: 'PDF · 20 pages · or the [5-page basic report](/symetric-sample-report-basic.pdf) · no email, no sign-up · [for clinicians](/for-clinicians)'
 who:
@@ -47,16 +47,16 @@ who:
       rest: 'Nothing to read yet, and nothing’s wrong.'
     - when: Week 3
       lead: It knows your baseline
-      rest: 'Normal for you, not a population average.'
+      rest: Worked out from your own check-ins.
     - when: Week 6
       lead: First patterns
       rest: Each one says how much data it rests on.
     - when: Next appointment
       lead: You have a record
       rest: Something solid to hand across the desk.
-  linkText: What the first six weeks are actually like
+  linkText: What the first six weeks are like
 data:
-  heading: 'The honest version, not the marketing one.'
+  heading: Where your entries go.
   cards:
     - title: Stored in your own encrypted account
       text: No other user and no unauthenticated request can reach it. That’s how it survives a lost phone.
@@ -64,10 +64,10 @@ data:
       text: 'Only named staff, and only to answer a support request, fix a fault or keep the service secure. Every access is logged. Your entries are never sold, and there are no ads or data partners.'
     - title: 'Take it or delete it, any time'
       text: 'Export as CSV or JSON, delete a date range, or lock the app with a PIN.'
-  linkText: Read exactly where your data goes
+  linkText: The full details
 price:
   heading: One-off payment. No subscription, no ads.
-  text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. Bought at launch? Nothing changes for you. Australia only for now. The guarantee: check in at least twice a day on any 28 of your first 60 days, so a bad week doesn’t cost you the refund, and a one-tap check-in in comfort mode counts. If it’s no use to you, [get a full refund](/guarantee) with no questions asked.'
+  text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. If you buy at launch, you keep that price. Australia only for now. The guarantee: check in at least twice a day on any 28 of your first 60 days. A one-tap check-in on a bad day counts. If it’s no use to you, [get a full refund](/guarantee), no questions asked.'
   offer: Launch offer · until 31 March 2027
   amount: AU$9.99
   later: 'AU$19.99 from 1 April 2027'
@@ -91,7 +91,7 @@ faq:
       a: Not yet. Join the waitlist at the bottom of the page and you will hear when that changes.
 founder:
   heading: 'One person, with the same problem.'
-  text: 'Symetric started in February 2026, built by someone who kept walking out of appointments unable to explain what was going on. It isn’t a company, there’s no funding, and it’s been used every day since.'
+  text: '“I knew there was more going on with me than just anxiety, but my symptoms felt too vague to describe in a fifteen-minute appointment. So in February 2026 I built the app I needed, and I’ve used it every day since.” There’s no company or funding behind it.'
   linkText: 'The full story, including what happens if it ever shuts down'
 closing:
   heading: Next time someone asks how you’ve been.
