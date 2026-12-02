@@ -3,6 +3,7 @@ import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { inline } from "../lib/inline";
 import six from "../data/first-six-weeks.json";
+import { DEMO_URL } from "../lib/demo";
 
 // The words are in src/content/home/home.md (edited in Tina). Layout and icons
 // stay here, so an edit can't break the design.
@@ -20,9 +21,6 @@ const entry = await getEntry("home", "home");
 if (!entry) throw new Error("src/content/home/home.md is missing");
 const c = entry.data;
 
-// The demo is symetric-native built for web (its docs/web-demo.md), deployed
-// as its own Vercel project. Change this if it moves to a custom domain.
-const DEMO_URL = "https://symetric-demo.vercel.app";
 
 const icon = (d: string) =>
   `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -59,8 +57,9 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
       <div class="cta-row">
         <!-- The one control that starts the live demo. On a wide screen the
              script below opens it inside the hero phone; on a narrow one, or
-             without JS, the link opens the full-screen demo page. -->
-        <a class="btn btn-primary" href={`${DEMO_URL}/demo?start`} data-demo-start>{c.hero.tryLabel}</a>
+             without JS, the link goes to /demo, which keeps the visitor on
+             this site with a way back and a next step. -->
+        <a class="btn btn-primary" href="/demo" data-demo-start data-demo-app={DEMO_URL}>{c.hero.tryLabel}</a>
         <a class="btn btn-ghost" href="#report">{c.hero.reportLabel}</a>
       </div>
       <div class="trust">
@@ -291,7 +290,7 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
     const frame = document.createElement("iframe");
     frame.className = "phone-app";
     frame.title = "Symetric demo";
-    frame.src = new URL("/", start.href).href;
+    frame.src = `${start.dataset.demoApp}/`;
     const fit = () => {
       const scale = poster.clientWidth / APP_WIDTH;
       frame.style.width = `${APP_WIDTH}px`;

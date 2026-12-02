@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { DEMO_URL } from "../lib/demo";
+
+// The live demo, on this site. The homepage hero opens it inside its phone on
+// a wide screen; phones, the header button on every other page, and anyone
+// sharing a link land here instead. Before this page they were sent to the
+// demo's own vercel.app address: another domain, with no way back and no next
+// step.
+//
+// The embed is the demo's /demo page (symetric-native public/demo.html). It
+// brings its own start screen, so the ~3.7 MB app only loads after a tap, its
+// own phone frame once the frame is wider than 520px, and a Reset bar.
+// Without ?start, so that start screen shows.
+//
+// The three steps follow docs/web-demo.md's walkthrough in symetric-native:
+// a check-in due on Today, Insights led by the morning dizziness finding,
+// Prepare with the appointment and Aisha's two questions. If the demo
+// changes what it opens on, change them here too.
+const title = "Try the demo: symetric";
+const description = "Try the Symetric app in your browser, on 90 days of sample check-ins. Nothing you type leaves the page.";
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="shell">
+    <section class="demo-page" aria-labelledby="demo-h">
+      <div class="demo-intro">
+        <h1 id="demo-h">Try it on Aisha’s sample data.</h1>
+        <p class="lede">This is the real app, running in your browser on 90 days of sample check-ins. Aisha isn’t a real person. Nothing you type leaves the page, and Reset starts it fresh.</p>
+        <p class="fine">The app is about 3 MB and only loads when you tap Try the app.</p>
+      </div>
+
+      <div class="demo-frame">
+        <iframe src={`${DEMO_URL}/demo`} title="The Symetric app, running on sample data" loading="lazy" allow="clipboard-write"></iframe>
+      </div>
+
+      <div class="demo-guide">
+        <h2>Three things to look at</h2>
+        <ol class="demo-steps">
+          <li><b>Log the check-in that’s due.</b> Move a slider or two and save. That’s all a check-in asks.</li>
+          <li><b>Open Insights.</b> It leads with her morning dizziness, found in her own check-ins.</li>
+          <li><b>Open Prepare.</b> Her next appointment, and the two questions she wants to ask.</li>
+        </ol>
+
+        <div class="demo-next">
+          <h2>Then see what she hands her clinician.</h2>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/symetric-sample-report.pdf">Read the sample report</a>
+            <a class="btn btn-ghost" href="/#get">Get the app</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Wide: words on the left, the phone on the right. The frame column is at
+     least 540px so the demo draws its own phone frame (it does above 520px). */
+  .demo-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 560px;
+    grid-template-areas: "intro frame" "guide frame";
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    padding: 56px 0 96px;
+  }
+  .demo-intro { grid-area: intro; }
+  .demo-frame { grid-area: frame; }
+  .demo-guide { grid-area: guide; }
+  .demo-intro h1 { font-size: clamp(34px, 4.6vw, 54px); margin: 0; }
+  .demo-intro .fine { margin-top: 14px; }
+  .demo-frame iframe {
+    display: block;
+    width: 100%;
+    height: 900px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--band);
+  }
+  .demo-guide h2 { font-size: 22px; margin-top: 40px; }
+  .demo-steps { margin: 16px 0 0; padding-left: 1.3em; display: grid; gap: 14px; color: var(--ink-2); font-size: 17px; line-height: 1.5; }
+  .demo-steps b { color: var(--ink); }
+  .demo-next { margin-top: 8px; }
+
+  /* Phone: a short intro, then the app nearly full height, under the site
+     header so there's always a way back, then the guide and the next step. */
+  @media (max-width: 900px) {
+    .demo-page {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "intro" "frame" "guide";
+      grid-template-rows: auto;
+      padding: 28px 0 64px;
+    }
+    .demo-frame { margin: 24px -20px 0; }
+    .demo-frame iframe { height: calc(100svh - 96px); min-height: 560px; border-radius: 0; }
+  }
+</style>
