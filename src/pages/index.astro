@@ -87,7 +87,12 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
           </video>
         </div>
       </div>
-      <p class="stage-note">{c.demo.note}</p>
+      <p class="stage-note" data-stage-note>{c.demo.note}</p>
+      <!-- Replaces the note above once the live demo is in the phone (the
+           note describes the recording, which is gone by then). /demo has
+           what this in-place version doesn't: Reset, a short guide, and what
+           to do next. -->
+      <p class="stage-note" data-live-note hidden><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
     </section>
 
     <!-- The at-a-glance facts grid was cut on 2026-12-02: every line repeated
@@ -301,6 +306,8 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
     new ResizeObserver(fit).observe(poster);
     phone.append(frame);
     phone.classList.add("is-live");
+    document.querySelector<HTMLElement>("[data-stage-note]")?.setAttribute("hidden", "");
+    document.querySelector<HTMLElement>("[data-live-note]")?.removeAttribute("hidden");
     // The button is above the phone, so bring the whole phone into view.
     phone.scrollIntoView({ block: "center", behavior: "smooth" });
     frame.addEventListener("load", () => frame.focus(), { once: true });
