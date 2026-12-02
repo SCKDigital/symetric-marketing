@@ -24,7 +24,16 @@ core:
   mindText: Short check-ins through the day, three by default, inside hours you set. **Because by 9pm, you’ve forgotten what 11am felt like.** Pick 2 of the 8 or all of them, and change them whenever you like.
   sleepTitle: Sleep
   sleepText: "Once a day: how you slept, and how many hours if you want to add that. It sits apart from the 8. **Skip it on the days you need to. Nothing breaks.**"
-  quiet: Most trackers make you choose between covering everything and being easy enough to keep using. **You choose what matters once, in under a minute, and every check-in after that stays short**, however many things you track.
+  dayTitle: Around a working day
+  dayText: "In a meeting when one’s due? Snooze it for five minutes, or move it to later. Missed it entirely? It waits on Today as “from earlier today”. Something happen between check-ins? Add one whenever you like. **Do not disturb has its own hours**, and reminders only ever say a check-in is ready."
+  eventsTitle: What was going on
+  eventsText: "Add a dose change, a new therapist or a house move as a dated event. It sits on the same timeline as your check-ins, so **when something shifts, you and your clinician can see what else was happening that week**. Notes you write show up next to the patterns they belong to."
+  events:
+    - Medication, dose up or down
+    - Therapy or an appointment
+    - A life event
+    - Day 1, if you track your cycle
+  quiet: Most trackers make you choose between covering everything and being easy enough to keep using. **You choose what matters once, and every check-in after that stays short**, however many things you track.
 body:
   eyebrow: Optional
   heading: Your body, if it’s part of the picture.
@@ -36,9 +45,9 @@ body:
     - when: Mornings, if you want
       title: Up to four, first thing
       text: Choose up to four to answer when you wake, so you can see how your mornings and evenings differ.
-    - when: When it happens
-      title: Log the moment
-      text: Tap an event as it happens, so it’s on the record with the time it started, not pieced together later.
+    - when: The same evening
+      title: Anything happen today?
+      text: Tick off anything that happened that day, like a joint going out or nearly fainting, so it’s on the record against that date, not pieced together at the appointment.
   domainsHeading: What you can rate
   domains:
     - name: Fatigue across the day
@@ -60,7 +69,7 @@ body:
     - name: End-of-day exhaustion
       detail: Right now, this evening, at the end of it.
       always: true
-  eventsHeading: What you can log as it happens
+  eventsHeading: What you can log for the day
   events:
     - A joint went out
     - Nearly fainted, or did

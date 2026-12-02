@@ -102,13 +102,13 @@ This section is stated as plainly in the product as it is here.
 
 ## 7. Where the computation runs, and how data is handled
 
-All calculation described above happens on the patient's device. No data is sent to a language model or to any third party for interpretation.
+Pattern detection and the report itself run on the patient's device. The one exception is the personal baseline, which a scheduled database job recalculates weekly from the patient's own entries; nothing else is computed server side. No data is sent to a language model or to any third party for interpretation.
 
 Entries are stored in an encrypted, per account database, access isolated so that no other user and no unauthenticated request can reach them. Nothing is sold, shared or used for advertising.
 
 This is not a trivial commitment in context. A cross sectional analysis of 20,991 mHealth apps found that 88% contained code capable of collecting user data, with the majority of collection operations routing to third parties, and fewer than half of observed data transmissions matching the app's own stated privacy policy [26]. In women's health apps specifically, a scoping review found that only 70% displayed a privacy policy at all and 13% began collecting data before obtaining consent [27]. Clinicians assessing whether to recommend any symptom tracking tool should treat data handling as a first order question rather than a footnote.
 
-Check ins also carry an edit history, so a revised entry remains distinguishable from the original. This matters for anyone reading the record as evidence.
+Check ins and sleep entries also record whether they were edited, how many times, and when the last edit was made, so a revised entry is distinguishable from one made at the time. The earlier values are not kept. This matters for anyone reading the record as evidence.
 
 ---
 

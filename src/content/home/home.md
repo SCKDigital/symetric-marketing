@@ -38,6 +38,17 @@ report:
   text: '**See it before you install it.** Built by the app from Aisha’s 90 days of sample check-ins, in both versions you can choose: a five-page summary, or the full report with every entry. Every pattern in them was found the way the app finds yours.'
   buttonLabel: Open the sample report
   fine: 'PDF · 20 pages · or the [5-page basic report](/symetric-sample-report-basic.pdf) · no email, no sign-up · [for clinicians](/for-clinicians)'
+prepare:
+  heading: Make the appointment count.
+  text: 'If you only get fifteen minutes every few weeks, they have to go on the right things. **The Prepare tab gets you ready for the next one**: the date, what you want to ask, and a report that covers the time since you were last seen.'
+  steps:
+    - title: 'Before: questions, as they come up'
+      text: 'Write a question down the day you think of it, not in the waiting room. Mark one as the priority and put the rest in order. Today reminds you when the appointment is a week away.'
+    - title: 'The report for this visit'
+      text: 'Start it from your last appointment, from a dose change, or any date you choose. In the full version, leave out body check-ins or cycle dates if they’re not for this appointment. Make it again whenever you need to.'
+    - title: 'After: what got covered'
+      text: 'The day after, note how it went and mark which questions were answered and which weren’t. Then file it away, and you know what’s still open next time.'
+  linkText: What goes in the report
 who:
   heading: Built for bodies that don’t fit one label.
   text: 'Anxiety and depression that don’t respond the way they’re “supposed” to. Autism. ADHD. Mood disorders. POTS. EDS. MCAS. ME/CFS.  Often two or three at once. **Symetric doesn’t diagnose, and you don’t need a diagnosis to start.**'
@@ -74,7 +85,7 @@ price:
   terms: Every feature, from day one. No in-app purchases, nothing locked.
   included:
     - 'Mind and sleep check-ins, plus fatigue, pain and dizziness if your body is part of it'
-    - 'Comfort mode for bad days, with a one-tap entry'
+    - 'Comfort mode for bad days: one calm colour, larger text, no countdown, reminders paused if you want, and a one-tap entry'
     - 'Insights from your own baseline, worked out on your phone'
     - 'The full report, as often as you need it'
     - 'Export or delete everything, any time'
@@ -83,6 +94,8 @@ faq:
   items:
     - q: Do I need a diagnosis?
       a: No. Symetric records what you report and shows what it finds. It never suggests a diagnosis.
+    - q: What’s setting up like?
+      a: 'Short. After your date of birth and consent, you pick what to track and when to check in. The rest comes one card at a time on the Today screen. Body and cycle tracking each have an “I don’t want to track this” option, and you can change any of it later in Settings.'
     - q: What happens if I miss check-ins?
       a: 'Nothing breaks. There are no streaks, and the gap is information too. A rough fortnight is still worth having on the record.'
     - q: What is in the report?

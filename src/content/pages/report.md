@@ -16,6 +16,8 @@ When you make a report you choose how much goes in it.
 
 **Comprehensive** sets out everything: every pattern, every event, sleep, symptom descriptions, cycle Day 1, data quality and the method. Aisha's runs to 20 pages. The rest of this page describes it.
 
+You also choose what goes in. The report can start from your last appointment, from an event such as a dose change, or from any date you pick. In the comprehensive version, mind check-ins, body check-ins, the full body detail and cycle dates can each be left out if they're not for this appointment. Make it again whenever you need to, under whatever name you want your clinician to use.
+
 ## What's in the comprehensive report
 
 The report is landscape, and its length depends on what you track: a chart page for every few domains, and the body pages only if body tracking is on. The sections always come in this order.
@@ -76,7 +78,7 @@ The report is landscape, and its length depends on what you track: a chart page 
 
 **Domain summary.** Every domain you tracked, mind and body, read against your own baseline rather than a population average.
 
-**Mind overview and charts.** What stood out across the mind domains, a timeline of events and interventions, therapy starts, referrals, medication changes, laid over the same weeks so a shift and its likely cause sit side by side, then a chart for each domain against your baseline.
+**Mind overview and charts.** What stood out across the mind domains, a timeline of the events you logged, medication changes, therapy and appointments, life events, laid over the same weeks so a shift and what was going on at the time sit side by side, then a chart for each domain against your baseline.
 
 **Sleep.** Sleep quality and hours slept across the period, and what tends to follow a poor night.
 

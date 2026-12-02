@@ -119,6 +119,20 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
       </div>
     </section>
 
+    <!-- ============ PREPARE ============ -->
+    <!-- The tab that turns the record into an appointment: questions before,
+         a report scoped to this visit, and what got covered afterwards. -->
+    <section class="sec" id="prepare" aria-labelledby="prepare-h">
+      <h2 id="prepare-h" style="max-width:18em;margin-top:0">{c.prepare.heading}</h2>
+      <p class="muted" style="margin-top:16px;max-width:40em;font-size:18px" set:html={inline(c.prepare.text)} />
+      <div class="grid-3 stack" style="margin-top:32px">
+        {c.prepare.steps.map((s) => (
+          <div class="card"><h3 style="font-size:18px">{s.title}</h3><p set:html={inline(s.text)} /></div>
+        ))}
+      </div>
+      <p style="margin-top:22px;font-weight:600"><a href="/report">{c.prepare.linkText}</a></p>
+    </section>
+
   </div>
 
   <!-- ============ WHO IT'S FOR, and the first six weeks ============ -->

@@ -116,6 +116,12 @@ export default defineConfig({
             str("buttonLabel", "Button"),
             str("fine", "Small print", {}, MARKS),
           ]),
+          group("prepare", "Prepare (before and after an appointment)", [
+            str("heading", "Heading"),
+            str("text", "Text", { component: "textarea" }, MARKS),
+            cards("steps", "Three cards", "Before, the report, and afterwards."),
+            str("linkText", "Link under the cards"),
+          ]),
           group("who", "Who it's for", [
             str("heading", "Heading"),
             str("text", "Text", { component: "textarea" }, MARKS),
@@ -203,6 +209,11 @@ export default defineConfig({
             str("mindText", "Mind card text", { component: "textarea" }, MARKS),
             str("sleepTitle", "Sleep card title"),
             str("sleepText", "Sleep card text", { component: "textarea" }, MARKS),
+            str("dayTitle", "Working-day card title"),
+            str("dayText", "Working-day card text", { component: "textarea" }, MARKS),
+            str("eventsTitle", "Events card title"),
+            str("eventsText", "Events card text", { component: "textarea" }, MARKS),
+            { type: "string", name: "events", label: "Event types shown as chips", list: true },
             str("quiet", "Paragraph under the cards", { component: "textarea" }, MARKS),
           ]),
           group("body", "Body", [

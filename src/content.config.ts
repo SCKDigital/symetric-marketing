@@ -37,6 +37,13 @@ const home = defineCollection({
       buttonLabel: z.string(),
       fine: z.string(),
     }),
+    // The Prepare tab: before, at and after an appointment.
+    prepare: z.object({
+      heading: z.string(),
+      text: z.string(),
+      steps: z.array(titled),
+      linkText: z.string(),
+    }),
     who: z.object({
       heading: z.string(),
       text: z.string(),
@@ -81,6 +88,12 @@ const tracks = defineCollection({
       mindText: z.string(),
       sleepTitle: z.string(),
       sleepText: z.string(),
+      // Fitting check-ins around a working day, and events on the timeline.
+      dayTitle: z.string(),
+      dayText: z.string(),
+      eventsTitle: z.string(),
+      eventsText: z.string(),
+      events: z.array(z.string()),
       quiet: z.string(),
     }),
     body: z.object({

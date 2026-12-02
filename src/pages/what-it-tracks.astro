@@ -66,6 +66,21 @@ const mindDomains = [
           <p set:html={inline(c.core.sleepText)} />
         </div>
       </div>
+      <!-- How check-ins bend around a day, and the dated events every pattern
+           is read against. Both apply to mind and body alike. -->
+      <div class="grid-2" style="margin-top:16px">
+        <div class="card acc-concentration">
+          <i class="mark"></i>
+          <h3>{c.core.dayTitle}</h3>
+          <p set:html={inline(c.core.dayText)} />
+        </div>
+        <div class="card acc-motivation">
+          <i class="mark"></i>
+          <h3>{c.core.eventsTitle}</h3>
+          <p set:html={inline(c.core.eventsText)} />
+          <div class="chips">{c.core.events.map((e) => <span class="chip">{e}</span>)}</div>
+        </div>
+      </div>
       <p class="muted" style="font-size:20px;line-height:1.5;max-width:34em;margin-top:40px" set:html={inline(c.core.quiet)} />
     </section>
 
