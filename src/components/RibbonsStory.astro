@@ -2,7 +2,7 @@
 // "The last three months, not the last three days", drawn.
 //
 // Aisha's 90 days of sample check-ins as ribbons (the design system's Ribbons
-// component: thickness is the value, colour is the measurement, a missed day
+// component: a band's width is the score, its colour the measurement, a missed day
 // is a gap). As the visitor scrolls, the ribbons draw in, then everything but
 // the last three days dims, then it all comes back. The two-day gap named
 // below stays visible throughout.
@@ -108,7 +108,7 @@ const list = `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 const fd = dm(data.from), td = dm(data.to), ld = dm(firstLast);
 const summary =
   `Aisha's sample check-ins from ${fd.d} ${LONG[fd.m]} to ${td.d} ${LONG[td.m]} ${td.y}, ` +
-  `drawn as five stacked ribbons: ${list}. A thicker ribbon means a higher score. ` +
+  `drawn as five stacked ribbons: ${list}. The wider a band, the higher the score.` +
   `${data.totals.missed} of the ${data.totals.days} days have no check-in and are left as gaps, ` +
   `including ${range(gapFrom, gapTo)}. The last three days, ${ld.d} to ${td.d} ${LONG[td.m]}, are outlined.`;
 ---
@@ -131,7 +131,7 @@ const summary =
             {paths.map((p) => <path d={p.d} style={`fill:var(${p.token})`} />)}
             <rect class="rib-dim" x="0" y="0" width={r1(xAt(N - LAST))} height={H} />
             {data.missed.map((i) => (
-              <line class="rib-miss" x1={r1(xAt(i) + cw / 2)} x2={r1(xAt(i) + cw / 2)} y1={PAD} y2={H - PAD} />
+              <rect class="rib-miss" x={r1(xAt(i))} y="0" width={r1(cw)} height={H} />
             ))}
           </svg>
           <span class="rib-last" style={`left:${pct(xAt(N - LAST))}`} aria-hidden="true"></span>
@@ -166,8 +166,9 @@ const summary =
   .rib-svg { display: block; width: 100%; height: clamp(180px, 34vh, 340px); overflow: visible; }
   .rib-svg path { stroke: var(--paper); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
   .rib-dim { fill: var(--paper); opacity: 0; }
-  /* The ticks sit above the dimming, so a gap never fades. */
-  .rib-miss { stroke: var(--dot); stroke-width: 1.5; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+  /* A missed day is a raised column (design system, Ribbons), drawn above the
+     dimming so a gap never fades. */
+  .rib-miss { fill: var(--card); }
 
   .rib-last {
     position: absolute;

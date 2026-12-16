@@ -27,7 +27,7 @@ demo:
 ribbons:
   heading: Three months, in one picture.
   steps:
-    - 'Ninety days of check-ins, drawn as they came in. Each colour is one thing being tracked, and thicker means higher.'
+    - 'Ninety days of check-ins, drawn as they came in. Each colour is one thing being tracked: the wider its band, the higher the score.'
     - 'In the appointment, memory mostly reaches back this far: the last three days.'
     - 'The report hands over all ninety. The gaps stay in, because they’re information too.'
   gapLabel: 'no check-in. Left as a gap, not filled in.'
