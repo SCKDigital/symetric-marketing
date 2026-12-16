@@ -371,10 +371,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* The report, one page flat (dimmed on dark, so white paper doesn't glare). */
 .report-page { margin: 0; }
 .report-page img { width: 100%; height: auto; border-radius: 12px; filter: var(--page-dim); }
+/* The printed page beside the phone view: the page is wider, the phone
+   narrower, and they share a baseline. */
+.report-pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: end; }
+.report-phone img { border-radius: 22px; filter: none; border: 1px solid var(--rule); }
+.report-solo { max-width: 300px; margin: 28px auto 0; }
 .report-page figcaption { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 @media (max-width: 900px) {
   .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .report-page { order: -1; }
+  .report-pair { order: -1; }
   .panel .cta-row .btn { width: 100%; }
 }
 
