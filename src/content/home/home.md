@@ -87,7 +87,7 @@ report:
   heading: The report your clinician actually gets.
   text: '**See it before you install it.** Built by the app from 90 days of sample check-ins, in both versions you can choose: a five-page summary, or the full report with every entry. Every pattern in them was found the way the app finds yours.'
   buttonLabel: Open the sample report
-  fine: 'PDF · 20 pages · or the [5-page basic report](/symetric-sample-report-basic.pdf) · no email, no sign-up · [for clinicians](/for-clinicians)'
+  fine: 'PDF · 5 pages · or the [20-page full report](/symetric-sample-report.pdf) · no email, no sign-up · [for clinicians](/for-clinicians)'
 prepare:
   heading: Make the appointment count.
   text: 'If you only get fifteen minutes every few weeks, they have to go on the right things. **The Prepare tab gets you ready for the next one**: the date, what you want to ask, and a report that covers the time since you were last seen.'

@@ -94,7 +94,7 @@ const c = entry.data;
           <h2 id="report-h" style="margin-top:0">{c.report.heading}</h2>
           <p class="muted" style="margin-top:16px;font-size:18px" set:html={inline(c.report.text)} />
           <div class="cta-row">
-            <a class="btn btn-primary" href="/symetric-sample-report.pdf">{c.report.buttonLabel}</a>
+            <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf">{c.report.buttonLabel}</a>
           </div>
           <p class="fine" style="margin-top:14px" set:html={inline(c.report.fine)} />
         </div>
@@ -219,7 +219,7 @@ const c = entry.data;
       <h2 id="close-h" style="margin-top:0">{c.closing.heading}</h2>
       <div class="cta-row">
         <a class="btn btn-primary" href="#get">{c.closing.getLabel}</a>
-        <a class="btn btn-ghost" href="/symetric-sample-report.pdf">{c.closing.demoLabel}</a>
+        <a class="btn btn-ghost" href="/symetric-sample-report-basic.pdf">{c.closing.demoLabel}</a>
       </div>
       <p class="waitlist-label">{c.closing.waitlistLabel}</p>
       <!-- Posts to the app backend's site-forms function (symetric-native repo, supabase/functions/site-forms),
