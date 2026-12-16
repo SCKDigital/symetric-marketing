@@ -4,46 +4,53 @@
    overrides them. See BaseLayout.astro for the before-paint theme script and
    Nav.astro for the toggle.
 
-   Colour direction "2b": off-white controls on a near-black ground, charcoal
-   bands to mark sections, and the app's own mind-domain colours as the only
-   accents. Each section borrows one (see --acc below), spread so all eight
-   appear about equally and none leads. No gradients anywhere.
+   Tidepool (the Ribbons brand): pale lemon controls on deep teal, surface
+   steps instead of borders, and the measurement colours as the only other
+   colour. No gradients anywhere.
 
-   The domain hexes are the app's (symetric-native src/lib/domains.ts). If the
-   app changes one, change it here. */
+   The values are the design system's (symetric-native
+   docs/design-system/tokens.css). If it changes one, change it here. */
+/* Dark values are Tidepool, from the app's design system
+   (symetric-native docs/design-system/tokens.css). Site names map onto its
+   roles: paper = ground, band = surface, card = raised, rule = line,
+   dot = line-strong, fill = brand, ink-2 and mute = ink-muted (the brand
+   lets nothing people read sit below ink-muted). */
 :root {
-  /* Surfaces: page < charcoal section band < card */
-  --paper: #0A0C12;
-  --band: #10131A;
-  --card: #151922;
+  /* Surfaces: ground < surface < raised */
+  --paper: #071518;
+  --band: #0D2125;
+  --card: #142C31;
 
   /* Text */
-  --ink: #E2E8F0;
-  --ink-2: #B0B8C8;
-  --mute: #8892A4;
+  --ink: #E7F2EF;
+  --ink-2: #9FB9B6;
+  --mute: #9FB9B6;
 
   /* Lines */
-  --rule: #252B3B;
-  --dot: #2D3748;
+  --rule: #1F3B41;
+  --dot: #557A80;
 
-  /* Controls: off-white fill, near-black label, the app's porcelain pair */
-  --fill: #E7E2D9;
-  --fill-hover: #CFC7B6;
-  --on-fill: #0A0C12;
+  /* Controls: pale lemon fill, ground-coloured label */
+  --fill: #F4EDB8;
+  --fill-hover: #DDD59C;
+  --on-fill: #071518;
 
-  /* The base accent when a section has not chosen a domain colour */
-  --brand: #E7E2D9;
+  /* Focus ring, links and dots when no domain is named */
+  --brand: #F4EDB8;
+  --link: #E3D68A;
 
-  /* Mind domain colours, the site's accents */
-  --mood: #818CF8;
-  --energy: #34D399;
-  --anxiety: #FB923C;
-  --concentration: #38BDF8;
-  --irritability: #F472B6;
-  --social: #A78BFA;
-  --sensory: #FBBF24;
-  --motivation: #C084FC;
-  --sleep: #7B9EB8;
+  /* Measurement colours (Tidepool data-*). Each names one measurement and
+     nothing else: never a control, headline or background. */
+  --mood: #A090FF;
+  --energy: #A2D66E;
+  --anxiety: #F5A23A;
+  --concentration: #62D4CB;
+  --irritability: #F47CBC;
+  --social: #CDB0F5;
+  --sensory: #EAC65C;
+  --motivation: #5BE4A3;
+  --sleep: #74A8E6;
+  --body: #B07E57;
 
   /* Report page images sit dimmed on dark so seven white pages don't glare */
   --page-dim: brightness(0.82);
@@ -94,6 +101,8 @@
   --sensory: #8F5605;
   --motivation: #7E22CE;
   --sleep: #4A6B85;
+  --body: #523216;
+  --link: #14161C;
 
   --page-dim: none;
 }
