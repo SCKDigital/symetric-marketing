@@ -109,6 +109,18 @@ export default defineConfig({
             str("buttonLabel", "Start button"),
             str("note", "Note under the button", { component: "textarea" }),
           ]),
+          group("ribbons", "Three months, in one picture (the ribbons)", [
+            str("heading", "Heading"),
+            {
+              type: "string",
+              name: "steps",
+              label: "Three captions",
+              description: "Keep three, in this order: drawing in, the last three days, all ninety.",
+              list: true,
+            },
+            str("gapLabel", "Label on the gap", {}, "The gap's dates are added in front, from the data."),
+            str("lastLabel", "Label on the last three days"),
+          ]),
           cards("facts", "At-a-glance facts", "Icons follow the order."),
           group("report", "Sample report", [
             str("heading", "Heading"),
@@ -128,8 +140,8 @@ export default defineConfig({
             {
               type: "object",
               name: "weeks",
-              label: "Week captions under the six-weeks chart",
-              description: "Keep four, in this order: the chart steps through them.",
+              label: "What the first weeks are like",
+              description: "Four short steps, in order.",
               list: true,
               ui: { itemProps: (i: any) => ({ label: i?.when }) },
               fields: [

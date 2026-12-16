@@ -2,21 +2,21 @@
 import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { inline } from "../lib/inline";
-import six from "../data/first-six-weeks.json";
 import { DEMO_URL } from "../lib/demo";
+import RibbonsStory from "../components/RibbonsStory.astro";
 
 // The words are in src/content/home/home.md (edited in Tina). Layout and icons
 // stay here, so an edit can't break the design.
 //
-// Colour on this page means one thing: a mind domain. Only the three findings
-// around the demo and the six-weeks chart carry one. Everything else is the
-// neutral --brand, and no section has a small label above its heading.
+// Colour on this page means one thing: a measurement. Only the three findings
+// around the demo and the ribbons carry one. Everything else is the neutral
+// --brand, and no section has a small label above its heading.
 //
 // The three findings around the demo are real: each is in the sample report
 // (public/symetric-sample-report.pdf, built by symetric-native's
 // scripts/sample-report from Aisha's data). If the report is rebuilt and a
-// figure moves, change it in home.md too, and rerun
-// scripts/first-six-weeks.mjs, which writes the chart's data.
+// figure moves, change it in home.md too, and rerun scripts/ninety-days.mjs,
+// which writes the ribbons' data.
 const entry = await getEntry("home", "home");
 if (!entry) throw new Error("src/content/home/home.md is missing");
 const c = entry.data;
@@ -30,21 +30,6 @@ const dataIcons = [
   icon('<circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path>'),
   icon('<path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path>'),
 ];
-
-// ---- The first six weeks, drawn from Aisha's check-ins ----
-// Across: 42 days, with a sliver kept on the right for the appointment line.
-// Up: one point of headroom either side of the scores she actually gave.
-const dots = six.dots as [number, number, number][];
-const scores = dots.map((d) => d[1]);
-const lo = Math.min(...scores) - 1;
-const hi = Math.max(...scores) + 1;
-const SPAN = six.days + 1.5;
-const pct = (n: number) => `${Math.round(n * 100) / 100}%`;
-const x = (t: number) => pct((t / SPAN) * 100);
-const y = (score: number) => pct((1 - (score - lo) / (hi - lo)) * 100);
-const weekLabels = Array.from({ length: six.days / 7 }, (_, i) => `Week ${i + 1}`);
-const p = six.pattern;
-const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonAvg} on other days · ${p.consistentWeeks} of ${p.weekCount} weeks`;
 ---
 
 <BaseLayout title={c.seoTitle} description={c.seoDescription} structuredData>
@@ -95,6 +80,13 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
       <p class="stage-note" data-live-note hidden><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
     </section>
 
+  </div>
+
+  <!-- ============ THE HEADLINE, DRAWN: ninety days, then the last three ============ -->
+  <RibbonsStory {...c.ribbons} />
+
+  <div class="shell">
+
     <!-- The at-a-glance facts grid was cut on 2026-12-02: every line repeated
          the hero bullets, the data cards or the price card. "No AI reads your
          entries" moved into the hero bullets. Its words are still in home.md
@@ -135,46 +127,25 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
 
   </div>
 
-  <!-- ============ WHO IT'S FOR, and the first six weeks ============ -->
+  <!-- ============ WHO IT'S FOR, and the first weeks ============ -->
+  <!-- The six-weeks chart that used to sit here was replaced by the ribbons
+       under the hero (2026-12-16): one scroll story on the page, not two. Its
+       four steps stay, as plain text. -->
   <section class="band who" aria-labelledby="who-h">
     <div class="shell">
       <h2 id="who-h" style="max-width:16em;margin:0 auto">{c.who.heading}</h2>
       <p class="muted who-text" set:html={inline(c.who.text)} />
 
-      <!-- Aisha's first 42 days of one domain. Without JS (or before it runs)
-           this is the finished picture; the script at the bottom of the page
-           then empties it and fills it back in as the page scrolls. The four
-           captions are buttons that step the chart to their week. -->
-      <div class="record" id="weeks" data-record data-days={six.days} data-baseline-day={six.baseline.day}>
-        <div class="card record-chart acc-sensory">
-          <div class="record-head">
-            <b>{six.label}</b>
-            <span>Sample data · one dot per check-in · {six.answered} of {six.scheduled} answered</span>
-          </div>
-          <p class="record-found">{finding}</p>
-          <div class="plot" role="img" aria-label={`${six.days} days of sample check-ins for ${six.label.toLowerCase()}. A baseline of ${six.baseline.score} appears in week three. By week six: ${finding}.`}>
-            <div class="baseline" style={`top:${y(six.baseline.score + 0.5)};bottom:calc(100% - ${y(six.baseline.score - 0.5)})`}><span>Your baseline</span></div>
-            {dots.map(([t, score, standout]) => (
-              <i class={standout ? "pt standout" : "pt"} data-t={t} style={`left:${x(t)};top:${y(score)}`}></i>
-            ))}
-            <div class="appt"><span>Your appointment</span></div>
-          </div>
-          <div class="axis" aria-hidden="true" style={`width:${pct((six.days / SPAN) * 100)}`}>
-            {weekLabels.map((w) => <span>{w}</span>)}
-          </div>
-        </div>
-        <!-- Two by two on phones, never a swipe row: the highlighted card was
-             the one hidden off-screen. -->
-        <div class="grid-4 record-stages">
-          {c.who.weeks.map((w, i) => (
-            <button type="button" class="card week" data-stage={i}>
-              <small>{w.when}</small>
-              <b>{w.lead}</b>
-              <span>{w.rest}</span>
-            </button>
-          ))}
-        </div>
-      </div>
+      <!-- Two by two on phones, never a swipe row. -->
+      <ol class="grid-4 weeks" id="weeks">
+        {c.who.weeks.map((w) => (
+          <li class="card week">
+            <small>{w.when}</small>
+            <b>{w.lead}</b>
+            <span>{w.rest}</span>
+          </li>
+        ))}
+      </ol>
       <p style="margin-top:28px"><a href="/first-six-weeks">{c.who.linkText}</a></p>
     </div>
   </section>
@@ -326,87 +297,4 @@ const finding = `${p.dayName}s average ${p.standoutAvg}, against ${p.comparisonA
     phone.scrollIntoView({ block: "center", behavior: "smooth" });
     frame.addEventListener("load", () => frame.focus(), { once: true });
   });
-
-  // ---- The first six weeks ----
-  // Progress runs 0 to 1. The first FILL of it lays down the 42 days of dots;
-  // the rest brings in the appointment line. Scrolling only ever moves it
-  // forward, so the chart never empties again as someone scrolls back up; the
-  // four captions can step it to any week. The states themselves are CSS
-  // (global.css, "the first six weeks"): this only sets classes.
-  const FILL = 0.9;
-  const record = document.querySelector<HTMLElement>("[data-record]");
-  const stages = record ? [...record.querySelectorAll<HTMLButtonElement>("[data-stage]")] : [];
-
-  if (record && stages.length === 4) {
-    const chart = record.querySelector<HTMLElement>(".record-chart")!;
-    const days = Number(record.dataset.days);
-    const baselineDay = Number(record.dataset.baselineDay);
-    const points = [...record.querySelectorAll<HTMLElement>(".pt")].map((el) => ({ el, t: Number(el.dataset.t) }));
-    // Where each caption takes the chart: the end of week 1, of week 3, of week 6, and the appointment.
-    const targets = [(7 / days) * FILL, (21 / days) * FILL, FILL, 1];
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let progress = still ? 1 : 0;
-    let frame = 0;
-
-    const draw = () => {
-      const day = Math.min(days, (progress / FILL) * days);
-      for (const pt of points) pt.el.classList.toggle("on", pt.t <= day);
-      record.classList.toggle("has-baseline", day >= baselineDay);
-      record.classList.toggle("has-pattern", day >= days);
-      record.classList.toggle("has-appointment", progress >= 0.97);
-      const active = progress >= 0.97 ? 3 : day >= days ? 2 : day >= baselineDay ? 1 : 0;
-      stages.forEach((b, i) => {
-        b.classList.toggle("is-on", i === active);
-        b.setAttribute("aria-pressed", String(i === active));
-      });
-    };
-
-    const glideTo = (target: number) => {
-      cancelAnimationFrame(frame);
-      if (still) {
-        progress = target;
-        draw();
-        return;
-      }
-      const from = progress;
-      const began = performance.now();
-      const step = (now: number) => {
-        const k = Math.min(1, (now - began) / 1400);
-        progress = from + (target - from) * (1 - Math.pow(1 - k, 3));
-        draw();
-        if (k < 1) frame = requestAnimationFrame(step);
-      };
-      frame = requestAnimationFrame(step);
-    };
-
-    stages.forEach((b, i) => b.addEventListener("click", () => glideTo(targets[i])));
-
-    record.classList.add("is-live");
-    draw();
-
-    if (!still) {
-      // Empty when the chart's top edge is 80% of the way down the window,
-      // complete by the time it has climbed to 20%.
-      let queued = false;
-      const follow = () => {
-        queued = false;
-        const vh = window.innerHeight;
-        const scrolled = Math.max(0, Math.min(1, (0.8 * vh - chart.getBoundingClientRect().top) / (0.6 * vh)));
-        if (scrolled > progress) {
-          cancelAnimationFrame(frame);
-          progress = scrolled;
-          draw();
-        }
-      };
-      const onScroll = () => {
-        if (!queued) {
-          queued = true;
-          requestAnimationFrame(follow);
-        }
-      };
-      addEventListener("scroll", onScroll, { passive: true });
-      addEventListener("resize", onScroll);
-      follow();
-    }
-  }
 </script>

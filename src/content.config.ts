@@ -30,6 +30,14 @@ const home = defineCollection({
     }),
     insights: z.array(z.object({ label: z.string(), text: z.string(), colour: domain })),
     demo: z.object({ buttonLabel: z.string(), note: z.string() }),
+    // The ninety days as ribbons, under the hero. Three captions, in the order
+    // the scroll story shows them; the gap's dates are added from the data.
+    ribbons: z.object({
+      heading: z.string(),
+      steps: z.array(z.string()).length(3),
+      gapLabel: z.string(),
+      lastLabel: z.string(),
+    }),
     facts: z.array(titled),
     report: z.object({
       heading: z.string(),

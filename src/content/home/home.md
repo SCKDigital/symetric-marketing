@@ -24,6 +24,14 @@ insights:
 demo:
   buttonLabel: Start the demo
   note: 'A real check-in, recorded in the app on sample data. The live demo is about 3 MB, and nothing you type in it leaves the page.'
+ribbons:
+  heading: Three months, in one picture.
+  steps:
+    - 'Ninety days of check-ins, drawn as they came in. Each colour is one thing being tracked, and thicker means higher.'
+    - 'In the appointment, memory mostly reaches back this far: the last three days.'
+    - 'The report hands over all ninety. The gaps stay in, because they’re information too.'
+  gapLabel: 'no check-in. Left as a gap, not filled in.'
+  lastLabel: Last 3 days
 facts:
   - title: Worked out on your phone
     text: Patterns are calculated on-device.
