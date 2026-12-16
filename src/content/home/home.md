@@ -13,13 +13,13 @@ hero:
     - iOS and Android
 tryIt:
   heading: Try a check-in
-  intro: 'Two questions, then save. Your answers land in Aisha’s sample report, as today.'
+  intro: 'Two questions, then save. Your answers land in the sample report, as today.'
   pickerLabel: Change what’s tracked
-  pickerHint: 'The report only has rows for what you track. These start on Aisha’s five.'
+  pickerHint: 'The report only has rows for what you track. These start on the five in the sample.'
   mindLabel: Mind · pick 2 to 8
   bodyLabel: Body · optional
   minNote: At least two, as in the app.
-  untracked: Aisha doesn’t track this, so her report has no line here.
+  untracked: Not tracked in the sample, so the report has no line here.
   untrackedYou: 'Your entry would be its first day.'
   bodyNote: 'In the app this is its own check-in, once a day in the evening.'
   bodyStepLabel: Evening body check-in
@@ -34,14 +34,14 @@ tryIt:
   rightLabel: Your right
   selectedLabel: Selected
   reportMapLabel: Where it shows up
-  reportMapNote: 'Aisha’s sites, shaded by the days she logged them. Yours are ringed once you save.'
+  reportMapNote: 'Sites from the sample, shaded by the days they were logged. Yours are ringed once you save.'
   moreLabel: 'Answer the other {n} too'
   lessLabel: Just two
   saveLabel: Save
   againLabel: Start again
   privacy: 'Nothing you set here leaves this page.'
   savedNote: 'Added as today. In the app, it would join your own record instead.'
-  previewCaption: 'Aisha’s 90 days of sample data, one lane per measurement: the wider the ribbon, the higher the score. The dashed outline is typical for her; a shaded column is a day with no check-in. Your entry is the outlined bar at the end.'
+  previewCaption: '90 days of sample data, one lane per measurement: the wider the ribbon, the higher the score. The dashed outline is typical for the sample; a shaded column is a day with no check-in. Your entry is the outlined bar at the end.'
   youLabel: You
 insights:
   - label: What moves with what
@@ -57,13 +57,13 @@ insights:
     colour: concentration
     evidence: sleep
 evidence:
-  heading: What it found in Aisha’s ninety days.
-  text: 'Each of these is in her sample report, found the way the app finds yours. Open one to see the days it rests on.'
+  heading: What it found in ninety days of sample data.
+  text: 'Each of these is in the sample report, found the way the app finds yours. Open one to see the days it rests on.'
   numbersLabel: Every day, as numbers
   note: 'Sample data. A pattern is something to talk through with your clinician, not a diagnosis.'
 demo:
   heading: The whole app, in your browser.
-  text: 'The real app, running on Aisha’s 90 days of sample check-ins: Today, Insights and Prepare, the way she sees them.'
+  text: 'The real app, running on 90 days of sample check-ins: Today, Insights and Prepare.'
   buttonLabel: Start the demo
   note: 'A real check-in in the app, on sample data. The live demo is about 3 MB, and nothing you type in it leaves the page.'
 ribbons:
@@ -85,7 +85,7 @@ facts:
     text: No use in it? Full refund.
 report:
   heading: The report your clinician actually gets.
-  text: '**See it before you install it.** Built by the app from Aisha’s 90 days of sample check-ins, in both versions you can choose: a five-page summary, or the full report with every entry. Every pattern in them was found the way the app finds yours.'
+  text: '**See it before you install it.** Built by the app from 90 days of sample check-ins, in both versions you can choose: a five-page summary, or the full report with every entry. Every pattern in them was found the way the app finds yours.'
   buttonLabel: Open the sample report
   fine: 'PDF · 20 pages · or the [5-page basic report](/symetric-sample-report-basic.pdf) · no email, no sign-up · [for clinicians](/for-clinicians)'
 prepare:
@@ -127,9 +127,9 @@ data:
       text: 'Export as CSV or JSON, delete a date range, or lock the app with a PIN.'
   linkText: The full details
   exportHeading: See a real export
-  exportText: 'This is Aisha’s export, made by the app’s own export code from her sample data. Yours has the same files and the same columns.'
+  exportText: 'This is the sample export, made by the app’s own export code from the sample data. Yours has the same files and the same columns.'
   deleteHeading: What deleting a week takes out
-  deleteText: 'Say Aisha deletes the first week of November in Settings, under Delete a date range. This is what goes, and what stays.'
+  deleteText: 'Say the first week of November is deleted in Settings, under Delete a date range. This is what goes, and what stays.'
 price:
   heading: One-off payment. No subscription, no ads.
   text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. If you buy at launch, you keep that price. Australia only for now. The guarantee: check in at least twice a day on any 28 of your first 60 days. A one-tap check-in on a bad day counts. If it’s no use to you, [get a full refund](/guarantee), no questions asked.'

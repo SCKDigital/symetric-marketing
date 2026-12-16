@@ -107,7 +107,7 @@ const names = data.domains.map((d) => d.label.toLowerCase());
 const list = `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 const fd = dm(data.from), td = dm(data.to), ld = dm(firstLast);
 const summary =
-  `Aisha's sample check-ins from ${fd.d} ${LONG[fd.m]} to ${td.d} ${LONG[td.m]} ${td.y}, ` +
+  `Sample check-ins from ${fd.d} ${LONG[fd.m]} to ${td.d} ${LONG[td.m]} ${td.y}, ` +
   `drawn as five stacked ribbons: ${list}. The wider a band, the higher the score.` +
   `${data.totals.missed} of the ${data.totals.days} days have no check-in and are left as gaps, ` +
   `including ${range(gapFrom, gapTo)}. The last three days, ${ld.d} to ${td.d} ${LONG[td.m]}, are outlined.`;

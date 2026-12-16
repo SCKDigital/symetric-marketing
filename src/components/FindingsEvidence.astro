@@ -146,7 +146,7 @@ const sleepApp = sl.app[0];
           <span class="ev-open">Show the {sl.nights.length} days</span>
         </summary>
         <div class="ev-body">
-          <p class="ev-how">Each dot is the day after a night she rated poor (1 or 2 out of 5) or good (4 or 5), with that day's last check-in. Middling nights take no part.</p>
+          <p class="ev-how">Each dot is the day after a night rated poor (1 or 2 out of 5) or good (4 or 5), with that day's last check-in. Middling nights take no part.</p>
           {sleepRows.map((s) => (
             <div class="dots" role="img" aria-label={`${s.label} the day after a poor night: ${s.poorDots.map((d) => d.v).join(", ")}, average ${s.afterPoor}. After a good night: ${s.goodDots.map((d) => d.v).join(", ")}, average ${s.afterGood}.`}>
               <p class="dots-title"><i class="ev-dot" style={`background:var(${s.token})`}></i>{s.label}, 1 to 10 <span class="muted">· {s.difference} points lower after a poor night</span></p>

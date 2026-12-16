@@ -14,7 +14,7 @@ When you make a report you choose how much goes in it.
 
 **Basic** is the default: a summary on at most five pages. One page covers the patterns with the most data behind them, what you want to discuss and what changed in the period. Then come your mind charts and patterns, and your body charts and patterns if you track body. Anything that didn't fit is counted, with a note that it's in the comprehensive report. It suits a short appointment, or a clinician seeing it for the first time.
 
-**Comprehensive** sets out everything: every pattern, every event, sleep, symptom descriptions, cycle Day 1, data quality and the method. Aisha's runs to 20 pages. The rest of this page describes it.
+**Comprehensive** sets out everything: every pattern, every event, sleep, symptom descriptions, cycle Day 1, data quality and the method. The sample runs to 20 pages. The rest of this page describes it.
 
 You also choose what goes in. The report can start from your last appointment, from an event such as a dose change, or from any date you pick. In the comprehensive version, mind check-ins, body check-ins, the full body detail and cycle dates can each be left out if they're not for this appointment. Make it again whenever you need to, under whatever name you want your clinician to use.
 

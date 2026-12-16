@@ -400,7 +400,7 @@ const PAIN_KEYS = ["pain_mechanical", "pain_widespread"];
           you.hidden = false;
           value.textContent = String(v);
           if (untracked) untracked.textContent = data.untrackedYou;
-          if (!el.hidden) lines.push(`${row.label}: ${v} today${row.baseline != null ? `, typical for Aisha ${row.baseline}` : ""}`);
+          if (!el.hidden) lines.push(`${row.label}: ${v} today${row.baseline != null ? `, typical in the sample ${row.baseline}` : ""}`);
         } else {
           you.hidden = true;
           value.textContent = latest != null ? String(Math.round(latest)) : "";
