@@ -13,12 +13,20 @@ hero:
     - iOS and Android
 tryIt:
   heading: Try a check-in
-  intro: 'Move the sliders, then save. Your entry lands on page 6 of Aisha’s sample report, as today.'
+  intro: 'Pick what you’d track, move the sliders, then save. Your entry lands in Aisha’s sample report, as today.'
+  pickerLabel: What would you track?
+  pickerHint: 'The report only has rows for what you track. These start on Aisha’s five.'
+  mindLabel: Mind · pick 2 to 8
+  bodyLabel: Body · optional
+  minNote: At least two, as in the app.
+  untracked: Aisha doesn’t track this, so her report has no line here.
+  untrackedYou: 'Your entry would be its first day.'
+  bodyNote: 'Body symptoms are a separate check-in, once a day in the evening, so the sliders here don’t add to them.'
   saveLabel: Save
   againLabel: Start again
   privacy: 'Nothing you set here leaves this page. It isn’t stored anywhere, and reloading clears it.'
   savedNote: 'Added as today. In the app, it would join your own record instead.'
-  previewCaption: 'Page 6 of the sample report, from Aisha’s 90 days of sample data. Each row’s figures change the way the report works them out.'
+  previewCaption: 'Rows from the chart pages of the sample report, from Aisha’s 90 days of sample data. Each row’s figures change the way the report works them out.'
   youLabel: You
 insights:
   - label: What moves with what

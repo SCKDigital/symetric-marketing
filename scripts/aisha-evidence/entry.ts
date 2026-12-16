@@ -18,7 +18,9 @@ import { dailyBodyValue } from '@/lib/detection/body-daily-value';
 import { computeRawConnection } from '@/lib/detection/compute-connection';
 import { addDays, dateToString } from '@/lib/date-utils';
 import { buildDayScores } from '@/lib/day-scores';
-import { DOMAIN_NAMES, SLIDER_LABELS } from '@/lib/domains';
+import { ALL_DOMAINS, DOMAIN_COPY, SLIDER_LABELS } from '@/lib/domains';
+import { BODY_DOMAINS, CHECKIN_BODY_DOMAIN_ORDER } from '@/lib/body/constants';
+import { rollingBodyBaseline } from '@/lib/detection/body-baseline';
 import { computeDomainTrends, periodTrendArrow } from '@/lib/report/period-trend';
 // The site's copy of the row rule, which the homepage runs in the browser.
 import { rowMeta, trendRow } from '../../src/lib/report-row';
@@ -235,15 +237,18 @@ for (const b of rows('baselines')) if (b.is_current) baselineMap[b.domain] = b.b
 const periodDates: string[] = [];
 for (let d = reportFrom; d <= reportTo; d = addDays(d, 1)) periodDates.push(d);
 const scoreOn = new Map(dayScores.map(d => [d.date, d.scores]));
-const LABEL = DOMAIN_NAMES as Record<string, string>;
+const LABEL = Object.fromEntries(Object.entries(DOMAIN_COPY as Record<string, { label: string }>).map(([k, v]) => [k, v.label]));
 const anchorFirst = dayScores[0].date;
 const anchorLast = dayScores[dayScores.length - 1].date;
-// The report lists mind domains alphabetically by label.
-const sparkRows = mindDomains.map(key => {
-  const values = periodDates.map(d => {
-    const v = scoreOn.get(d)?.[key as never] as number | undefined;
-    return v == null ? null : Math.round(v * 1000) / 1000;
-  });
+const round3 = (v: number | null | undefined) => (v == null ? null : Math.round(v * 1000) / 1000);
+
+// Every mind domain the app offers. The ones Aisha tracks get her rows, checked
+// against the report's own computeDomainTrends; the others have no line, as
+// her report has none.
+const mindRows = (ALL_DOMAINS as string[]).map(key => {
+  if (!LABEL[key]) fail(`no label for ${key}`);
+  const tracked = mindDomains.includes(key);
+  if (!tracked) return { key, label: LABEL[key], area: 'mind', tracked, baseline: null, values: [], meta: null, arrow: null };
   const exact = periodDates.map(d => (scoreOn.get(d)?.[key as never] as number | undefined) ?? null);
   const mine = trendRow(periodDates, exact, anchorFirst, anchorLast);
   const app = trends.byDomain[key];
@@ -251,19 +256,47 @@ const sparkRows = mindDomains.map(key => {
     fail(`${key}: src/lib/report-row.ts no longer matches the report's computeDomainTrends`);
   }
   if (baselineMap[key] == null) fail(`no current baseline for ${key}`);
-  return { key, label: LABEL[key] ?? key, baseline: baselineMap[key], values, meta: rowMeta(baselineMap[key], mine), arrow: mine.arrow };
-}).sort((a, b) => a.label.localeCompare(b.label));
-// The check-in's sliders: Aisha's domains in the app's order, with the app's
-// own words at each end.
-const sliders = mindDomains.map(key => {
-  const ends = (SLIDER_LABELS as Record<string, { low: string; high: string }>)[key];
-  if (!ends || !LABEL[key]) fail(`no slider words for ${key}`);
-  return { key, label: LABEL[key], low: ends.low, high: ends.high };
+  return { key, label: LABEL[key], area: 'mind', tracked, baseline: baselineMap[key], values: exact.map(round3), meta: rowMeta(baselineMap[key], mine), arrow: mine.arrow };
+}).sort((a, b) => a.label.localeCompare(b.label)); // the report lists mind rows alphabetically
+
+// Body rows, as generate-report.ts builds them: each body check-in's daily
+// value (dailyBodyValue; its buildBodyDayScores is private, so mirrored here),
+// a rolling body baseline, and computeDomainTrends over the body days.
+const bodyIn = rows('body_checkins').filter(b => b.entry_date >= reportFrom && b.entry_date <= reportTo)
+  .sort((a, b) => a.entry_date.localeCompare(b.entry_date));
+const bodyTracked = (CHECKIN_BODY_DOMAIN_ORDER as string[]).filter(d => bodyIn.some(b => dailyBodyValue(b, d as never) !== null));
+const bodyDayScores = bodyIn.map(b => {
+  const scores: Record<string, number> = {};
+  for (const d of bodyTracked) { const v = dailyBodyValue(b, d as never); if (v !== null) scores[d] = v; }
+  return { date: b.entry_date as string, scores };
 });
+const bodyTrends = computeDomainTrends(bodyDayScores, bodyTracked);
+const bodyScoreOn = new Map(bodyDayScores.map(d => [d.date, d.scores]));
+const bodyRows = (CHECKIN_BODY_DOMAIN_ORDER as string[]).map(key => {
+  const label = (BODY_DOMAINS as Record<string, { label: string }>)[key].label;
+  if (!bodyTracked.includes(key)) return { key, label, area: 'body', tracked: false, baseline: null, values: [], meta: null, arrow: null };
+  const exact = periodDates.map(d => bodyScoreOn.get(d)?.[key] ?? null);
+  const baseline = rollingBodyBaseline(bodyDayScores.map(d => d.scores[key]).filter((v): v is number => v !== undefined));
+  const mine = trendRow(periodDates, exact, bodyDayScores[0].date, bodyDayScores[bodyDayScores.length - 1].date);
+  const app = bodyTrends.byDomain[key];
+  if (!app || !same(mine.earlier!, app.earlier) || !same(mine.recent!, app.recent) || mine.arrow !== periodTrendArrow(app)) {
+    fail(`${key}: src/lib/report-row.ts no longer matches the report's body trends`);
+  }
+  return { key, label, area: 'body', tracked: true, baseline, values: exact.map(round3), meta: rowMeta(baseline, mine), arrow: mine.arrow };
+});
+
+// The check-in's sliders: every mind domain, in the app's order, with the
+// app's own words at each end.
+const sliders = (ALL_DOMAINS as string[]).map(key => {
+  const ends = (SLIDER_LABELS as Record<string, { low: string; high: string }>)[key];
+  if (!ends) fail(`no slider words for ${key}`);
+  return { key, label: LABEL[key], low: ends.low, high: ends.high, tracked: mindDomains.includes(key) };
+});
+const sparkRows = [...mindRows, ...bodyRows];
 const sparklines = { from: reportFrom, to: reportTo, reportDate: nowIso.slice(0, 10), anchorFirst, anchorLast, dates: periodDates, rows: sparkRows, sliders };
 
 writeFileSync(outPath, JSON.stringify({ builtFor: nowIso.slice(0, 10), dizziness, sleep, gutAnxiety, export: { files }, deleteWeek, sparklines }, null, 1) + '\n');
-for (const r of sparkRows) console.log(`  report row: ${r.label} ${r.arrow}  ${r.meta}`);
+for (const r of sparkRows) console.log(`  report row: ${r.area} ${r.label} ${r.tracked ? `${r.arrow}  ${r.meta}` : '(not tracked)'}`);
 console.log(`dizziness worse in the morning on ${dizziness.held} of ${dizziness.total} days`);
 console.log(`after a poor night (${sleepFrom} to ${sleepTo}): ${sleepSummary.map(s => `${s.domain} ${s.difference} lower, ${s.poor} poor / ${s.good} good`).join('; ')}`);
 console.log(`gut and anxiety: ${gutDays.length} days, ${gutFrom} to ${gutTo}`);

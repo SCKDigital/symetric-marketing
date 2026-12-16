@@ -1,18 +1,30 @@
 ---
-// The visitor's own check-in, in the hero: five sliders (Aisha's domains, the
-// app's words at each end), and Save adds the entry as "today" to page 6 of
-// her sample report, the Domain sparklines page. Each row's figures then
-// change the way the report would work them out (src/lib/report-row.ts,
-// checked against the app's own code by scripts/aisha-evidence.mjs).
+// The visitor's own check-in, in the hero.
+//
+// Pick what you'd track (the app's mind and body measurements, never a
+// condition), and the report preview keeps only those rows. Move the sliders
+// for the mind ones and Save: the entry lands as "today" on the report's
+// sparkline rows, each row's figures recomputed the way the report works them
+// out (src/lib/report-row.ts, checked against the app's own code by
+// scripts/aisha-evidence.mjs). Body is the app's once-a-day evening check-in,
+// so it has rows here but no slider.
 //
 // Nothing leaves the page: no form submission, no request, no storage.
-// Without JavaScript the sliders still move but there's no Save, and the
-// report rows show as printed.
+// Without JavaScript there is no picker and no Save, and the rows show
+// Aisha's report as printed.
 import ev from "../data/evidence.json";
 
 interface Props {
   heading: string;
   intro: string;
+  pickerLabel: string;
+  pickerHint: string;
+  mindLabel: string;
+  bodyLabel: string;
+  minNote: string;
+  untracked: string;
+  untrackedYou: string;
+  bodyNote: string;
   saveLabel: string;
   againLabel: string;
   privacy: string;
@@ -20,13 +32,14 @@ interface Props {
   previewCaption: string;
   youLabel: string;
 }
-const { heading, intro, saveLabel, againLabel, privacy, savedNote, previewCaption, youLabel } = Astro.props;
+const p = Astro.props;
 const sp = ev.sparklines;
 
 const TOKEN: Record<string, string> = {
   mood: "--mood", energy: "--energy", anxiety: "--anxiety", concentration: "--concentration",
   irritability: "--irritability", social_battery: "--social", sensory_sensitivity: "--sensory", motivation: "--motivation",
 };
+const tokenOf = (row: { key: string; area: string }) => (row.area === "body" ? "--body" : TOKEN[row.key]);
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const day = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
@@ -35,7 +48,8 @@ const longDay = (iso: string) => `${+iso.slice(8, 10)} ${LONG[+iso.slice(5, 7) -
 // One slot per day of the period, plus one for today, kept empty until Save.
 const SLOTS = sp.dates.length + 1;
 const X = (i: number) => ((i + 0.5) / SLOTS) * 1000;
-const Y = (v: number) => (1 - (v - 1) / 9) * 100;
+// Mind scores run 1 to 10, body 0 to 10.
+const Y = (v: number, area: string) => (area === "body" ? 1 - v / 10 : 1 - (v - 1) / 9) * 100;
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const pct = (n: number) => `${Math.round(n * 100) / 100}%`;
 
@@ -44,69 +58,104 @@ const rows = sp.rows.map((row) => {
   let pen = false;
   row.values.forEach((v, i) => {
     if (v == null) { pen = false; return; }
-    d += `${pen ? "L" : "M"}${r1(X(i))},${r1(Y(v))} `;
+    d += `${pen ? "L" : "M"}${r1(X(i))},${r1(Y(v, row.area))} `;
     pen = true;
   });
-  return { ...row, token: TOKEN[row.key], d, bandTop: Y(row.baseline + 0.5), bandH: Y(row.baseline - 0.5) - Y(row.baseline + 0.5) };
+  const band = row.baseline != null ? { top: Y(row.baseline + 0.5, row.area), h: Y(row.baseline - 0.5, row.area) - Y(row.baseline + 0.5, row.area) } : null;
+  // The picker starts on Aisha's five mind measurements; body rows are there to add.
+  return { ...row, token: tokenOf(row), d, band, on: row.tracked && row.area === "mind" };
 });
+const mindRows = rows.filter((r) => r.area === "mind");
+const bodyRows = rows.filter((r) => r.area === "body");
 const todayLeft = pct(X(SLOTS - 1) / 10);
 ---
 
 <div class="try" data-try>
   <section class="try-card" aria-labelledby="try-h">
-    <h2 id="try-h" class="try-h">{heading}</h2>
-    <p class="try-intro">{intro}</p>
+    <h2 id="try-h" class="try-h">{p.heading}</h2>
+    <p class="try-intro">{p.intro}</p>
+
+    <!-- Shown once the script runs: without it there's nothing to reshape.
+         Folded by default, so the check-in and the report stay close
+         together; the summary says what's picked. -->
+    <details class="pick-wrap" data-picker hidden>
+    <summary><span>{p.pickerLabel}</span><span class="pick-count" data-pick-count></span></summary>
+    <fieldset class="pick">
+      <legend class="sr-only">{p.pickerLabel}</legend>
+      <p class="pick-hint">{p.pickerHint}</p>
+      <p class="pick-group">{p.mindLabel}</p>
+      <div class="pick-chips">
+        {mindRows.map((r) => (
+          <button type="button" class="pick-chip" data-pick={r.key} data-area="mind" aria-pressed={String(r.on)}><i class="try-dot" style={`background:var(${r.token})`}></i>{r.label}</button>
+        ))}
+      </div>
+      <p class="pick-note" data-min-note hidden>{p.minNote}</p>
+      <p class="pick-group">{p.bodyLabel}</p>
+      <div class="pick-chips">
+        {bodyRows.map((r) => (
+          <button type="button" class="pick-chip" data-pick={r.key} data-area="body" aria-pressed={String(r.on)}><i class="try-dot" style="background:var(--body)"></i>{r.label}</button>
+        ))}
+      </div>
+    </fieldset>
+    </details>
+
     <div class="try-sliders">
       {sp.sliders.map((s) => (
-        <div class="try-slider">
+        <div class="try-slider" data-slider={s.key} hidden={!s.tracked}>
           <label for={`try-${s.key}`}><i class="try-dot" style={`background:var(${TOKEN[s.key]})`}></i>{s.label}<output id={`try-${s.key}-out`} for={`try-${s.key}`}>5</output></label>
-          <input id={`try-${s.key}`} type="range" min="1" max="10" step="1" value="5" data-key={s.key} aria-valuetext={`5 out of 10`} />
+          <input id={`try-${s.key}`} type="range" min="1" max="10" step="1" value="5" data-key={s.key} aria-valuetext="5 out of 10" />
           <div class="try-ends" aria-hidden="true"><span>{s.low}</span><span>{s.high}</span></div>
         </div>
       ))}
     </div>
+    <p class="try-bodynote" data-body-note hidden>{p.bodyNote}</p>
     <div class="try-actions">
-      <button type="button" class="btn btn-primary try-save" data-save hidden>{saveLabel}</button>
-      <button type="button" class="try-again" data-again hidden>{againLabel}</button>
+      <button type="button" class="btn btn-primary try-save" data-save hidden>{p.saveLabel}</button>
+      <button type="button" class="try-again" data-again hidden>{p.againLabel}</button>
     </div>
-    <p class="try-privacy">{privacy}</p>
-    <p class="try-saved" data-saved hidden>{savedNote}</p>
+    <p class="try-privacy">{p.privacy}</p>
+    <p class="try-saved" data-saved hidden>{p.savedNote}</p>
   </section>
 
   <figure class="try-report">
     <div class="rp-head">
-      <span><b>SYMETRIC</b> · Mind Charts</span>
-      <span>Page 6 of 20 · {longDay(sp.reportDate)}</span>
+      <span><b>SYMETRIC</b> · Sample report</span>
+      <span>{longDay(sp.reportDate)}</span>
     </div>
-    <div class="rp-label">
-      <span>Domain sparklines</span>
-      <span data-period>{day(sp.from)} – {day(sp.to)}</span>
-    </div>
-    {rows.map((row, i) => (
-      <div class="rp-row" data-row={row.key}>
-        <div class="rp-row-head">
-          <span class="rp-name"><i class="try-dot" style={`background:var(${row.token})`}></i>{row.label} <span data-arrow>{row.arrow}</span></span>
-          <span class="rp-meta" data-meta>{row.meta}</span>
+    {[["Mind Charts", mindRows, "mind"], ["Body Charts", bodyRows, "body"]].map(([title, list, area]) => (
+      <div class="rp-part" data-part={area} hidden={!(list as typeof rows).some((r) => r.on)}>
+        <div class="rp-label">
+          <span>{title} · Domain sparklines</span>
+          <span data-period>{day(sp.from)} – {day(sp.to)}</span>
         </div>
-        <div class="rp-spark">
-          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-            <rect x="0" y={r1(row.bandTop)} width="1000" height={r1(row.bandH)} class="rp-band" />
-            <path d={row.d} style={`stroke:var(${row.token})`} />
-          </svg>
-          <i class="rp-you" data-you hidden style={`left:${todayLeft}`}>{i === 0 && <span>{youLabel}</span>}</i>
-        </div>
+        {(list as typeof rows).map((row, i) => (
+          <div class="rp-row" data-row={row.key} data-area={row.area} hidden={!row.on}>
+            <div class="rp-row-head">
+              <span class="rp-name"><i class="try-dot" style={`background:var(${row.token})`}></i>{row.label} <span data-arrow>{row.arrow ?? ""}</span></span>
+              <span class="rp-meta" data-meta>{row.meta ?? p.untracked}</span>
+            </div>
+            <div class="rp-spark">
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+                {row.band && <rect x="0" y={r1(row.band.top)} width="1000" height={r1(row.band.h)} class="rp-band" />}
+                {row.d && <path d={row.d} style={`stroke:var(${row.token})`} />}
+                {!row.tracked && <line x1="0" x2="1000" y1="50" y2="50" class="rp-none" />}
+              </svg>
+              {area === "mind" && <i class="rp-you" data-you hidden style={`left:${todayLeft}`}><span data-you-label hidden>{p.youLabel}</span></i>}
+            </div>
+          </div>
+        ))}
       </div>
     ))}
     <div class="rp-axis" aria-hidden="true"><span>{day(sp.from)}</span><span data-axis-end>{day(sp.to)}</span></div>
-    <figcaption>{previewCaption}</figcaption>
+    <figcaption>{p.previewCaption}</figcaption>
     <p class="sr-only" aria-live="polite" data-live></p>
   </figure>
 </div>
 
 <script type="application/json" id="try-data" set:html={JSON.stringify({
   dates: sp.dates, reportDate: sp.reportDate, anchorFirst: sp.anchorFirst,
-  rows: sp.rows.map((r) => ({ key: r.key, label: r.label, baseline: r.baseline, values: r.values, meta: r.meta, arrow: r.arrow })),
-  from: day(sp.from), to: day(sp.to), today: day(sp.reportDate),
+  rows: sp.rows.filter((r) => r.area === "mind").map((r) => ({ key: r.key, label: r.label, tracked: r.tracked, baseline: r.baseline, values: r.values, meta: r.meta, arrow: r.arrow })),
+  from: day(sp.from), to: day(sp.to), today: day(sp.reportDate), untracked: p.untracked, untrackedYou: p.untrackedYou,
 })} />
 
 <script>
@@ -117,16 +166,23 @@ const todayLeft = pct(X(SLOTS - 1) / 10);
   const raw = document.getElementById("try-data")?.textContent;
   if (root && raw) {
     const data = JSON.parse(raw) as {
-      dates: string[]; reportDate: string; anchorFirst: string; from: string; to: string; today: string;
-      rows: { key: string; label: string; baseline: number; values: (number | null)[]; meta: string; arrow: string }[];
+      dates: string[]; reportDate: string; anchorFirst: string; from: string; to: string; today: string; untracked: string; untrackedYou: string;
+      rows: { key: string; label: string; tracked: boolean; baseline: number | null; values: (number | null)[]; meta: string | null; arrow: string | null }[];
     };
-    const sliders = [...root.querySelectorAll<HTMLInputElement>('input[type="range"]')];
-    const save = root.querySelector<HTMLButtonElement>("[data-save]")!;
-    const again = root.querySelector<HTMLButtonElement>("[data-again]")!;
-    const saved = root.querySelector<HTMLElement>("[data-saved]")!;
-    const live = root.querySelector<HTMLElement>("[data-live]")!;
-    const period = root.querySelector<HTMLElement>("[data-period]")!;
-    const axisEnd = root.querySelector<HTMLElement>("[data-axis-end]")!;
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const $$ = <T extends HTMLElement>(sel: string) => [...root.querySelectorAll<T>(sel)];
+    const chips = $$<HTMLButtonElement>("[data-pick]");
+    const sliders = $$<HTMLInputElement>('input[type="range"]');
+    const save = $<HTMLButtonElement>("[data-save]");
+    const again = $<HTMLButtonElement>("[data-again]");
+    const saved = $("[data-saved]");
+    const live = $("[data-live]");
+    const minNote = $("[data-min-note]");
+    const bodyNote = $("[data-body-note]");
+    const MIN_MIND = 2;
+    let entry: Record<string, number> | null = null;
+
+    const picked = (area?: string) => chips.filter((c) => c.getAttribute("aria-pressed") === "true" && (!area || c.dataset.area === area)).map((c) => c.dataset.pick!);
 
     for (const s of sliders) {
       const out = document.getElementById(`${s.id}-out`);
@@ -136,43 +192,79 @@ const todayLeft = pct(X(SLOTS - 1) / 10);
       });
     }
 
-    const show = (entry: Record<string, number> | null) => {
+    // Rows and sliders follow the picker; a saved entry stays on the rows it was saved to.
+    const render = () => {
+      const on = new Set(picked());
+      for (const row of $$("[data-row]")) row.hidden = !on.has(row.dataset.row!);
+      for (const part of $$("[data-part]")) part.hidden = !$$(`[data-part="${part.dataset.part}"] [data-row]`).some((r) => !r.hidden);
+      for (const s of $$("[data-slider]")) s.hidden = !on.has(s.dataset.slider!);
+      bodyNote.hidden = picked("body").length === 0;
+      const nMind = picked("mind").length, nBody = picked("body").length;
+      $("[data-pick-count]").textContent = `${nMind} mind${nBody ? ` · ${nBody} body` : ""}`;
+
       const dates = entry ? [...data.dates, data.reportDate] : data.dates;
       const lines: string[] = [];
+      let labelled = false;
       for (const row of data.rows) {
-        const el = root.querySelector<HTMLElement>(`[data-row="${row.key}"]`)!;
+        const el = $(`[data-row="${row.key}"]`);
         const you = el.querySelector<HTMLElement>("[data-you]")!;
+        const youLabel = el.querySelector<HTMLElement>("[data-you-label]")!;
         const meta = el.querySelector<HTMLElement>("[data-meta]")!;
         const arrow = el.querySelector<HTMLElement>("[data-arrow]")!;
-        if (entry) {
-          const v = entry[row.key];
-          const t = trendRow(dates, [...row.values, v], data.anchorFirst, data.reportDate);
-          meta.textContent = rowMeta(row.baseline, t);
-          arrow.textContent = t.arrow;
+        const v = entry?.[row.key];
+        if (v != null) {
+          if (row.tracked && row.baseline != null) {
+            const t = trendRow(dates, [...row.values, v], data.anchorFirst, data.reportDate);
+            meta.textContent = rowMeta(row.baseline, t);
+            arrow.textContent = t.arrow;
+          } else {
+            meta.textContent = data.untrackedYou;
+          }
           you.style.top = `${(1 - (v - 1) / 9) * 100}%`;
           you.hidden = false;
-          lines.push(`${row.label}: ${meta.textContent}`);
+          youLabel.hidden = labelled || el.hidden;
+          if (!el.hidden) { labelled = true; lines.push(`${row.label}: ${meta.textContent}`); }
         } else {
-          meta.textContent = row.meta;
-          arrow.textContent = row.arrow;
+          meta.textContent = row.meta ?? data.untracked;
+          arrow.textContent = row.arrow ?? "";
           you.hidden = true;
         }
       }
-      period.textContent = `${data.from} – ${entry ? data.today : data.to}`;
-      axisEnd.textContent = entry ? `${data.today} (today)` : data.to;
+      // Only the mind rows gain today; body comes from the evening check-in.
+      for (const el of $$('[data-part="mind"] [data-period]')) el.textContent = `${data.from} – ${entry ? data.today : data.to}`;
+      $("[data-axis-end]").textContent = entry ? `${data.today} (today)` : data.to;
       saved.hidden = !entry;
       again.hidden = !entry;
-      live.textContent = entry ? `Added as today. ${lines.join(". ")}.` : "";
+      return lines;
     };
 
+    for (const chip of chips) {
+      chip.addEventListener("click", () => {
+        const turningOff = chip.getAttribute("aria-pressed") === "true";
+        // As in the app: at least two mind measurements.
+        if (turningOff && chip.dataset.area === "mind" && picked("mind").length <= MIN_MIND) {
+          minNote.hidden = false;
+          return;
+        }
+        minNote.hidden = true;
+        chip.setAttribute("aria-pressed", String(!turningOff));
+        render();
+      });
+    }
+
+    $("[data-picker]").hidden = false;
+    render();
     save.hidden = false;
     save.addEventListener("click", () => {
-      show(Object.fromEntries(sliders.map((s) => [s.dataset.key!, Number(s.value)])));
+      const on = new Set(picked("mind"));
+      entry = Object.fromEntries(sliders.filter((s) => on.has(s.dataset.key!)).map((s) => [s.dataset.key!, Number(s.value)]));
+      const lines = render();
+      live.textContent = `Added as today. ${lines.map((l) => l.replace(/\.$/, "")).join(". ")}.`;
       // On a phone the report sits under the card: bring it into view, or
       // Save would look like it did nothing. Instantly for anyone who has
       // asked for less motion, here or in their system settings.
-      const report = root.querySelector<HTMLElement>(".try-report");
-      if (report && report.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      const report = $(".try-report");
+      if (report.getBoundingClientRect().top > window.innerHeight * 0.6) {
         const still = document.documentElement.getAttribute("data-theme") === "comfort" || matchMedia("(prefers-reduced-motion: reduce)").matches;
         report.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
       }
@@ -182,18 +274,38 @@ const todayLeft = pct(X(SLOTS - 1) / 10);
         s.value = "5";
         s.dispatchEvent(new Event("input"));
       }
-      show(null);
-      sliders[0]?.focus();
+      entry = null;
+      live.textContent = "";
+      render();
+      sliders.find((s) => !s.closest<HTMLElement>("[data-slider]")!.hidden)?.focus();
     });
   }
 </script>
 
 <style>
-  .try { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; max-width: 1080px; margin: 48px auto 0; text-align: left; align-items: start; }
+  .try { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 20px; max-width: 1080px; margin: 48px auto 0; text-align: left; align-items: start; }
   .try-card, .try-report { background: var(--band); border-radius: 30px; padding: 24px; }
   .try-h { margin: 0; font-size: 22px; letter-spacing: -.02em; }
   .try-intro { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
-  .try-sliders { display: grid; gap: 18px; margin-top: 20px; }
+
+  /* The picker: chips like the app's, selection shown by fill and by shape
+     (a selected chip rounds further), never by colour alone. */
+  .pick-wrap { margin-top: 16px; border-radius: 16px; background: var(--card); }
+  .pick-wrap > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; font-size: 15px; font-weight: 700; cursor: pointer; list-style: none; border-radius: 16px; }
+  .pick-wrap > summary::-webkit-details-marker { display: none; }
+  .pick-wrap > summary::after { content: "+"; font-weight: 500; color: var(--ink-2); }
+  .pick-wrap[open] > summary::after { content: "\2212"; }
+  .pick-count { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .pick { margin: 0; padding: 0 16px 16px; border: 0; min-width: 0; }
+  .pick-hint { font-size: 13px; color: var(--ink-2); }
+  .pick-group { margin-top: 12px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .pick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .pick-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 15px; background: var(--band); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: border-radius .16s var(--ease-out), background-color .16s var(--ease-out); }
+  .pick-chip[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); border-radius: 21px; }
+  .pick-note { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+
+  .try-sliders { display: grid; gap: 18px; margin-top: 22px; }
+  .try-slider[hidden] { display: none; }
   .try-slider label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
   .try-slider output { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 700; }
   .try-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -209,6 +321,7 @@ const todayLeft = pct(X(SLOTS - 1) / 10);
   .try-slider input:focus-visible { outline: none; }
   .try-slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--band), 0 0 0 4px var(--brand); }
   .try-slider input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--band), 0 0 0 4px var(--brand); }
+  .try-bodynote { margin-top: 14px; font-size: 13px; color: var(--ink-2); }
 
   .try-actions { display: flex; flex-direction: column; gap: 4px; margin-top: 20px; }
   .try-save { width: 100%; min-height: 52px; }
@@ -216,13 +329,15 @@ const todayLeft = pct(X(SLOTS - 1) / 10);
   .try-privacy { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
   .try-saved { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
 
-  /* Page 6, in the site's colours rather than as white paper, so the top of
-     the page never glares. Lines take each measurement's colour. */
+  /* The report's chart rows, in the site's colours rather than as white
+     paper, so the top of the page never glares. Lines take each
+     measurement's colour; every body symptom shares the one body colour. */
   .try-report { margin: 0; }
   .rp-head, .rp-label { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--ink-2); }
   .rp-head { padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
   .rp-head b { letter-spacing: .12em; color: var(--ink); }
-  .rp-label { margin-top: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
+  .rp-part[hidden], .rp-row[hidden] { display: none; }
+  .rp-label { margin-top: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
   .rp-row { margin-top: 12px; }
   .rp-row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
   .rp-name { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
@@ -231,10 +346,12 @@ const todayLeft = pct(X(SLOTS - 1) / 10);
   .rp-spark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .rp-spark path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
   .rp-band { fill: var(--card); }
+  .rp-none { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
   /* The visitor's entry: a ring in ink, so it reads as "not Aisha's" by shape. */
   .rp-you { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--band); box-sizing: border-box; transition: top .28s var(--ease-out); }
   .rp-you[hidden] { display: none; }
   .rp-you span { position: absolute; right: 14px; top: -7px; font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap; font-style: normal; }
+  .rp-you span[hidden] { display: none; }
   .rp-axis { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--mute); }
   .try-report figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
 
