@@ -27,7 +27,7 @@ const mindDomains = [
 
 <BaseLayout title={c.seoTitle} description={c.seoDescription}>
   <div class="shell">
-    <section class="page-head acc-energy" style="max-width:none">
+    <section class="page-head" style="max-width:none">
       <div class="grid-2" style="gap:48px;align-items:center">
         <div>
           <p class="eyebrow">{c.eyebrow}</p>
@@ -46,11 +46,11 @@ const mindDomains = [
     </section>
 
     <!-- ============ MIND + SLEEP ============ -->
-    <section class="sec acc-concentration" aria-labelledby="core-h">
+    <section class="sec" aria-labelledby="core-h">
       <p class="eyebrow">{c.core.eyebrow}</p>
       <h2 id="core-h">{c.core.heading}</h2>
       <div class="grid-2" style="margin-top:32px">
-        <div class="card acc-mood">
+        <div class="card">
           <i class="mark"></i>
           <h3>{c.core.mindTitle}</h3>
           <p set:html={inline(c.core.mindText)} />
@@ -69,12 +69,12 @@ const mindDomains = [
       <!-- How check-ins bend around a day, and the dated events every pattern
            is read against. Both apply to mind and body alike. -->
       <div class="grid-2" style="margin-top:16px">
-        <div class="card acc-concentration">
+        <div class="card">
           <i class="mark"></i>
           <h3>{c.core.dayTitle}</h3>
           <p set:html={inline(c.core.dayText)} />
         </div>
-        <div class="card acc-motivation">
+        <div class="card">
           <i class="mark"></i>
           <h3>{c.core.eventsTitle}</h3>
           <p set:html={inline(c.core.eventsText)} />
@@ -85,7 +85,7 @@ const mindDomains = [
     </section>
 
     <!-- ============ BODY ============ -->
-    <section class="panel acc-anxiety" aria-labelledby="body-h" style="margin-top:96px">
+    <section class="panel acc-body" aria-labelledby="body-h" style="margin-top:96px">
       <p class="eyebrow">{c.body.eyebrow}</p>
       <h2 id="body-h">{c.body.heading}</h2>
       <p class="muted" style="margin-top:16px;max-width:40em;font-size:18px" set:html={inline(c.body.intro)} />
@@ -130,7 +130,7 @@ const mindDomains = [
     </section>
 
     <!-- ============ CYCLE ============ -->
-    <section class="sec acc-irritability" aria-labelledby="cycle-h">
+    <section class="sec" aria-labelledby="cycle-h">
       <p class="eyebrow">{c.cycle.eyebrow}</p>
       <h2 id="cycle-h">{c.cycle.heading}</h2>
       <p class="muted" style="margin-top:16px;max-width:40em" set:html={inline(c.cycle.text)} />
@@ -140,7 +140,7 @@ const mindDomains = [
     </section>
 
     <!-- ============ CLOSE ============ -->
-    <section class="closing acc-motivation" aria-labelledby="close-h">
+    <section class="closing" aria-labelledby="close-h">
       <h2 id="close-h">{c.closing.heading}</h2>
       <div class="cta-row">
         <a class="btn btn-primary" href="/#demo">{c.closing.tryLabel}</a>
@@ -151,7 +151,7 @@ const mindDomains = [
 </BaseLayout>
 
 <style>
-  .when { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--acc); margin-bottom: 8px; }
+  .when { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }
   .sub { margin-top: 48px; font-size: 20px; }
 
   /* The body areas: a quiet three-column list, each name with the app's own

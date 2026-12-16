@@ -104,10 +104,10 @@ who:
 data:
   heading: Where your entries go.
   cards:
-    - title: Stored in your own encrypted account
-      text: No other user and no unauthenticated request can reach it. That’s how it survives a lost phone.
     - title: Who can open your entries
       text: 'Only named staff, and only to answer a support request, fix a fault or keep the service secure. Every access is logged. Your entries are never sold, and there are no ads or data partners.'
+    - title: Stored in your own encrypted account
+      text: No other user and no unauthenticated request can reach it. That’s how it survives a lost phone.
     - title: 'Take it or delete it, any time'
       text: 'Export as CSV or JSON, delete a date range, or lock the app with a PIN.'
   linkText: The full details

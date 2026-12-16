@@ -66,9 +66,11 @@
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Type: one sans family, weight carries hierarchy. The app itself uses the
-     platform's system font; DM Sans was the original web app's face. */
-  --font: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Type: the design system's two faces. Figtree for everything people read
+     or press (buttons included); Bricolage Grotesque 800 for headings and
+     big figures only. */
+  --font: "Figtree Variable", Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree Variable", Figtree, system-ui, sans-serif;
 }
 
 /* Comfort mode: the design system's Mineral values (its [data-theme="comfort"]).

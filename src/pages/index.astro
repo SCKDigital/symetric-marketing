@@ -27,14 +27,6 @@ if (!entry) throw new Error("src/content/home/home.md is missing");
 const c = entry.data;
 
 
-const icon = (d: string) =>
-  `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const pick = (list: string[], i: number) => list[i % list.length];
-const dataIcons = [
-  icon('<rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path>'),
-  icon('<circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path>'),
-  icon('<path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path>'),
-];
 ---
 
 <BaseLayout title={c.seoTitle} description={c.seoDescription} structuredData>
@@ -87,11 +79,11 @@ const dataIcons = [
           </div>
           <p class="fine" style="margin-top:14px" set:html={inline(c.report.fine)} />
         </div>
-        <div class="fan" aria-hidden="true">
-          <img src="/report/page-01.webp" alt="" width="960" height="742" loading="lazy" />
-          <img src="/report/page-06.webp" alt="" width="960" height="742" loading="lazy" />
-          <img src="/report/page-17.webp" alt="" width="960" height="742" loading="lazy" />
-        </div>
+        <!-- One page, flat, said for what it is: no fanned, rotated stack. -->
+        <figure class="report-page">
+          <img src="/report/page-01.webp" alt="Page 1 of Aisha's sample report: the patterns found in her 90 days, each marked Firm, Partial or Early signal, and the two questions she wants to discuss." width="960" height="742" loading="lazy" />
+          <figcaption>Page 1 of 20 · Sample data</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -167,13 +159,13 @@ const dataIcons = [
     <!-- ============ YOUR DATA ============ -->
     <section class="panel" id="data" aria-labelledby="data-h" style="margin-top:96px">
       <h2 id="data-h" style="max-width:18em;margin-top:0">{c.data.heading}</h2>
-      <!-- Stacked on phones, not a swipe row: the privacy answers are what a
-           wary visitor came for, so none of them may hide behind a swipe. -->
-      <div class="grid-3 stack" style="margin-top:32px">
-        {c.data.cards.map((d, i) => (
-          <div class="card"><span class="iconwrap" set:html={pick(dataIcons, i)} /><h3 style="font-size:18px">{d.title}</h3><p set:html={inline(d.text)} /></div>
+      <!-- Plain facts, no icon cards. It leads with what a privacy page
+           usually buries: who can open her entries. -->
+      <dl class="facts-list">
+        {c.data.cards.map((d) => (
+          <div><dt>{d.title}</dt><dd set:html={inline(d.text)} /></div>
         ))}
-      </div>
+      </dl>
       <!-- Shown, not claimed: her export and a deleted week, in place. -->
       <ExportAndDelete exportHeading={c.data.exportHeading} exportText={c.data.exportText} deleteHeading={c.data.deleteHeading} deleteText={c.data.deleteText} />
       <p style="margin-top:22px;font-weight:600"><a href="/your-data">{c.data.linkText}</a></p>

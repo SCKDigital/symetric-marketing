@@ -10,27 +10,15 @@ export async function getStaticPaths() {
   }));
 }
 
-// One mind-domain accent per page, spread so no colour dominates the site.
-const accents: Record<string, string> = {
-  report: "acc-anxiety",
-  "your-data": "acc-sensory",
-  "for-clinicians": "acc-concentration",
-  "first-six-weeks": "acc-energy",
-  about: "acc-irritability",
-  "how-ai-was-used": "acc-social",
-  guarantee: "acc-mood",
-  support: "acc-motivation",
-  privacy: "acc-concentration",
-  terms: "acc-energy",
-};
+// No page takes a measurement colour: colour on this site names a measurement,
+// and these pages are about none in particular.
 
 const { page } = Astro.props;
 const { Content } = await render(page);
-const acc = accents[page.id] ?? "acc-mood";
 ---
 
 <BaseLayout title={`symetric: ${page.data.title}`} description={page.data.description}>
-  <div class={`shell ${acc}`}>
+  <div class="shell">
     <section class="page-head">
       {page.data.label && <p class="eyebrow">{page.data.label}</p>}
       <h1>{page.data.title}</h1>

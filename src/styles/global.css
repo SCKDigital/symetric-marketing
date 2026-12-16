@@ -30,7 +30,7 @@ body {
 
 p { margin: 0; }
 img { max-width: 100%; display: block; }
-a { color: var(--acc, var(--brand)); }
+a { color: var(--link); }
 
 .shell {
   max-width: 1180px;
@@ -40,9 +40,9 @@ a { color: var(--acc, var(--brand)); }
 @media (max-width: 900px) { .shell { padding: 0 20px; } }
 
 /* ---------- accent ----------
-   Sets --acc to one mind-domain colour for everything inside. On the homepage
-   it is used only where the content is about that domain (the three findings
-   and the six-weeks chart); What it tracks still sets one per section. */
+   Sets --acc to one measurement's colour, for the small .mark on a card that
+   is about that measurement. Nothing else reads it: links, labels, focus
+   rings and icons are chrome, and chrome never takes a data colour. */
 .acc-mood { --acc: var(--mood); }
 .acc-energy { --acc: var(--energy); }
 .acc-anxiety { --acc: var(--anxiety); }
@@ -56,15 +56,15 @@ a { color: var(--acc, var(--brand)); }
 
 /* ---------- type ---------- */
 h1, h2, h3 { margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; }
-h2 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; margin-top: 12px; }
+h1 { font-family: var(--font-display); font-size: clamp(38px, 5.4vw, 64px); line-height: 1; letter-spacing: -.035em; font-weight: 800; }
+h2 { font-family: var(--font-display); font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -.025em; font-weight: 800; margin-top: 12px; }
 h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; font-weight: 700; }
 .eyebrow {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .06em;
   text-transform: uppercase;
-  color: var(--acc, var(--brand));
+  color: var(--ink-2);
 }
 .lede { font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); margin-top: 20px; max-width: 34em; }
 .muted { color: var(--ink-2); }
@@ -95,7 +95,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; font-weight: 700
 }
 .skip-link:focus { top: 16px; }
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid var(--acc, var(--brand));
+  outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
 
@@ -278,7 +278,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .card { background: var(--card); border: 1px solid var(--rule); border-radius: 20px; padding: 26px; }
 .card p { font-size: 16px; color: var(--ink-2); }
 .card h3 + p { margin-top: 10px; }
-.mark { display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--acc, var(--brand)); margin-bottom: 14px; }
+.mark { display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--acc, var(--dot)); margin-bottom: 14px; }
 @media (max-width: 900px) {
   .band { padding: 64px 0; margin-top: 64px; }
   .panel { border-radius: 24px; padding: 32px 20px; }
@@ -315,19 +315,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .hero .cta-row { justify-content: center; margin-top: 30px; }
 .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 22px; font-size: 14px; color: var(--mute); }
 .trust span { display: inline-flex; align-items: center; gap: 7px; }
-.dot { width: 6px; height: 6px; border-radius: 3px; background: var(--acc, var(--brand)); }
+.dot { width: 6px; height: 6px; border-radius: 3px; background: var(--brand); }
 
 .stage { position: relative; max-width: 960px; margin: 56px auto 0; display: flex; justify-content: center; }
+/* The screen's own rounded edge on a raised ground: no drawn bezel, no shadow. */
 .phone {
   position: relative;
   width: 330px;
   border-radius: 46px;
-  background: #1C1F26;
+  background: var(--card);
   padding: 9px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
 }
 /* The recorded check-in, at full brightness: the product, shown working. */
-.phone-screen { display: block; width: 100%; height: auto; border-radius: 38px; background: #0A0C12; }
+.phone-screen { display: block; width: 100%; height: auto; border-radius: 38px; background: var(--paper); }
 /* Says it's sample data, and what the live demo costs to open. */
 .stage-note { max-width: 30em; margin: 18px auto 0; font-size: 13px; line-height: 1.5; color: var(--mute); }
 /* The live demo, laid over the video once started (see index.astro). */
@@ -338,7 +338,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   border: 0;
   border-radius: 48px;
   transform-origin: top left;
-  background: #0A0C12;
+  background: var(--paper);
 }
 /* The demo section (the hero has the visitor's own check-in instead). */
 .demo-sec .stage { margin-top: 40px; }
@@ -354,27 +354,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
 .chip { font-size: 13px; font-weight: 500; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--rule); color: var(--ink-2); }
-.fan { position: relative; height: 360px; }
-.fan img {
-  position: absolute;
-  width: 320px;
-  height: auto;
-  border-radius: 6px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
-  filter: var(--page-dim);
-}
-.fan img:nth-child(1) { left: 0; top: 80px; transform: rotate(-6deg); }
-.fan img:nth-child(2) { left: 130px; top: 30px; transform: rotate(1deg); }
-.fan img:nth-child(3) { left: 260px; top: 90px; transform: rotate(7deg); }
+/* The report, one page flat (dimmed on dark, so white paper doesn't glare). */
+.report-page { margin: 0; }
+.report-page img { width: 100%; height: auto; border-radius: 12px; filter: var(--page-dim); }
+.report-page figcaption { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 @media (max-width: 900px) {
   .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .fan { height: 220px; order: -1; }
-  .fan img { width: 190px; }
-  .fan img:nth-child(1) { top: 50px; }
-  .fan img:nth-child(2) { left: 70px; top: 10px; }
-  .fan img:nth-child(3) { left: 140px; top: 56px; }
+  .report-page { order: -1; }
   .panel .cta-row .btn { width: 100%; }
 }
+
+/* Where your entries go: plain facts, a term and its answer per row. */
+.facts-list { margin: 28px 0 0; display: grid; gap: 0; }
+.facts-list > div { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 4px 32px; padding: 18px 0; border-top: 1px solid var(--rule); }
+.facts-list > div:first-child { border-top: 0; padding-top: 0; }
+.facts-list dt { font-size: 18px; font-weight: 700; }
+.facts-list dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 900px) { .facts-list > div { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- who it's for, and the first weeks ----------
    Centred on wide screens; on a phone eight centred lines are hard to read,
@@ -392,17 +388,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .weeks { margin-top: 32px; }
 }
 
-/* ---------- icon card (your data) ---------- */
-.iconwrap { width: 40px; height: 40px; border-radius: 12px; background: var(--paper); border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-.iconwrap svg { color: var(--acc, var(--brand)); }
 
 /* ---------- pricing ---------- */
-.price .offer { display: inline-block; margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--ink); background: color-mix(in srgb, var(--acc, var(--brand)) 22%, transparent); }
+.price .offer { display: inline-block; margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--ink); background: var(--card); }
 .price .later { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
-.price .amt { font-size: 56px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+.price .amt { font-family: var(--font-display); font-size: 56px; font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--ink); }
 .price ul { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
 .price li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: var(--ink-2); }
-.price li svg { flex-shrink: 0; margin-top: 3px; color: var(--acc, var(--brand)); }
+.price li svg { flex-shrink: 0; margin-top: 3px; color: var(--ink-2); }
 .store { display: flex; gap: 10px; flex-wrap: wrap; }
 .storebtn {
   display: inline-flex;
@@ -425,7 +418,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .faq details { border-bottom: 1px solid var(--rule); padding: 22px 0; }
 .faq summary { font-size: 19px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--acc, var(--brand)); font-weight: 500; }
+.faq summary::after { content: "+"; color: var(--ink-2); font-weight: 500; }
 .faq details[open] summary::after { content: "\2212"; }
 .faq details p { margin-top: 12px; color: var(--ink-2); font-size: 16px; max-width: 40em; }
 
@@ -492,7 +485,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .prose strong, .prose b { font-weight: 700; color: var(--ink); }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: 8px; }
-.prose a { color: var(--acc, var(--brand)); }
+.prose a { color: var(--link); }
 .prose a.btn-primary { color: var(--on-fill); }
 .prose a.btn-ghost { color: var(--ink); }
 .prose blockquote {
