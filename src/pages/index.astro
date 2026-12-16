@@ -53,6 +53,32 @@ const c = entry.data;
       <HeroCheckIn {...c.tryIt} />
     </section>
 
+  </div>
+
+  <!-- ============ WHO IT'S FOR, and the first weeks ============ -->
+  <!-- Recognition, straight after the check-in: who it's for, said plainly,
+       and what the first weeks are like. -->
+  <section class="band who" aria-labelledby="who-h">
+    <div class="shell">
+      <h2 id="who-h" style="max-width:16em;margin:0 auto">{c.who.heading}</h2>
+      <p class="muted who-text" set:html={inline(c.who.text)} />
+
+      <!-- Two by two on phones, never a swipe row. -->
+      <ol class="grid-4 weeks" id="weeks">
+        {c.who.weeks.map((w) => (
+          <li class="card week">
+            <small>{w.when}</small>
+            <b>{w.lead}</b>
+            <span>{w.rest}</span>
+          </li>
+        ))}
+      </ol>
+      <p style="margin-top:28px"><a href="/first-six-weeks">{c.who.linkText}</a></p>
+    </div>
+  </section>
+
+  <div class="shell">
+
     <!-- The at-a-glance facts grid was cut on 2026-12-02: every line repeated
          the hero bullets, the data cards or the price card. "No AI reads your
          entries" moved into the hero bullets. Its words are still in home.md
@@ -95,29 +121,6 @@ const c = entry.data;
     </section>
 
   </div>
-
-  <!-- ============ WHO IT'S FOR, and the first weeks ============ -->
-  <!-- Recognition, after the proof: who it's for, and what the first weeks
-       are like. The six-weeks chart that used to sit here was replaced by the
-       ribbons story that follows (2026-12-16). -->
-  <section class="band who" aria-labelledby="who-h">
-    <div class="shell">
-      <h2 id="who-h" style="max-width:16em;margin:0 auto">{c.who.heading}</h2>
-      <p class="muted who-text" set:html={inline(c.who.text)} />
-
-      <!-- Two by two on phones, never a swipe row. -->
-      <ol class="grid-4 weeks" id="weeks">
-        {c.who.weeks.map((w) => (
-          <li class="card week">
-            <small>{w.when}</small>
-            <b>{w.lead}</b>
-            <span>{w.rest}</span>
-          </li>
-        ))}
-      </ol>
-      <p style="margin-top:28px"><a href="/first-six-weeks">{c.who.linkText}</a></p>
-    </div>
-  </section>
 
   <!-- The headline, drawn, after "who it's for": the hero's own lanes already
        show where an entry lands, so the story sits further down, not straight
