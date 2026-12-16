@@ -19,7 +19,9 @@ import { computeRawConnection } from '@/lib/detection/compute-connection';
 import { addDays, dateToString } from '@/lib/date-utils';
 import { buildDayScores } from '@/lib/day-scores';
 import { ALL_DOMAINS, DOMAIN_COPY, SLIDER_LABELS } from '@/lib/domains';
-import { BODY_DOMAINS, CHECKIN_BODY_DOMAIN_ORDER } from '@/lib/body/constants';
+import { BODY_DOMAINS, BODY_MAP_REGIONS, BREATHLESSNESS_CHARACTER_TAGS, CHECKIN_BODY_DOMAIN_ORDER, PAIN_CHARACTER_TAGS } from '@/lib/body/constants';
+import { BACK_LAYOUT, CENTER_X, FRONT_LAYOUT, HEX_R, VIEW_H, VIEW_W, hexPoints, lateralX, silhouetteSvgMarkup } from '@/lib/body/body-map-geometry';
+import { computeBodySiteFrequency } from '@/lib/report/body-summary';
 import { rollingBodyBaseline } from '@/lib/detection/body-baseline';
 import { computeDomainTrends, periodTrendArrow } from '@/lib/report/period-trend';
 // The site's copy of the row rule, which the homepage runs in the browser.
@@ -293,7 +295,45 @@ const sliders = (ALL_DOMAINS as string[]).map(key => {
   return { key, label: LABEL[key], low: ends.low, high: ends.high, tracked: mindDomains.includes(key) };
 });
 const sparkRows = [...mindRows, ...bodyRows];
-const sparklines = { from: reportFrom, to: reportTo, reportDate: nowIso.slice(0, 10), anchorFirst, anchorLast, dates: periodDates, rows: sparkRows, sliders };
+
+// ── 7. The evening body check-in, as the app draws it ────────────────────────
+// Each body measurement's question and end words (BODY_DOMAINS), the words
+// for what pain and breathlessness feel like, and the body map: the app's
+// own silhouette (body-map-geometry.ts, the same shapes the app and the PDF
+// draw) with a hexagon per site, the subject's left on screen-left. The
+// silhouette is written with two placeholder colours the site's CSS swaps
+// for theme tokens. Aisha's sites, counted by day the way the report's
+// "Where it shows up" does (computeBodySiteFrequency), light the report's map.
+const FILL = '#010101';
+const STROKE = '#020202';
+const regionLabel = (aspect: 'front' | 'back', region: string) =>
+  (BODY_MAP_REGIONS as Record<string, { region: string; label: string }[]>)[aspect].find(r => r.region === region)?.label ?? region;
+const figure = (aspect: 'front' | 'back') => ({
+  silhouette: silhouetteSvgMarkup(aspect, FILL, STROKE).replace(/\s+/g, ' '),
+  hexes: (aspect === 'front' ? FRONT_LAYOUT : BACK_LAYOUT).flatMap(({ region, y, offset }) =>
+    offset === 0
+      ? [{ region, side: null as string | null, label: regionLabel(aspect, region), points: hexPoints(CENTER_X, y, HEX_R) }]
+      : (['L', 'R'] as const).map(side => ({ region, side, label: `${side === 'L' ? 'Left' : 'Right'} ${regionLabel(aspect, region).toLowerCase()}`, points: hexPoints(lateralX(side, offset), y, HEX_R) }))),
+});
+const bodyIdsInRange = new Map(rows('body_checkins').filter(b => b.entry_date >= reportFrom && b.entry_date <= reportTo).map(b => [b.id, b.entry_date]));
+const painSitesIn = rows('body_pain_sites').filter(s => bodyIdsInRange.has(s.body_checkin_id)).map(s => ({ ...s, entry_date: bodyIdsInRange.get(s.body_checkin_id) }));
+const eventsIn = rows('body_events').filter(e => e.event_date >= reportFrom && e.event_date <= reportTo)
+  .map(e => ({ ...e, body_event_sites: rows('body_event_sites').filter(s => s.body_event_id === e.id) }));
+const siteFrequency = computeBodySiteFrequency(painSitesIn as never, eventsIn as never)
+  .map(s => ({ region: s.region, side: s.side, label: s.label, dayCount: s.dayCount }));
+const bodyCheckIn = {
+  domains: (CHECKIN_BODY_DOMAIN_ORDER as string[]).map(key => {
+    const c = (BODY_DOMAINS as Record<string, { label: string; hint: string; lowAnchor: string | null; highAnchor: string }>)[key];
+    return { key, label: c.label, hint: c.hint, low: c.lowAnchor, high: c.highAnchor };
+  }),
+  painTags: PAIN_CHARACTER_TAGS,
+  breathTags: BREATHLESSNESS_CHARACTER_TAGS,
+  map: { viewW: VIEW_W, viewH: VIEW_H, fill: FILL, stroke: STROKE, front: figure('front'), back: figure('back') },
+  siteFrequency,
+  bodyAnchorFirst: bodyDayScores[0].date,
+};
+console.log(`  body map: ${bodyCheckIn.map.front.hexes.length} front and ${bodyCheckIn.map.back.hexes.length} back sites; Aisha's sites: ${siteFrequency.map(s => `${s.label} ${s.dayCount}d`).join(', ')}`);
+const sparklines = { from: reportFrom, to: reportTo, reportDate: nowIso.slice(0, 10), anchorFirst, anchorLast, dates: periodDates, rows: sparkRows, sliders, bodyCheckIn };
 
 writeFileSync(outPath, JSON.stringify({ builtFor: nowIso.slice(0, 10), dizziness, sleep, gutAnxiety, export: { files }, deleteWeek, sparklines }, null, 1) + '\n');
 for (const r of sparkRows) console.log(`  report row: ${r.area} ${r.label} ${r.tracked ? `${r.arrow}  ${r.meta}` : '(not tracked)'}`);

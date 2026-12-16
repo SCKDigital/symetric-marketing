@@ -13,20 +13,35 @@ hero:
     - iOS and Android
 tryIt:
   heading: Try a check-in
-  intro: 'Pick what you’d track, move the sliders, then save. Your entry lands in Aisha’s sample report, as today.'
-  pickerLabel: What would you track?
+  intro: 'Two questions, then save. Your answers land in Aisha’s sample report, as today.'
+  pickerLabel: Change what’s tracked
   pickerHint: 'The report only has rows for what you track. These start on Aisha’s five.'
   mindLabel: Mind · pick 2 to 8
   bodyLabel: Body · optional
   minNote: At least two, as in the app.
   untracked: Aisha doesn’t track this, so her report has no line here.
   untrackedYou: 'Your entry would be its first day.'
-  bodyNote: 'Body symptoms are a separate check-in, once a day in the evening, so the sliders here don’t add to them.'
+  bodyNote: 'In the app this is its own check-in, once a day in the evening.'
+  bodyStepLabel: Evening body check-in
+  mapHint: Where does it hurt or feel unstable?
+  diffuseLabel: 'Diffuse: can’t pin it anywhere'
+  tagsLabel: What did it feel like? (optional)
+  frontLabel: Front
+  backLabel: Back
+  mapLabel: Map
+  listLabel: List
+  leftLabel: Your left
+  rightLabel: Your right
+  selectedLabel: Selected
+  reportMapLabel: Where it shows up
+  reportMapNote: 'Aisha’s sites, shaded by the days she logged them. Yours are ringed once you save.'
+  moreLabel: 'Answer the other {n} too'
+  lessLabel: Just two
   saveLabel: Save
   againLabel: Start again
-  privacy: 'Nothing you set here leaves this page. It isn’t stored anywhere, and reloading clears it.'
+  privacy: 'Nothing you set here leaves this page.'
   savedNote: 'Added as today. In the app, it would join your own record instead.'
-  previewCaption: 'Rows from the chart pages of the sample report, from Aisha’s 90 days of sample data. Each row’s figures change the way the report works them out.'
+  previewCaption: 'Aisha’s 90 days of sample data, one lane per measurement: the wider the ribbon, the higher the score. The dashed outline is typical for her; a shaded column is a day with no check-in. Your entry is the outlined bar at the end.'
   youLabel: You
 insights:
   - label: What moves with what

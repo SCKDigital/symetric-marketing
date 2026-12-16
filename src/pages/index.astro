@@ -178,7 +178,7 @@ const c = entry.data;
           <h2 id="price-h" style="margin-top:0">{c.price.heading}</h2>
           <p class="muted" style="margin-top:14px;font-size:18px" set:html={inline(c.price.text)} />
         </div>
-        <div class="card price" style="padding:40px;border-radius:28px">
+        <div class="card price" style="padding:40px;border-radius:30px">
           {c.price.offer && <p class="offer">{c.price.offer}</p>}
           <p class="amt">{c.price.amount}</p>
           <p class="muted" style="margin-top:6px">{c.price.terms}</p>
@@ -211,7 +211,7 @@ const c = entry.data;
 
     <!-- ============ WHO BUILT IT ============ -->
     <section class="sec" aria-labelledby="founder-h">
-      <div class="card" style="padding:44px;border-radius:28px;max-width:860px;margin:0 auto">
+      <div class="card" style="padding:44px;border-radius:30px;max-width:860px;margin:0 auto">
         <h2 id="founder-h" style="margin-top:0">{c.founder.heading}</h2>
         <p class="muted" style="margin-top:16px;font-size:18px" set:html={inline(c.founder.text)} />
         <p style="margin-top:18px;font-weight:600"><a href="/about">{c.founder.linkText}</a></p>
