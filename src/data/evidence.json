@@ -1,0 +1,697 @@
+{
+ "builtFor": "2026-11-14",
+ "dizziness": {
+  "app": {
+   "sentence": "Your Dizziness tends to be worse first thing than by evening, holding true on 58 of 59 days.",
+   "evidence": "58 of 59 days with both a morning and an evening reading",
+   "confidence": "Firm",
+   "confidenceFull": "Firm: enough data to stand on"
+  },
+  "held": 58,
+  "total": 59,
+  "quality": "solid",
+  "days": [
+   {
+    "date": "2026-08-16",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-08-17",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-08-18",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-08-20",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-08-21",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-08-22",
+    "morning": 7,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-08-23",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-08-24",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-08-25",
+    "morning": 7,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-08-26",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-08-29",
+    "morning": 6,
+    "evening": 2,
+    "held": true
+   },
+   {
+    "date": "2026-08-30",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-08-31",
+    "morning": 5,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-09-01",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-09-02",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-09-03",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-04",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-05",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-07",
+    "morning": 7,
+    "evening": 7,
+    "held": false
+   },
+   {
+    "date": "2026-09-09",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-10",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-12",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-15",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-17",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-18",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-19",
+    "morning": 7,
+    "evening": 5,
+    "held": true
+   },
+   {
+    "date": "2026-09-20",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-21",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-23",
+    "morning": 5,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-25",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-26",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-27",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-28",
+    "morning": 5,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-09-29",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-09-30",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-01",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-03",
+    "morning": 5,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-05",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-06",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-10-07",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-13",
+    "morning": 5,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-14",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-19",
+    "morning": 7,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-20",
+    "morning": 7,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-21",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-10-22",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-10-24",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-27",
+    "morning": 7,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-10-28",
+    "morning": 6,
+    "evening": 5,
+    "held": true
+   },
+   {
+    "date": "2026-10-30",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-10-31",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-11-01",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-11-03",
+    "morning": 7,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-11-04",
+    "morning": 6,
+    "evening": 3,
+    "held": true
+   },
+   {
+    "date": "2026-11-08",
+    "morning": 5,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-11-09",
+    "morning": 6,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-11-10",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-11-12",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   },
+   {
+    "date": "2026-11-13",
+    "morning": 7,
+    "evening": 4,
+    "held": true
+   }
+  ]
+ },
+ "sleep": {
+  "from": "2026-10-08",
+  "to": "2026-11-07",
+  "app": [
+   {
+    "domain": "concentration",
+    "sentence": "Your Concentration tends to be higher after good sleep.",
+    "evidence": "10 good and 5 poor nights compared",
+    "confidence": "Partial",
+    "confidenceFull": "Partial: worth watching another few weeks"
+   },
+   {
+    "domain": "energy",
+    "sentence": "Your Energy tends to be higher after good sleep.",
+    "evidence": "10 good and 5 poor nights compared",
+    "confidence": "Partial",
+    "confidenceFull": "Partial: worth watching another few weeks"
+   }
+  ],
+  "summary": [
+   {
+    "domain": "concentration",
+    "afterGood": 6.5,
+    "afterPoor": 3.6,
+    "difference": 2.9,
+    "good": 10,
+    "poor": 5
+   },
+   {
+    "domain": "energy",
+    "afterGood": 6.2,
+    "afterPoor": 4,
+    "difference": 2.2,
+    "good": 10,
+    "poor": 5
+   }
+  ],
+  "nights": [
+   {
+    "date": "2026-10-08",
+    "sleep": 1,
+    "night": "poor",
+    "concentration": 4,
+    "energy": 3
+   },
+   {
+    "date": "2026-10-13",
+    "sleep": 4,
+    "night": "good",
+    "concentration": 6,
+    "energy": 7
+   },
+   {
+    "date": "2026-10-14",
+    "sleep": 4,
+    "night": "good",
+    "concentration": 6,
+    "energy": 6
+   },
+   {
+    "date": "2026-10-15",
+    "sleep": 4,
+    "night": "good",
+    "concentration": 6,
+    "energy": 6
+   },
+   {
+    "date": "2026-10-18",
+    "sleep": 4,
+    "night": "good",
+    "concentration": 6,
+    "energy": 7
+   },
+   {
+    "date": "2026-10-19",
+    "sleep": 4,
+    "night": "good",
+    "concentration": 6,
+    "energy": 6
+   },
+   {
+    "date": "2026-10-20",
+    "sleep": 5,
+    "night": "good",
+    "concentration": 8,
+    "energy": 7
+   },
+   {
+    "date": "2026-10-21",
+    "sleep": 2,
+    "night": "poor",
+    "concentration": 4,
+    "energy": 5
+   },
+   {
+    "date": "2026-10-28",
+    "sleep": 1,
+    "night": "poor",
+    "concentration": 3,
+    "energy": 4
+   },
+   {
+    "date": "2026-10-29",
+    "sleep": 1,
+    "night": "poor",
+    "concentration": 3,
+    "energy": 4
+   },
+   {
+    "date": "2026-11-02",
+    "sleep": 5,
+    "night": "good",
+    "concentration": 8,
+    "energy": 6
+   },
+   {
+    "date": "2026-11-03",
+    "sleep": 1,
+    "night": "poor",
+    "concentration": 4,
+    "energy": 4
+   },
+   {
+    "date": "2026-11-04",
+    "sleep": 4,
+    "night": "good",
+    "concentration": 7,
+    "energy": 6
+   },
+   {
+    "date": "2026-11-05",
+    "sleep": 4,
+    "night": "good",
+    "concentration": 6,
+    "energy": 6
+   },
+   {
+    "date": "2026-11-06",
+    "sleep": 4,
+    "night": "good",
+    "concentration": 6,
+    "energy": 5
+   }
+  ]
+ },
+ "gutAnxiety": {
+  "from": "2026-09-24",
+  "to": "2026-10-24",
+  "app": {
+   "sentence": "Your Anxiety and Gut tend to move together.",
+   "evidence": "19 days compared",
+   "confidence": "Partial",
+   "confidenceFull": "Partial: worth watching another few weeks"
+  },
+  "days": [
+   {
+    "date": "2026-09-24",
+    "anxiety": 7.5,
+    "gut": 5
+   },
+   {
+    "date": "2026-09-25",
+    "anxiety": 8,
+    "gut": 6
+   },
+   {
+    "date": "2026-09-26",
+    "anxiety": 4,
+    "gut": 5
+   },
+   {
+    "date": "2026-09-27",
+    "anxiety": 7,
+    "gut": 5
+   },
+   {
+    "date": "2026-09-28",
+    "anxiety": 4,
+    "gut": 5
+   },
+   {
+    "date": "2026-09-29",
+    "anxiety": 4,
+    "gut": 4
+   },
+   {
+    "date": "2026-09-30",
+    "anxiety": 6.67,
+    "gut": 5
+   },
+   {
+    "date": "2026-10-01",
+    "anxiety": 7.5,
+    "gut": 3
+   },
+   {
+    "date": "2026-10-04",
+    "anxiety": 5,
+    "gut": 3
+   },
+   {
+    "date": "2026-10-05",
+    "anxiety": 3.5,
+    "gut": 2
+   },
+   {
+    "date": "2026-10-07",
+    "anxiety": 3.33,
+    "gut": 2
+   },
+   {
+    "date": "2026-10-10",
+    "anxiety": 4,
+    "gut": 3
+   },
+   {
+    "date": "2026-10-13",
+    "anxiety": 3.5,
+    "gut": 1
+   },
+   {
+    "date": "2026-10-14",
+    "anxiety": 4,
+    "gut": 2
+   },
+   {
+    "date": "2026-10-19",
+    "anxiety": 4,
+    "gut": 2
+   },
+   {
+    "date": "2026-10-20",
+    "anxiety": 3.5,
+    "gut": 2
+   },
+   {
+    "date": "2026-10-21",
+    "anxiety": 3.5,
+    "gut": 2
+   },
+   {
+    "date": "2026-10-22",
+    "anxiety": 4,
+    "gut": 4
+   },
+   {
+    "date": "2026-10-24",
+    "anxiety": 4,
+    "gut": 2
+   }
+  ]
+ },
+ "export": {
+  "files": [
+   {
+    "name": "symetric_check_ins_2026-11-14.csv",
+    "bytes": 26815,
+    "rows": 270,
+    "preview": "scheduled_date,scheduled_at,completed_at,status,mood,energy,anxiety,concentration,irritability,social_battery,sensory_sensitivity,motivation,notes,edited_at,edit_count\n\"2026-08-16\",\"2026-08-16T08:54:00\",\"2026-08-16T09:00:00\",\"completed\",\"6\",\"2\",\"6\",\"2\",\"\",\"\",\"5\",\"\",\"\",\"\",\"\"\n\"2026-08-16\",\"2026-08-16T13:34:00\",\"\",\"expired\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"2026-08-16\",\"2026-08-16T19:21:00\",\"2026-08-16T19:24:00\",\"completed\",\"7\",\"4\",\"7\",\"3\",\"\",\"\",\"5\",\"\",\"\",\"\",\"\""
+   },
+   {
+    "name": "symetric_sleep_logs_2026-11-14.csv",
+    "bytes": 3052,
+    "rows": 83,
+    "preview": "log_date,sleep_score,hours_slept,skipped,edited_at,edit_count\n\"2026-08-16\",\"1\",\"4.5\",\"false\",\"\",\"\"\n\"2026-08-17\",\"3\",\"6.5\",\"false\",\"\",\"\"\n\"2026-08-18\",\"3\",\"8\",\"false\",\"\",\"\""
+   },
+   {
+    "name": "symetric_patterns_2026-11-14.csv",
+    "bytes": 894,
+    "rows": 7,
+    "preview": "cluster_type,domains,start_date,end_date,ongoing,severity_score,flagged_for_report,data_quality,avg_sleep_during_pattern,user_notes,context_tags\n\"sustained_deviation\",\"anxiety\",\"2026-08-16\",\"2026-08-21\",\"false\",\"17\",\"false\",\"solid\",\"2.5\",\"\",\"\"\n\"sustained_deviation\",\"anxiety\",\"2026-09-19\",\"2026-09-25\",\"false\",\"26.3\",\"false\",\"solid\",\"1.7142857142857142\",\"\",\"\"\n\"sustained_deviation\",\"concentration\",\"2026-09-19\",\"2026-09-24\",\"false\",\"25.8\",\"false\",\"solid\",\"1.5\",\"\",\"\""
+   },
+   {
+    "name": "symetric_markers_2026-11-14.csv",
+    "bytes": 431,
+    "rows": 7,
+    "preview": "marker_date,marker_type,medication_action,label\n\"2026-08-19\",\"cycle_phase\",\"day_one\",\"Day 1\"\n\"2026-08-28\",\"medication\",\"increase\",\"Increased sertraline to 150mg\"\n\"2026-09-16\",\"cycle_phase\",\"day_one\",\"Day 1\""
+   },
+   {
+    "name": "symetric_body_check_ins_2026-11-14.csv",
+    "bytes": 16437,
+    "rows": 76,
+    "preview": "id,created_at,updated_at,entry_date,entered_retroactively,pain_diffuse,edit_count,logged_at,note,fatigue,pain_mechanical,pain_widespread,joint_instability,breathlessness,orthostatic,gut,brain_fog,exhaustion,morning_fatigue,morning_pain_mechanical,morning_orthostatic,morning_logged_at,pain_character,breathlessness_character,pain_sites\n\"body-0\",\"2026-08-16T20:30:00\",\"2026-11-14T12:53:33\",\"2026-08-16\",\"false\",\"false\",\"0\",\"2026-08-16T20:30:00\",\"\",\"6\",\"5\",\"3\",\"7\",\"2\",\"4\",\"4\",\"6\",\"6\",\"7\",\"6\",\"7\",\"2026-08-16T08:15:00\",\"aching\",\"\",\"shoulder (L, front)\"\n\"body-1\",\"2026-08-17T20:30:00\",\"2026-11-14T12:53:33\",\"2026-08-17\",\"false\",\"false\",\"0\",\"2026-08-17T20:30:00\",\"\",\"7\",\"5\",\"4\",\"5\",\"3\",\"3\",\"5\",\"4\",\"4\",\"6\",\"6\",\"6\",\"2026-08-17T08:15:00\",\"aching\",\"\",\"knee (R, front)\"\n\"body-2\",\"2026-08-18T20:30:00\",\"2026-11-14T12:53:33\",\"2026-08-18\",\"false\",\"false\",\"0\",\"2026-08-18T20:30:00\",\"\",\"6\",\"5\",\"5\",\"4\",\"2\",\"4\",\"4\",\"4\",\"7\",\"8\",\"6\",\"6\",\"2026-08-18T08:15:00\",\"aching\",\"\",\"shoulder (L, front)\""
+   },
+   {
+    "name": "symetric_body_events_2026-11-14.csv",
+    "bytes": 974,
+    "rows": 8,
+    "preview": "id,created_at,updated_at,event_date,event_type,entered_retroactively,character,sites\n\"event-8-subluxation\",\"2026-08-24T20:40:00\",\"2026-11-14T12:53:33\",\"2026-08-24\",\"subluxation\",\"false\",\"\",\"knee (R)\"\n\"event-16-palpitations\",\"2026-09-01T20:40:00\",\"2026-11-14T12:53:33\",\"2026-09-01\",\"palpitations\",\"false\",\"\",\"\"\n\"event-22-presyncope\",\"2026-09-07T20:40:00\",\"2026-11-14T12:53:33\",\"2026-09-07\",\"presyncope\",\"false\",\"\",\"\""
+   },
+   {
+    "name": "symetric_export_2026-11-14.json",
+    "bytes": 136572,
+    "rows": null,
+    "preview": "{\n  \"exported_at\": \"2026-11-14T01:00:00.000Z\",\n  \"date_range\": {\n    \"from\": \"2026-08-16\",\n    \"to\": \"2026-11-14\"\n  },\n  \"baselines\": {\n    \"anxiety\": 4,\n    \"concentration\": 6,\n    \"energy\": 5,\n    \"mood\": 7,\n    \"sensory_sensitivity\": 3\n  },\n  \"check_ins\": [\n    {\n      \"date\": \"2026-08-16\",\n      \"time\": \"08:54\",\n      \"status\": \"completed\","
+   }
+  ]
+ },
+ "deleteWeek": {
+  "from": "2026-11-01",
+  "to": "2026-11-07",
+  "removed": {
+   "checkInsAnswered": 14,
+   "checkInsMissed": 7,
+   "sleepLogs": 7,
+   "bodyCheckIns": 6,
+   "painSites": 0,
+   "bodyEvents": 1,
+   "eventSites": 0
+  },
+  "kept": {
+   "patterns": 7,
+   "patternsTouchingWeek": 0,
+   "markers": 7,
+   "appointments": 1,
+   "questions": 2
+  },
+  "csvHeader": "scheduled_date,scheduled_at,completed_at,status,mood,energy,anxiety,concentration,irritability,social_battery,sensory_sensitivity,motivation,notes,edited_at,edit_count",
+  "csvRows": [
+   "\"2026-11-01\",\"2026-11-01T09:14:00\",\"\",\"expired\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"",
+   "\"2026-11-01\",\"2026-11-01T13:22:00\",\"2026-11-01T13:25:00\",\"completed\",\"6\",\"5\",\"4\",\"5\",\"\",\"\",\"3\",\"\",\"\",\"\",\"\"",
+   "\"2026-11-01\",\"2026-11-01T19:41:00\",\"2026-11-01T19:44:00\",\"completed\",\"8\",\"4\",\"4\",\"5\",\"\",\"\",\"3\",\"\",\"\",\"\",\"\"",
+   "\"2026-11-02\",\"2026-11-02T09:08:00\",\"\",\"expired\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"",
+   "\"2026-11-02\",\"2026-11-02T13:53:00\",\"2026-11-02T13:57:00\",\"completed\",\"7\",\"6\",\"3\",\"7\",\"\",\"\",\"3\",\"\",\"\",\"\",\"\"",
+   "\"2026-11-02\",\"2026-11-02T19:24:00\",\"2026-11-02T19:27:00\",\"completed\",\"7\",\"6\",\"4\",\"8\",\"\",\"\",\"3\",\"\",\"\",\"\",\"\""
+  ]
+ }
+}

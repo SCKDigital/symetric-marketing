@@ -14,7 +14,7 @@ const pages = defineCollection({
 // live here, one file each, so Tina can edit them (tina/config.ts mirrors
 // these shapes). Text fields accept **bold**, ==highlight== and [links](/url).
 const titled = z.object({ title: z.string(), text: z.string() });
-const domain = z.enum(["mood", "energy", "anxiety", "concentration", "irritability", "social", "sensory", "motivation"]);
+const domain = z.enum(["mood", "energy", "anxiety", "concentration", "irritability", "social", "sensory", "motivation", "sleep", "body"]);
 
 const home = defineCollection({
   loader: glob({ pattern: "home.md", base: "./src/content/home" }),
@@ -28,7 +28,9 @@ const home = defineCollection({
       reportLabel: z.string(),
       trust: z.array(z.string()),
     }),
-    insights: z.array(z.object({ label: z.string(), text: z.string(), colour: domain })),
+    // evidence names the block of src/data/evidence.json a finding opens to.
+    insights: z.array(z.object({ label: z.string(), text: z.string(), colour: domain, evidence: z.enum(["gut-anxiety", "dizziness", "sleep"]).optional() })),
+    evidence: z.object({ heading: z.string(), text: z.string(), numbersLabel: z.string(), note: z.string() }),
     demo: z.object({ buttonLabel: z.string(), note: z.string() }),
     // The ninety days as ribbons, under the hero. Three captions, in the order
     // the scroll story shows them; the gap's dates are added from the data.
@@ -58,7 +60,15 @@ const home = defineCollection({
       weeks: z.array(z.object({ when: z.string(), lead: z.string(), rest: z.string() })),
       linkText: z.string(),
     }),
-    data: z.object({ heading: z.string(), cards: z.array(titled), linkText: z.string() }),
+    data: z.object({
+      heading: z.string(),
+      cards: z.array(titled),
+      linkText: z.string(),
+      exportHeading: z.string(),
+      exportText: z.string(),
+      deleteHeading: z.string(),
+      deleteText: z.string(),
+    }),
     price: z.object({
       heading: z.string(),
       text: z.string(),

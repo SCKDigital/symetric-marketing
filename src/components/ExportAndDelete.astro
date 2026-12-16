@@ -1,0 +1,123 @@
+---
+// "Where your entries go", shown rather than claimed: Aisha's real export,
+// and what deleting one week of her record removes and keeps.
+//
+// Both come from scripts/aisha-evidence.mjs, which runs the app's own
+// export code (src/lib/data-export.ts) on her sample tables and counts the
+// rows the app's Delete a date range would remove (the four deletes in
+// src/components/settings/data-sheets.tsx). The files themselves are in
+// public/sample-export/ and only download when someone asks for one.
+import ev from "../data/evidence.json";
+
+interface Props { exportHeading: string; exportText: string; deleteHeading: string; deleteText: string }
+const { exportHeading, exportText, deleteHeading, deleteText } = Astro.props;
+
+const files = ev.export.files;
+const kb = (bytes: number) => (bytes < 1024 ? `${bytes} bytes` : `${Math.round(bytes / 1024)} KB`);
+const describe: Record<string, string> = {
+  check_ins: "Every check-in, answered or not, with its scores",
+  sleep_logs: "Each morning's sleep rating and hours",
+  patterns: "The patterns the app found",
+  markers: "Medication, therapy and life-event markers",
+  body_check_ins: "Body check-ins, with pain sites",
+  body_events: "Body events, with where they happened",
+  export: "Everything above in one file, plus appointments and questions",
+};
+const kindOf = (name: string) => name.replace(/^symetric_/, "").replace(/_\d{4}-\d{2}-\d{2}\.(csv|json)$/, "");
+const checkIns = files.find((f) => kindOf(f.name) === "check_ins")!;
+const json = files.find((f) => f.name.endsWith(".json"))!;
+
+const d = ev.deleteWeek;
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// The app's own date format in that sheet (en-GB, day month year).
+const appDate = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+const removed = [
+  `${n(d.removed.checkInsAnswered + d.removed.checkInsMissed, "check-in", "check-ins")}: ${d.removed.checkInsAnswered} answered and ${d.removed.checkInsMissed} that closed unanswered`,
+  n(d.removed.sleepLogs, "sleep log", "sleep logs"),
+  n(d.removed.bodyCheckIns, "body check-in", "body check-ins") + (d.removed.painSites ? `, with ${n(d.removed.painSites, "pain site", "pain sites")}` : ""),
+  n(d.removed.bodyEvents, "body event", "body events") + (d.removed.eventSites ? `, with ${n(d.removed.eventSites, "site", "sites")}` : ""),
+];
+const kept = [
+  `${n(d.kept.patterns, "pattern", "patterns")} the app had already found` + (d.kept.patternsTouchingWeek ? `, ${d.kept.patternsTouchingWeek} of them touching that week` : ""),
+  n(d.kept.markers, "marker", "markers"),
+  n(d.kept.appointments, "appointment", "appointments") + " and " + n(d.kept.questions, "question", "questions") + " for it",
+];
+---
+
+<div class="xd">
+  <details class="xd-item">
+    <summary><span class="xd-title">{exportHeading}</span><span class="xd-sub">{files.length} files · Sample data</span></summary>
+    <div class="xd-body">
+      <p>{exportText}</p>
+      <ul class="xd-files">
+        {files.map((f) => (
+          <li>
+            <a href={`/sample-export/${f.name}`} download>{f.name}</a>
+            <span>{describe[kindOf(f.name)] ?? ""} · {f.rows !== null ? `${f.rows} rows · ` : ""}{kb(f.bytes)}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="xd-label">The first rows of {checkIns.name}</p>
+      <pre class="xd-pre" tabindex="0" aria-label={`The first rows of ${checkIns.name}`}>{checkIns.preview}</pre>
+      <p class="xd-label">The start of {json.name}</p>
+      <pre class="xd-pre" tabindex="0" aria-label={`The start of ${json.name}`}>{json.preview}</pre>
+    </div>
+  </details>
+
+  <details class="xd-item">
+    <summary><span class="xd-title">{deleteHeading}</span><span class="xd-sub">{appDate(d.from)} to {appDate(d.to)} · Sample data</span></summary>
+    <div class="xd-body">
+      <p>{deleteText}</p>
+      <blockquote class="xd-quote">
+        <b>Delete this period?</b>
+        Every check-in, body check-in, body event and sleep log from {appDate(d.from)} to {appDate(d.to)} will be removed. This cannot be undone.
+      </blockquote>
+      <div class="xd-cols">
+        <div>
+          <p class="xd-label">Removed</p>
+          <ul>{removed.map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <div>
+          <p class="xd-label">Kept</p>
+          <ul>{kept.map((k) => <li>{k}</li>)}</ul>
+          <p class="xd-small">To remove everything, Settings has Delete all data and account.</p>
+        </div>
+      </div>
+      <p class="xd-label">The week's first rows in the check-ins file, as they'd go</p>
+      <pre class="xd-pre" tabindex="0" aria-label="The deleted week's first rows in the check-ins file"><span class="xd-head">{d.csvHeader}</span>{"\n"}{d.csvRows.map((r) => <><del>{r}</del>{"\n"}</>)}</pre>
+    </div>
+  </details>
+</div>
+
+<style>
+  /* minmax(0, 1fr): the file previews are long unbroken lines, and must
+     scroll inside their box rather than widen the page. */
+  .xd { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .xd-item { min-width: 0; background: var(--card); border-radius: 22px; }
+  .xd-item > summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 20px 24px; min-height: 44px; cursor: pointer; list-style: none; border-radius: 22px; }
+  .xd-item > summary::-webkit-details-marker { display: none; }
+  .xd-title { font-size: 18px; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .xd-item[open] .xd-title { color: var(--ink); text-decoration: none; }
+  .xd-sub { font-size: 14px; color: var(--ink-2); }
+  .xd-body { padding: 0 24px 24px; }
+  .xd-body > p:first-child { color: var(--ink-2); max-width: 44em; }
+  .xd-files { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 2px; }
+  .xd-files li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 8px 0; }
+  .xd-files a { min-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
+  .xd-files span { font-size: 14px; color: var(--ink-2); }
+  .xd-label { margin-top: 22px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .xd-pre { margin: 8px 0 0; padding: 14px 16px; max-height: 260px; overflow: auto; border-radius: 12px; background: var(--paper); color: var(--ink); font: 12.5px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre; }
+  .xd-head { color: var(--ink-2); }
+  .xd-pre del { color: var(--ink-2); text-decoration-thickness: 1.5px; }
+  .xd-quote { margin: 18px 0 0; padding: 16px 18px; border-radius: 16px; background: var(--paper); color: var(--ink-2); max-width: 40em; }
+  .xd-quote b { display: block; margin-bottom: 4px; color: var(--ink); }
+  .xd-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
+  .xd-cols ul { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
+  .xd-small { margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+  @media (max-width: 900px) {
+    .xd-cols { grid-template-columns: minmax(0, 1fr); }
+    .xd-item > summary { padding: 18px 20px; }
+    .xd-body { padding: 0 20px 20px; }
+  }
+</style>

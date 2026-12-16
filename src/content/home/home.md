@@ -15,12 +15,20 @@ insights:
   - label: What moves with what
     text: Your **gut** and your ==anxiety== tend to rise and fall together.
     colour: anxiety
+    evidence: gut-anxiety
   - label: Time of day
     text: 'Your **dizziness** tends to be worse first thing than by evening: true on 58 of 59 days.'
-    colour: energy
+    colour: body
+    evidence: dizziness
   - label: What follows a poor night
     text: 'Next day, ==concentration== runs 2.9 points lower and **energy** 2.2 lower.'
     colour: concentration
+    evidence: sleep
+evidence:
+  heading: What it found in Aisha’s ninety days.
+  text: 'Each of these is in her sample report, found the way the app finds yours. Open one to see the days it rests on.'
+  numbersLabel: Every day, as numbers
+  note: 'Sample data. A pattern is something to talk through with your clinician, not a diagnosis.'
 demo:
   buttonLabel: Start the demo
   note: 'A real check-in, recorded in the app on sample data. The live demo is about 3 MB, and nothing you type in it leaves the page.'
@@ -84,6 +92,10 @@ data:
     - title: 'Take it or delete it, any time'
       text: 'Export as CSV or JSON, delete a date range, or lock the app with a PIN.'
   linkText: The full details
+  exportHeading: See a real export
+  exportText: 'This is Aisha’s export, made by the app’s own export code from her sample data. Yours has the same files and the same columns.'
+  deleteHeading: What deleting a week takes out
+  deleteText: 'Say Aisha deletes the first week of November in Settings, under Delete a date range. This is what goes, and what stays.'
 price:
   heading: One-off payment. No subscription, no ads.
   text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. If you buy at launch, you keep that price. Australia only for now. The guarantee: check in at least twice a day on any 28 of your first 60 days. A one-tap check-in on a bad day counts. If it’s no use to you, [get a full refund](/guarantee), no questions asked.'

@@ -52,6 +52,7 @@ a { color: var(--acc, var(--brand)); }
 .acc-sensory { --acc: var(--sensory); }
 .acc-motivation { --acc: var(--motivation); }
 .acc-sleep { --acc: var(--sleep); }
+.acc-body { --acc: var(--body); }
 
 /* ---------- type ---------- */
 h1, h2, h3 { margin: 0; text-wrap: balance; }
@@ -350,6 +351,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   box-shadow: 0 18px 40px rgba(0, 0, 0, .25);
 }
 .float small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 6px; }
+/* Each finding links down to the days it rests on. A link, not a data colour. */
+.float .float-more { display: inline-flex; align-items: center; min-height: 32px; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--link); }
 .float p { font-size: 14.5px; line-height: 1.45; color: var(--ink); }
 .float b { font-weight: 700; }
 .float-1 { left: 0; top: 110px; }

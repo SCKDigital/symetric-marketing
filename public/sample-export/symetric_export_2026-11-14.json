@@ -1,0 +1,6015 @@
+{
+  "exported_at": "2026-11-14T01:00:00.000Z",
+  "date_range": {
+    "from": "2026-08-16",
+    "to": "2026-11-14"
+  },
+  "baselines": {
+    "anxiety": 4,
+    "concentration": 6,
+    "energy": 5,
+    "mood": 7,
+    "sensory_sensitivity": 3
+  },
+  "check_ins": [
+    {
+      "date": "2026-08-16",
+      "time": "08:54",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 2,
+        "anxiety": 6,
+        "concentration": 2,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-16",
+      "time": "13:34",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-16",
+      "time": "19:21",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 7,
+        "concentration": 3,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-17",
+      "time": "09:03",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-17",
+      "time": "13:24",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 7,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-17",
+      "time": "19:28",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 7,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-18",
+      "time": "09:12",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-18",
+      "time": "13:31",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 8,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-18",
+      "time": "19:30",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 8,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-19",
+      "time": "09:25",
+      "status": "completed",
+      "domains": {
+        "mood": 5,
+        "energy": 4,
+        "anxiety": 6,
+        "concentration": 4,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-19",
+      "time": "13:40",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 4,
+        "anxiety": 7,
+        "concentration": 4,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-19",
+      "time": "19:14",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 7,
+        "concentration": 5,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-20",
+      "time": "09:07",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 3,
+        "anxiety": 6,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-20",
+      "time": "13:50",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 4,
+        "anxiety": 7,
+        "concentration": 3,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-20",
+      "time": "19:26",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-21",
+      "time": "09:00",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 6,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-21",
+      "time": "13:45",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 6,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-21",
+      "time": "19:25",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 7,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-22",
+      "time": "09:05",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-22",
+      "time": "13:24",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-22",
+      "time": "19:45",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-23",
+      "time": "09:04",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-23",
+      "time": "13:46",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-23",
+      "time": "19:48",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-24",
+      "time": "08:56",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-24",
+      "time": "13:29",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 6,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-24",
+      "time": "19:42",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 6,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-25",
+      "time": "08:51",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 3,
+        "anxiety": 7,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-25",
+      "time": "13:53",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-25",
+      "time": "19:39",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 6,
+        "concentration": 5,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-26",
+      "time": "08:54",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 4,
+        "anxiety": 6,
+        "concentration": 6,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-26",
+      "time": "13:35",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 7,
+        "concentration": 7,
+        "sensory_sensitivity": 7
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-26",
+      "time": "19:45",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 6,
+        "concentration": 6,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-27",
+      "time": "09:14",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-27",
+      "time": "13:34",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 7,
+        "concentration": 4,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-27",
+      "time": "19:36",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 7,
+        "anxiety": 7,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-28",
+      "time": "09:09",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 2,
+        "anxiety": 7,
+        "concentration": 3,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-28",
+      "time": "13:27",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 3,
+        "anxiety": 6,
+        "concentration": 3,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-28",
+      "time": "19:13",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-29",
+      "time": "08:52",
+      "status": "completed",
+      "domains": {
+        "mood": 5,
+        "energy": 4,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-29",
+      "time": "13:40",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 6,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-29",
+      "time": "19:17",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 6,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-30",
+      "time": "09:01",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 4,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-30",
+      "time": "13:58",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-30",
+      "time": "19:41",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 6,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-08-31",
+      "time": "09:23",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-31",
+      "time": "13:55",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-08-31",
+      "time": "19:42",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-01",
+      "time": "09:22",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-01",
+      "time": "13:50",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-01",
+      "time": "19:19",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-02",
+      "time": "09:28",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 4,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-02",
+      "time": "13:32",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 6,
+        "concentration": 6,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-02",
+      "time": "19:48",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-03",
+      "time": "09:07",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-03",
+      "time": "13:30",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-03",
+      "time": "19:15",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-04",
+      "time": "08:54",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-04",
+      "time": "13:23",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-04",
+      "time": "19:20",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-05",
+      "time": "09:02",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 3,
+        "anxiety": 4,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-05",
+      "time": "13:53",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-05",
+      "time": "19:42",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-06",
+      "time": "08:54",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 2,
+        "anxiety": 2,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-06",
+      "time": "13:56",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-06",
+      "time": "19:11",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 3,
+        "anxiety": 3,
+        "concentration": 4,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-07",
+      "time": "09:27",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-07",
+      "time": "13:40",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 1,
+        "anxiety": 3,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-07",
+      "time": "19:19",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 1,
+        "anxiety": 4,
+        "concentration": 3,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-08",
+      "time": "09:23",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 7,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-08",
+      "time": "13:39",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 7,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-08",
+      "time": "19:31",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 7,
+        "anxiety": 4,
+        "concentration": 8,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-09",
+      "time": "09:18",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-09",
+      "time": "13:54",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 7,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-09",
+      "time": "19:43",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "time": "09:25",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "time": "13:26",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 7,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-10",
+      "time": "19:38",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 8,
+        "anxiety": 3,
+        "concentration": 7,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-11",
+      "time": "08:59",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-11",
+      "time": "13:22",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-11",
+      "time": "19:17",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-12",
+      "time": "08:51",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 2,
+        "anxiety": 3,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-12",
+      "time": "13:28",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-12",
+      "time": "19:34",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-13",
+      "time": "09:19",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 2
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-13",
+      "time": "13:45",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-13",
+      "time": "19:37",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-14",
+      "time": "09:05",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-14",
+      "time": "13:57",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-14",
+      "time": "19:13",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-15",
+      "time": "09:22",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-15",
+      "time": "13:32",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-15",
+      "time": "19:18",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-16",
+      "time": "09:06",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-16",
+      "time": "13:59",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 5,
+        "anxiety": 2,
+        "concentration": 6,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-16",
+      "time": "19:25",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-17",
+      "time": "08:51",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 2,
+        "anxiety": 4,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-17",
+      "time": "13:45",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 4,
+        "anxiety": 3,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-17",
+      "time": "19:47",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 3,
+        "anxiety": 4,
+        "concentration": 4,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-18",
+      "time": "08:56",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-18",
+      "time": "13:51",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-18",
+      "time": "19:28",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": "Assessment letter came. Good news, apparently. Could not settle all afternoon."
+    },
+    {
+      "date": "2026-09-19",
+      "time": "09:11",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 2,
+        "anxiety": 8,
+        "concentration": 2,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-19",
+      "time": "13:36",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-19",
+      "time": "19:18",
+      "status": "completed",
+      "domains": {
+        "mood": 5,
+        "energy": 3,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-20",
+      "time": "08:53",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 1,
+        "anxiety": 8,
+        "concentration": 1,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-20",
+      "time": "13:56",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 1,
+        "anxiety": 8,
+        "concentration": 1,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-20",
+      "time": "19:14",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 1,
+        "anxiety": 9,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-21",
+      "time": "09:01",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 1,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-21",
+      "time": "13:52",
+      "status": "completed",
+      "domains": {
+        "mood": 5,
+        "energy": 2,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-21",
+      "time": "19:49",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 2,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-22",
+      "time": "09:17",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-22",
+      "time": "13:20",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 1,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-22",
+      "time": "19:22",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 1,
+        "anxiety": 8,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-23",
+      "time": "08:56",
+      "status": "completed",
+      "domains": {
+        "mood": 5,
+        "energy": 1,
+        "anxiety": 8,
+        "concentration": 1,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-23",
+      "time": "13:58",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 1,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-23",
+      "time": "19:18",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 1,
+        "anxiety": 8,
+        "concentration": 1,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-24",
+      "time": "09:22",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-24",
+      "time": "13:46",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 1,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-24",
+      "time": "19:10",
+      "status": "completed",
+      "domains": {
+        "mood": 5,
+        "energy": 1,
+        "anxiety": 8,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": "Couldn't focus at all, reread the same email four times"
+    },
+    {
+      "date": "2026-09-25",
+      "time": "09:04",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 1,
+        "anxiety": 8,
+        "concentration": 2,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-25",
+      "time": "13:34",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 2,
+        "anxiety": 8,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-25",
+      "time": "19:40",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-26",
+      "time": "09:10",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-26",
+      "time": "13:43",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-26",
+      "time": "19:45",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-27",
+      "time": "09:07",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 1,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-27",
+      "time": "13:20",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 2,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-27",
+      "time": "19:17",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 2,
+        "anxiety": 7,
+        "concentration": 1,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-28",
+      "time": "08:56",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-28",
+      "time": "13:39",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-28",
+      "time": "19:46",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-29",
+      "time": "09:01",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-29",
+      "time": "13:56",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-29",
+      "time": "19:40",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-09-30",
+      "time": "09:13",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 6,
+        "concentration": 4,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-30",
+      "time": "13:48",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 7,
+        "concentration": 4,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-09-30",
+      "time": "19:39",
+      "status": "completed",
+      "domains": {
+        "mood": 5,
+        "energy": 4,
+        "anxiety": 7,
+        "concentration": 3,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-01",
+      "time": "09:05",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-01",
+      "time": "13:25",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 3,
+        "anxiety": 7,
+        "concentration": 4,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-01",
+      "time": "19:14",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 8,
+        "concentration": 4,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-02",
+      "time": "09:07",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-02",
+      "time": "13:29",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-02",
+      "time": "19:16",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-03",
+      "time": "09:09",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-03",
+      "time": "13:55",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-03",
+      "time": "19:26",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-04",
+      "time": "08:50",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-04",
+      "time": "13:34",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-04",
+      "time": "19:19",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-05",
+      "time": "09:23",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-05",
+      "time": "13:57",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 7,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-05",
+      "time": "19:29",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 7,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-06",
+      "time": "08:58",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-06",
+      "time": "13:55",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-06",
+      "time": "19:20",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-07",
+      "time": "09:12",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 2,
+        "anxiety": 3,
+        "concentration": 3,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-07",
+      "time": "13:20",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 3,
+        "anxiety": 3,
+        "concentration": 4,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-07",
+      "time": "19:29",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 4,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-08",
+      "time": "08:58",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 3,
+        "anxiety": 3,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-08",
+      "time": "13:46",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 4,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-08",
+      "time": "19:17",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 3,
+        "anxiety": 3,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": "Better day. Walked to the shops and back without needing to sit down."
+    },
+    {
+      "date": "2026-10-09",
+      "time": "08:56",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-09",
+      "time": "13:56",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-09",
+      "time": "19:36",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-10",
+      "time": "08:51",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-10",
+      "time": "13:25",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-10",
+      "time": "19:22",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 5,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-11",
+      "time": "09:20",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-11",
+      "time": "13:41",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-11",
+      "time": "19:20",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-12",
+      "time": "09:12",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-12",
+      "time": "13:45",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-12",
+      "time": "19:34",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-13",
+      "time": "09:27",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-13",
+      "time": "13:57",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-13",
+      "time": "19:44",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 7,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-14",
+      "time": "09:12",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-14",
+      "time": "13:41",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-14",
+      "time": "19:47",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-15",
+      "time": "08:59",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-15",
+      "time": "13:46",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-15",
+      "time": "19:43",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-16",
+      "time": "09:08",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-16",
+      "time": "13:49",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-16",
+      "time": "19:42",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-17",
+      "time": "09:03",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-17",
+      "time": "13:24",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-17",
+      "time": "19:45",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-18",
+      "time": "08:50",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-18",
+      "time": "13:44",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-18",
+      "time": "19:10",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 7,
+        "anxiety": 6,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-19",
+      "time": "09:23",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-19",
+      "time": "13:56",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 7,
+        "sensory_sensitivity": 2
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-19",
+      "time": "19:37",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 2
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-20",
+      "time": "09:21",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 8,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-20",
+      "time": "13:45",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 7,
+        "anxiety": 3,
+        "concentration": 8,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-20",
+      "time": "19:16",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-21",
+      "time": "09:22",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-21",
+      "time": "13:20",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-21",
+      "time": "19:25",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 4,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-22",
+      "time": "09:14",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-22",
+      "time": "13:47",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 7,
+        "anxiety": 4,
+        "concentration": 7,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-22",
+      "time": "19:13",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-23",
+      "time": "09:21",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-23",
+      "time": "13:25",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-23",
+      "time": "19:35",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-24",
+      "time": "08:59",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-24",
+      "time": "13:36",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-24",
+      "time": "19:24",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-25",
+      "time": "08:57",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 4,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-25",
+      "time": "13:24",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-25",
+      "time": "19:42",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-26",
+      "time": "09:07",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-26",
+      "time": "13:47",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 2
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-26",
+      "time": "19:29",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 2
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-27",
+      "time": "09:29",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-27",
+      "time": "13:31",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 3,
+        "anxiety": 3,
+        "concentration": 4,
+        "sensory_sensitivity": 2
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-27",
+      "time": "19:46",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 3,
+        "anxiety": 4,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-28",
+      "time": "09:14",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-28",
+      "time": "13:26",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 3,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-28",
+      "time": "19:29",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 3,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-29",
+      "time": "08:50",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-29",
+      "time": "13:59",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 3,
+        "anxiety": 4,
+        "concentration": 3,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-29",
+      "time": "19:31",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 3,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-10-30",
+      "time": "09:00",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-30",
+      "time": "13:39",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-30",
+      "time": "19:34",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-31",
+      "time": "09:11",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-31",
+      "time": "13:54",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-10-31",
+      "time": "19:22",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-01",
+      "time": "09:14",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-01",
+      "time": "13:22",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-01",
+      "time": "19:41",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-02",
+      "time": "09:08",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-02",
+      "time": "13:53",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 7,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-02",
+      "time": "19:24",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 8,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-03",
+      "time": "09:00",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 2,
+        "anxiety": 5,
+        "concentration": 3,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-03",
+      "time": "13:57",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 4,
+        "anxiety": 5,
+        "concentration": 4,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-03",
+      "time": "19:24",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 4,
+        "anxiety": 5,
+        "concentration": 4,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-04",
+      "time": "08:58",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-04",
+      "time": "13:41",
+      "status": "completed",
+      "domains": {
+        "mood": 6,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-04",
+      "time": "19:34",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 7,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-05",
+      "time": "09:11",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-05",
+      "time": "13:40",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 7,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-05",
+      "time": "19:10",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-06",
+      "time": "09:03",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-06",
+      "time": "13:29",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-06",
+      "time": "19:35",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-07",
+      "time": "09:21",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-07",
+      "time": "13:50",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-07",
+      "time": "19:13",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-08",
+      "time": "08:52",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-08",
+      "time": "13:41",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-08",
+      "time": "19:29",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-09",
+      "time": "09:18",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-09",
+      "time": "13:26",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-09",
+      "time": "19:31",
+      "status": "expired",
+      "domains": {},
+      "notes": null
+    },
+    {
+      "date": "2026-11-10",
+      "time": "09:08",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 6,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-10",
+      "time": "13:59",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-10",
+      "time": "19:36",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 4,
+        "concentration": 7,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-11",
+      "time": "09:26",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 5
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-11",
+      "time": "13:40",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 6,
+        "anxiety": 5,
+        "concentration": 7,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-11",
+      "time": "19:40",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 5,
+        "concentration": 6,
+        "sensory_sensitivity": 6
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-12",
+      "time": "09:16",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 3,
+        "concentration": 7,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-12",
+      "time": "13:51",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 4,
+        "concentration": 6,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-12",
+      "time": "19:24",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 6,
+        "anxiety": 3,
+        "concentration": 7,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-13",
+      "time": "09:13",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 3,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 2
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-13",
+      "time": "13:24",
+      "status": "completed",
+      "domains": {
+        "mood": 8,
+        "energy": 4,
+        "anxiety": 4,
+        "concentration": 5,
+        "sensory_sensitivity": 4
+      },
+      "notes": null
+    },
+    {
+      "date": "2026-11-13",
+      "time": "19:46",
+      "status": "completed",
+      "domains": {
+        "mood": 7,
+        "energy": 5,
+        "anxiety": 5,
+        "concentration": 5,
+        "sensory_sensitivity": 3
+      },
+      "notes": null
+    }
+  ],
+  "sleep_logs": [
+    {
+      "date": "2026-08-16",
+      "sleep_score": 1,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-17",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-18",
+      "sleep_score": 3,
+      "hours_slept": 8,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-19",
+      "sleep_score": 3,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-20",
+      "sleep_score": 2,
+      "hours_slept": 4,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-21",
+      "sleep_score": 3,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-22",
+      "sleep_score": 1,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-23",
+      "sleep_score": 3,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-24",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-25",
+      "sleep_score": 3,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-26",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-27",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-28",
+      "sleep_score": 1,
+      "hours_slept": 5,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-29",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-30",
+      "sleep_score": 3,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-08-31",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-01",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-02",
+      "sleep_score": 4,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-03",
+      "sleep_score": 4,
+      "hours_slept": 8,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-04",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-05",
+      "sleep_score": 2,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-06",
+      "sleep_score": 1,
+      "hours_slept": 4,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-07",
+      "sleep_score": 1,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-08",
+      "sleep_score": 5,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-09",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-10",
+      "sleep_score": 5,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-12",
+      "sleep_score": 2,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-13",
+      "sleep_score": 4,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-14",
+      "sleep_score": 4,
+      "hours_slept": 8,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-17",
+      "sleep_score": 1,
+      "hours_slept": 5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-18",
+      "sleep_score": 4,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-19",
+      "sleep_score": 3,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-20",
+      "sleep_score": 1,
+      "hours_slept": 5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-21",
+      "sleep_score": 2,
+      "hours_slept": 5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-22",
+      "sleep_score": 1,
+      "hours_slept": 5.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-23",
+      "sleep_score": 1,
+      "hours_slept": 5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-24",
+      "sleep_score": 1,
+      "hours_slept": 5.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-25",
+      "sleep_score": 3,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-26",
+      "sleep_score": 3,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-27",
+      "sleep_score": 2,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-28",
+      "sleep_score": 2,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-29",
+      "sleep_score": 5,
+      "hours_slept": 8,
+      "skipped": false
+    },
+    {
+      "date": "2026-09-30",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-01",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-02",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-03",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-04",
+      "sleep_score": 4,
+      "hours_slept": 8,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-05",
+      "sleep_score": 5,
+      "hours_slept": 8,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-07",
+      "sleep_score": 1,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-08",
+      "sleep_score": 1,
+      "hours_slept": 5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-09",
+      "sleep_score": 5,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-11",
+      "sleep_score": 4,
+      "hours_slept": 8,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-12",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-13",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-14",
+      "sleep_score": 4,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-15",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-16",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-17",
+      "sleep_score": 5,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-18",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-19",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-20",
+      "sleep_score": 5,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-21",
+      "sleep_score": 2,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-23",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-24",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-25",
+      "sleep_score": 3,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-26",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-28",
+      "sleep_score": 1,
+      "hours_slept": 5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-29",
+      "sleep_score": 1,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-30",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-10-31",
+      "sleep_score": 5,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-01",
+      "sleep_score": 3,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-02",
+      "sleep_score": 5,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-03",
+      "sleep_score": 1,
+      "hours_slept": 4.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-04",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-05",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-06",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-07",
+      "sleep_score": 2,
+      "hours_slept": 4,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-08",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-09",
+      "sleep_score": 4,
+      "hours_slept": 7.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-10",
+      "sleep_score": 4,
+      "hours_slept": 6.5,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-11",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-12",
+      "sleep_score": 4,
+      "hours_slept": 7,
+      "skipped": false
+    },
+    {
+      "date": "2026-11-13",
+      "sleep_score": 3,
+      "hours_slept": 6.5,
+      "skipped": false
+    }
+  ],
+  "patterns": [
+    {
+      "cluster_type": "sustained_deviation",
+      "domains": [
+        "anxiety"
+      ],
+      "start_date": "2026-08-16",
+      "end_date": "2026-08-21",
+      "ongoing": false,
+      "severity_score": 17,
+      "flagged_for_report": false,
+      "data_quality": "solid",
+      "user_notes": null
+    },
+    {
+      "cluster_type": "sustained_deviation",
+      "domains": [
+        "anxiety"
+      ],
+      "start_date": "2026-09-19",
+      "end_date": "2026-09-25",
+      "ongoing": false,
+      "severity_score": 26.3,
+      "flagged_for_report": false,
+      "data_quality": "solid",
+      "user_notes": null
+    },
+    {
+      "cluster_type": "sustained_deviation",
+      "domains": [
+        "concentration"
+      ],
+      "start_date": "2026-09-19",
+      "end_date": "2026-09-24",
+      "ongoing": false,
+      "severity_score": 25.8,
+      "flagged_for_report": false,
+      "data_quality": "solid",
+      "user_notes": null
+    },
+    {
+      "cluster_type": "sustained_deviation",
+      "domains": [
+        "energy"
+      ],
+      "start_date": "2026-09-19",
+      "end_date": "2026-09-24",
+      "ongoing": false,
+      "severity_score": 17.2,
+      "flagged_for_report": false,
+      "data_quality": "solid",
+      "user_notes": null
+    },
+    {
+      "cluster_type": "sustained_deviation",
+      "domains": [
+        "concentration"
+      ],
+      "start_date": "2026-09-28",
+      "end_date": "2026-10-02",
+      "ongoing": false,
+      "severity_score": 15.7,
+      "flagged_for_report": false,
+      "data_quality": "partial",
+      "user_notes": null
+    },
+    {
+      "cluster_type": "sustained_deviation",
+      "domains": [
+        "anxiety"
+      ],
+      "start_date": "2026-10-04",
+      "end_date": "2026-10-07",
+      "ongoing": false,
+      "severity_score": 7.8,
+      "flagged_for_report": false,
+      "data_quality": "solid",
+      "user_notes": null
+    },
+    {
+      "cluster_type": "sustained_deviation",
+      "domains": [
+        "concentration"
+      ],
+      "start_date": "2026-10-27",
+      "end_date": "2026-10-29",
+      "ongoing": false,
+      "severity_score": 8,
+      "flagged_for_report": false,
+      "data_quality": "partial",
+      "user_notes": null
+    }
+  ],
+  "markers": [
+    {
+      "id": "fake-3644",
+      "created_at": "2026-11-14T12:53:33",
+      "updated_at": "2026-11-14T12:53:33",
+      "marker_date": "2026-08-19",
+      "marker_type": "cycle_phase",
+      "label": "Day 1",
+      "medication_action": "day_one"
+    },
+    {
+      "id": "fake-3641",
+      "created_at": "2026-11-14T12:53:33",
+      "updated_at": "2026-11-14T12:53:33",
+      "marker_date": "2026-08-28",
+      "marker_type": "medication",
+      "label": "Increased sertraline to 150mg",
+      "medication_action": "increase"
+    },
+    {
+      "id": "fake-3645",
+      "created_at": "2026-11-14T12:53:33",
+      "updated_at": "2026-11-14T12:53:33",
+      "marker_date": "2026-09-16",
+      "marker_type": "cycle_phase",
+      "label": "Day 1",
+      "medication_action": "day_one"
+    },
+    {
+      "id": "fake-3642",
+      "created_at": "2026-11-14T12:53:33",
+      "updated_at": "2026-11-14T12:53:33",
+      "marker_date": "2026-09-18",
+      "marker_type": "life_event",
+      "label": "ADHD assessment referral letter arrived"
+    },
+    {
+      "id": "fake-3646",
+      "created_at": "2026-11-14T12:53:33",
+      "updated_at": "2026-11-14T12:53:33",
+      "marker_date": "2026-10-14",
+      "marker_type": "cycle_phase",
+      "label": "Day 1",
+      "medication_action": "day_one"
+    },
+    {
+      "id": "fake-3643",
+      "created_at": "2026-11-14T12:53:33",
+      "updated_at": "2026-11-14T12:53:33",
+      "marker_date": "2026-10-27",
+      "marker_type": "therapy",
+      "label": "Started hypermobility physiotherapy"
+    },
+    {
+      "id": "fake-3647",
+      "created_at": "2026-11-14T12:53:33",
+      "updated_at": "2026-11-14T12:53:33",
+      "marker_date": "2026-11-11",
+      "marker_type": "cycle_phase",
+      "label": "Day 1",
+      "medication_action": "day_one"
+    }
+  ],
+  "body_check_ins": [
+    {
+      "id": "body-0",
+      "created_at": "2026-08-16T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-16",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-16T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 7,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 4,
+      "brain_fog": 6,
+      "exhaustion": 6,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-08-16T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-1",
+      "created_at": "2026-08-17T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-17",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-17T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 3,
+      "orthostatic": 3,
+      "gut": 5,
+      "brain_fog": 4,
+      "exhaustion": 4,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-08-17T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-2",
+      "created_at": "2026-08-18T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-18",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-18T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 5,
+      "joint_instability": 4,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 4,
+      "brain_fog": 4,
+      "exhaustion": 7,
+      "morning_fatigue": 8,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-08-18T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-3",
+      "created_at": "2026-08-19T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-19",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-19T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 5,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 5,
+      "brain_fog": 5,
+      "exhaustion": 5,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-4",
+      "created_at": "2026-08-20T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-20",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-20T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 5,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 5,
+      "brain_fog": 4,
+      "exhaustion": 6,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-08-20T08:15:00",
+      "pain_character": [
+        "aching",
+        "stiff"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-5",
+      "created_at": "2026-08-21T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-21",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-21T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 4,
+      "pain_widespread": 6,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 5,
+      "brain_fog": 5,
+      "exhaustion": 6,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-08-21T08:15:00",
+      "pain_character": [
+        "stiff",
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-6",
+      "created_at": "2026-08-22T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-22",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-22T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 1,
+      "orthostatic": 3,
+      "gut": 3,
+      "brain_fog": 6,
+      "exhaustion": 6,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-08-22T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-7",
+      "created_at": "2026-08-23T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-23",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-23T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 4,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 4,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-08-23T08:15:00",
+      "pain_character": [
+        "stiff",
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-8",
+      "created_at": "2026-08-24T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-24",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-24T20:30:00",
+      "note": "Knee gave way going down stairs",
+      "fatigue": 4,
+      "pain_mechanical": 8,
+      "pain_widespread": 3,
+      "joint_instability": 7,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 4,
+      "brain_fog": 3,
+      "exhaustion": 5,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 8,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-08-24T08:15:00",
+      "pain_character": [
+        "throbbing",
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "wrist (R, front)"
+      ]
+    },
+    {
+      "id": "body-9",
+      "created_at": "2026-08-25T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-25",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-25T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 4,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 5,
+      "brain_fog": 4,
+      "exhaustion": 6,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-08-25T08:15:00",
+      "pain_character": [
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-10",
+      "created_at": "2026-08-26T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-26",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-26T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 6,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 1,
+      "orthostatic": 4,
+      "gut": 4,
+      "brain_fog": 4,
+      "exhaustion": 4,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-08-26T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-11",
+      "created_at": "2026-08-27T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-27",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-27T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 6,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 4,
+      "brain_fog": 3,
+      "exhaustion": 5,
+      "pain_character": [
+        "stiff",
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-13",
+      "created_at": "2026-08-29T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-29",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-29T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 1,
+      "orthostatic": 2,
+      "gut": 3,
+      "brain_fog": 5,
+      "exhaustion": 6,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-08-29T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-14",
+      "created_at": "2026-08-30T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-30",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-30T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 4,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 1,
+      "orthostatic": 3,
+      "gut": 3,
+      "brain_fog": 4,
+      "exhaustion": 6,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-08-30T08:15:00",
+      "pain_character": [],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-15",
+      "created_at": "2026-08-31T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-08-31",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-08-31T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 4,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 5,
+      "morning_logged_at": "2026-08-31T08:15:00",
+      "pain_character": [
+        "burning"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-16",
+      "created_at": "2026-09-01T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-01",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-01T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 4,
+      "brain_fog": 4,
+      "exhaustion": 4,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-01T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-17",
+      "created_at": "2026-09-02T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-02",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-02T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 4,
+      "brain_fog": 3,
+      "exhaustion": 6,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-02T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-18",
+      "created_at": "2026-09-03T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-03",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-03T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 4,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 4,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-03T08:15:00",
+      "pain_character": [
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-19",
+      "created_at": "2026-09-04T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-04",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-04T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 1,
+      "brain_fog": 3,
+      "exhaustion": 4,
+      "morning_fatigue": 3,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-04T08:15:00",
+      "pain_character": [
+        "stiff",
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-20",
+      "created_at": "2026-09-05T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-05",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-05T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 1,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 6,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-05T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-21",
+      "created_at": "2026-09-06T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-06",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-06T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 6,
+      "exhaustion": 5,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-22",
+      "created_at": "2026-09-07T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-07",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-07T20:30:00",
+      "note": "Stood up too fast after a shower, went grey and had to sit back down",
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 4,
+      "orthostatic": 7,
+      "gut": 1,
+      "brain_fog": 5,
+      "exhaustion": 7,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-07T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-24",
+      "created_at": "2026-09-09T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-09",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-09T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 6,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-09T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "wrist (R, front)"
+      ]
+    },
+    {
+      "id": "body-25",
+      "created_at": "2026-09-10T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-10",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-10T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 6,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 1,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 3,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-10T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "wrist (R, front)"
+      ]
+    },
+    {
+      "id": "body-27",
+      "created_at": "2026-09-12T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-12",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-12T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 5,
+      "pain_widespread": 5,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 1,
+      "brain_fog": 5,
+      "exhaustion": 5,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-12T08:15:00",
+      "pain_character": [
+        "electric or shooting",
+        "burning"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-28",
+      "created_at": "2026-09-13T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-13",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-13T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 6,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-29",
+      "created_at": "2026-09-14T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-14",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-14T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 5,
+      "joint_instability": 5,
+      "breathlessness": 3,
+      "orthostatic": 4,
+      "gut": 1,
+      "brain_fog": 3,
+      "exhaustion": 5,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [
+        "breathless when upright"
+      ],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-30",
+      "created_at": "2026-09-15T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-15",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-15T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 5,
+      "joint_instability": 4,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 3,
+      "brain_fog": 5,
+      "exhaustion": 6,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-15T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-31",
+      "created_at": "2026-09-16T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-16",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-16T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 5,
+      "pain_widespread": 5,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "pain_character": [
+        "aching",
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "wrist (R, front)"
+      ]
+    },
+    {
+      "id": "body-32",
+      "created_at": "2026-09-17T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-17",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-17T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 5,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 5,
+      "exhaustion": 6,
+      "morning_fatigue": 8,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-17T08:15:00",
+      "pain_character": [
+        "electric or shooting",
+        "burning"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-33",
+      "created_at": "2026-09-18T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-18",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-18T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 6,
+      "pain_widespread": 4,
+      "joint_instability": 4,
+      "breathlessness": 3,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-18T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [
+        "can't get a full breath"
+      ],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-34",
+      "created_at": "2026-09-19T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-19",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-19T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 1,
+      "orthostatic": 5,
+      "gut": 5,
+      "brain_fog": 6,
+      "exhaustion": 6,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-19T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-35",
+      "created_at": "2026-09-20T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-20",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-20T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 3,
+      "orthostatic": 4,
+      "gut": 5,
+      "brain_fog": 8,
+      "exhaustion": 6,
+      "morning_fatigue": 8,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-20T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [
+        "can't get a full breath"
+      ],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-36",
+      "created_at": "2026-09-21T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-21",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-21T20:30:00",
+      "note": null,
+      "fatigue": 8,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 5,
+      "brain_fog": 7,
+      "exhaustion": 7,
+      "morning_fatigue": 8,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-21T08:15:00",
+      "pain_character": [
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-38",
+      "created_at": "2026-09-23T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-23",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-23T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 5,
+      "brain_fog": 7,
+      "exhaustion": 6,
+      "morning_fatigue": 9,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 5,
+      "morning_logged_at": "2026-09-23T08:15:00",
+      "pain_character": [
+        "aching",
+        "stiff"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-39",
+      "created_at": "2026-09-24T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-24",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-24T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 7,
+      "breathlessness": 1,
+      "orthostatic": 5,
+      "gut": 5,
+      "brain_fog": 8,
+      "exhaustion": 7,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-40",
+      "created_at": "2026-09-25T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-25",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-25T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 4,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 6,
+      "brain_fog": 7,
+      "exhaustion": 7,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-25T08:15:00",
+      "pain_character": [],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-41",
+      "created_at": "2026-09-26T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-26",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-26T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 1,
+      "orthostatic": 4,
+      "gut": 5,
+      "brain_fog": 6,
+      "exhaustion": 6,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-26T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-42",
+      "created_at": "2026-09-27T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-27",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-27T20:30:00",
+      "note": "Pushed through the flare week and paid for it the next two days",
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 5,
+      "brain_fog": 7,
+      "exhaustion": 8,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-27T08:15:00",
+      "pain_character": [
+        "stiff",
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-43",
+      "created_at": "2026-09-28T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-28",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-28T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 4,
+      "pain_widespread": 2,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 5,
+      "brain_fog": 6,
+      "exhaustion": 8,
+      "morning_fatigue": 8,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 5,
+      "morning_logged_at": "2026-09-28T08:15:00",
+      "pain_character": [
+        "stiff",
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-44",
+      "created_at": "2026-09-29T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-29",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-29T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 4,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-09-29T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-45",
+      "created_at": "2026-09-30T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-09-30",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-09-30T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 5,
+      "brain_fog": 5,
+      "exhaustion": 7,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-09-30T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-46",
+      "created_at": "2026-10-01T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-01",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-01T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 3,
+      "brain_fog": 6,
+      "exhaustion": 5,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-01T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-48",
+      "created_at": "2026-10-03T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-03",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-03T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 3,
+      "morning_pain_mechanical": 7,
+      "morning_orthostatic": 5,
+      "morning_logged_at": "2026-10-03T08:15:00",
+      "pain_character": [
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-49",
+      "created_at": "2026-10-04T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-04",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-04T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 5,
+      "gut": 3,
+      "brain_fog": 3,
+      "exhaustion": 6,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-50",
+      "created_at": "2026-10-05T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-05",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-05T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 6,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 3,
+      "exhaustion": 5,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-05T08:15:00",
+      "pain_character": [
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-51",
+      "created_at": "2026-10-06T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-06",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-06T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 3,
+      "brain_fog": 7,
+      "exhaustion": 6,
+      "morning_fatigue": 8,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-10-06T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "wrist (R, front)"
+      ]
+    },
+    {
+      "id": "body-52",
+      "created_at": "2026-10-07T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-07",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-07T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 6,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 6,
+      "exhaustion": 6,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-07T08:15:00",
+      "pain_character": [
+        "stiff"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "wrist (R, front)"
+      ]
+    },
+    {
+      "id": "body-54",
+      "created_at": "2026-10-09T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-09",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-09T20:30:00",
+      "note": null,
+      "fatigue": 2,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 1,
+      "brain_fog": 2,
+      "exhaustion": 5,
+      "pain_character": [
+        "stiff",
+        "burning"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "shoulder (L, front)"
+      ]
+    },
+    {
+      "id": "body-55",
+      "created_at": "2026-10-10T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-10",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-10T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 3,
+      "brain_fog": 4,
+      "exhaustion": 4,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-58",
+      "created_at": "2026-10-13T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-13",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-13T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 4,
+      "pain_widespread": 5,
+      "joint_instability": 6,
+      "breathlessness": 3,
+      "orthostatic": 3,
+      "gut": 1,
+      "brain_fog": 4,
+      "exhaustion": 4,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 5,
+      "morning_logged_at": "2026-10-13T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-59",
+      "created_at": "2026-10-14T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-14",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-14T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 6,
+      "pain_widespread": 5,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-14T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-64",
+      "created_at": "2026-10-19T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-19",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-19T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 4,
+      "pain_widespread": 4,
+      "joint_instability": 4,
+      "breathlessness": 3,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 4,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-10-19T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-65",
+      "created_at": "2026-10-20T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-20",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-20T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 4,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 2,
+      "exhaustion": 5,
+      "morning_fatigue": 3,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-10-20T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "wrist (R, front)"
+      ]
+    },
+    {
+      "id": "body-66",
+      "created_at": "2026-10-21T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-21",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-21T20:30:00",
+      "note": "Wrist went reaching for a high shelf",
+      "fatigue": 6,
+      "pain_mechanical": 8,
+      "pain_widespread": 4,
+      "joint_instability": 7,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 7,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-21T08:15:00",
+      "pain_character": [
+        "stiff",
+        "throbbing",
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "wrist (R, front)"
+      ]
+    },
+    {
+      "id": "body-67",
+      "created_at": "2026-10-22T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-22",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-22T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 4,
+      "brain_fog": 2,
+      "exhaustion": 5,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-22T08:15:00",
+      "pain_character": [
+        "aching",
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-68",
+      "created_at": "2026-10-23T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-23",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-23T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 5,
+      "pain_widespread": 3,
+      "joint_instability": 5,
+      "breathlessness": 3,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 4,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-69",
+      "created_at": "2026-10-24T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-24",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-24T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 4,
+      "pain_widespread": 2,
+      "joint_instability": 4,
+      "breathlessness": 3,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 3,
+      "exhaustion": 4,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-24T08:15:00",
+      "pain_character": [],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-70",
+      "created_at": "2026-10-25T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-25",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-25T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 6,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 3,
+      "exhaustion": 5,
+      "pain_character": [
+        "burning"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-71",
+      "created_at": "2026-10-26T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-26",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-26T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 6,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 3,
+      "orthostatic": 4,
+      "gut": 1,
+      "brain_fog": 4,
+      "exhaustion": 6,
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [
+        "can't get a full breath"
+      ],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-72",
+      "created_at": "2026-10-27T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-27",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-27T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 5,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 6,
+      "exhaustion": 6,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 6,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-10-27T08:15:00",
+      "pain_character": [
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": [
+        "knee (R, front)"
+      ]
+    },
+    {
+      "id": "body-73",
+      "created_at": "2026-10-28T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-28",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-28T20:30:00",
+      "note": null,
+      "fatigue": 7,
+      "pain_mechanical": 4,
+      "pain_widespread": 4,
+      "joint_instability": 5,
+      "breathlessness": 2,
+      "orthostatic": 5,
+      "gut": 2,
+      "brain_fog": 6,
+      "exhaustion": 6,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-28T08:15:00",
+      "pain_character": [
+        "stiff",
+        "throbbing"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-75",
+      "created_at": "2026-10-30T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-30",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-30T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 4,
+      "pain_widespread": 3,
+      "joint_instability": 4,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-10-30T08:15:00",
+      "pain_character": [
+        "throbbing",
+        "electric or shooting"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-76",
+      "created_at": "2026-10-31T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-10-31",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-10-31T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 4,
+      "pain_widespread": 3,
+      "joint_instability": 4,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 3,
+      "brain_fog": 3,
+      "exhaustion": 5,
+      "morning_fatigue": 2,
+      "morning_pain_mechanical": 4,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-10-31T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-77",
+      "created_at": "2026-11-01T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-01",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-01T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 4,
+      "pain_widespread": 3,
+      "joint_instability": 3,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 3,
+      "brain_fog": 5,
+      "exhaustion": 5,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-11-01T08:15:00",
+      "pain_character": [],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-78",
+      "created_at": "2026-11-02T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-02",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-02T20:30:00",
+      "note": null,
+      "fatigue": 3,
+      "pain_mechanical": 4,
+      "pain_widespread": 3,
+      "joint_instability": 3,
+      "breathlessness": 1,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 3,
+      "exhaustion": 3,
+      "pain_character": [],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-79",
+      "created_at": "2026-11-03T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-03",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-03T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 4,
+      "pain_widespread": 4,
+      "joint_instability": 4,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 2,
+      "brain_fog": 6,
+      "exhaustion": 6,
+      "morning_fatigue": 8,
+      "morning_pain_mechanical": 4,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-11-03T08:15:00",
+      "pain_character": [],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-80",
+      "created_at": "2026-11-04T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-04",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-04T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 4,
+      "pain_widespread": 2,
+      "joint_instability": 3,
+      "breathlessness": 2,
+      "orthostatic": 3,
+      "gut": 3,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 4,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-11-04T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-81",
+      "created_at": "2026-11-05T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-05",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-05T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 4,
+      "pain_widespread": 4,
+      "joint_instability": 4,
+      "breathlessness": 3,
+      "orthostatic": 3,
+      "gut": 1,
+      "brain_fog": 3,
+      "exhaustion": 6,
+      "pain_character": [
+        "burning"
+      ],
+      "breathlessness_character": [
+        "breathless on effort"
+      ],
+      "pain_sites": []
+    },
+    {
+      "id": "body-82",
+      "created_at": "2026-11-06T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-06",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-06T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 4,
+      "pain_widespread": 4,
+      "joint_instability": 3,
+      "breathlessness": 3,
+      "orthostatic": 3,
+      "gut": 3,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "pain_character": [
+        "aching",
+        "electric or shooting"
+      ],
+      "breathlessness_character": [
+        "can't get a full breath"
+      ],
+      "pain_sites": []
+    },
+    {
+      "id": "body-84",
+      "created_at": "2026-11-08T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-08",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-08T20:30:00",
+      "note": null,
+      "fatigue": 4,
+      "pain_mechanical": 4,
+      "pain_widespread": 4,
+      "joint_instability": 3,
+      "breathlessness": 3,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 6,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 5,
+      "morning_orthostatic": 5,
+      "morning_logged_at": "2026-11-08T08:15:00",
+      "pain_character": [],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-85",
+      "created_at": "2026-11-09T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-09",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-09T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 3,
+      "pain_widespread": 5,
+      "joint_instability": 3,
+      "breathlessness": 3,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 3,
+      "exhaustion": 5,
+      "morning_fatigue": 4,
+      "morning_pain_mechanical": 3,
+      "morning_orthostatic": 6,
+      "morning_logged_at": "2026-11-09T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-86",
+      "created_at": "2026-11-10T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-10",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-10T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 3,
+      "pain_widespread": 4,
+      "joint_instability": 3,
+      "breathlessness": 3,
+      "orthostatic": 4,
+      "gut": 1,
+      "brain_fog": 3,
+      "exhaustion": 6,
+      "morning_fatigue": 6,
+      "morning_pain_mechanical": 3,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-11-10T08:15:00",
+      "pain_character": [],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-87",
+      "created_at": "2026-11-11T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-11",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-11T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 3,
+      "pain_widespread": 5,
+      "joint_instability": 3,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 3,
+      "exhaustion": 4,
+      "pain_character": [
+        "burning"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-88",
+      "created_at": "2026-11-12T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-12",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-12T20:30:00",
+      "note": null,
+      "fatigue": 5,
+      "pain_mechanical": 3,
+      "pain_widespread": 5,
+      "joint_instability": 4,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 1,
+      "brain_fog": 3,
+      "exhaustion": 6,
+      "morning_fatigue": 5,
+      "morning_pain_mechanical": 4,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-11-12T08:15:00",
+      "pain_character": [
+        "aching"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    },
+    {
+      "id": "body-89",
+      "created_at": "2026-11-13T20:30:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "entry_date": "2026-11-13",
+      "entered_retroactively": false,
+      "pain_diffuse": false,
+      "edit_count": 0,
+      "logged_at": "2026-11-13T20:30:00",
+      "note": null,
+      "fatigue": 6,
+      "pain_mechanical": 3,
+      "pain_widespread": 5,
+      "joint_instability": 3,
+      "breathlessness": 2,
+      "orthostatic": 4,
+      "gut": 2,
+      "brain_fog": 4,
+      "exhaustion": 5,
+      "morning_fatigue": 7,
+      "morning_pain_mechanical": 3,
+      "morning_orthostatic": 7,
+      "morning_logged_at": "2026-11-13T08:15:00",
+      "pain_character": [
+        "aching",
+        "stiff"
+      ],
+      "breathlessness_character": [],
+      "pain_sites": []
+    }
+  ],
+  "body_events": [
+    {
+      "id": "event-8-subluxation",
+      "created_at": "2026-08-24T20:40:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "event_date": "2026-08-24",
+      "event_type": "subluxation",
+      "entered_retroactively": false,
+      "character": null,
+      "sites": [
+        "knee (R)"
+      ]
+    },
+    {
+      "id": "event-16-palpitations",
+      "created_at": "2026-09-01T20:40:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "event_date": "2026-09-01",
+      "event_type": "palpitations",
+      "entered_retroactively": false,
+      "character": null,
+      "sites": []
+    },
+    {
+      "id": "event-22-presyncope",
+      "created_at": "2026-09-07T20:40:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "event_date": "2026-09-07",
+      "event_type": "presyncope",
+      "entered_retroactively": false,
+      "character": null,
+      "sites": []
+    },
+    {
+      "id": "event-27-migraine_onset",
+      "created_at": "2026-09-12T20:40:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "event_date": "2026-09-12",
+      "event_type": "migraine_onset",
+      "entered_retroactively": false,
+      "character": null,
+      "sites": []
+    },
+    {
+      "id": "event-37-palpitations",
+      "created_at": "2026-09-22T20:40:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "event_date": "2026-09-22",
+      "event_type": "palpitations",
+      "entered_retroactively": false,
+      "character": null,
+      "sites": []
+    },
+    {
+      "id": "event-42-crash_onset",
+      "created_at": "2026-09-27T20:40:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "event_date": "2026-09-27",
+      "event_type": "crash_onset",
+      "entered_retroactively": false,
+      "character": null,
+      "sites": []
+    },
+    {
+      "id": "event-66-subluxation",
+      "created_at": "2026-10-21T20:40:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "event_date": "2026-10-21",
+      "event_type": "subluxation",
+      "entered_retroactively": false,
+      "character": null,
+      "sites": [
+        "wrist (R)"
+      ]
+    },
+    {
+      "id": "event-81-palpitations",
+      "created_at": "2026-11-05T20:40:00",
+      "updated_at": "2026-11-14T12:53:33",
+      "event_date": "2026-11-05",
+      "event_type": "palpitations",
+      "entered_retroactively": false,
+      "character": null,
+      "sites": []
+    }
+  ],
+  "appointments": [
+    {
+      "id": "appt-aisha",
+      "created_at": "2026-11-14T12:53:32",
+      "updated_at": "2026-11-14T12:53:32",
+      "appointment_date": "2026-11-26",
+      "focus_areas": [
+        "Fatigue",
+        "Dizziness on standing",
+        "The Wednesday pattern"
+      ],
+      "is_completed": false
+    }
+  ],
+  "appointment_questions": [
+    {
+      "id": "fake-7",
+      "created_at": "2026-11-14T12:53:32",
+      "updated_at": "2026-11-14T12:53:32",
+      "appointment_id": "appt-aisha",
+      "sort_order": 0,
+      "is_priority": true,
+      "is_addressed": false,
+      "is_auto_generated": false,
+      "question_text": "Could the anxiety and stomach flare in the weeks after the assessment letter be linked to it?"
+    },
+    {
+      "id": "fake-8",
+      "created_at": "2026-11-14T12:53:32",
+      "updated_at": "2026-11-14T12:53:32",
+      "appointment_id": "appt-aisha",
+      "sort_order": 1,
+      "is_priority": false,
+      "is_addressed": false,
+      "is_auto_generated": false,
+      "question_text": "Is the morning dizziness worth raising before the cardiology referral comes through?"
+    }
+  ],
+  "appointment_pattern_reviews": [
+    {
+      "id": "fake-3648",
+      "created_at": "2026-11-14T12:53:33",
+      "updated_at": "2026-11-14T12:53:33",
+      "appointment_id": "appt-aisha",
+      "pattern_id": "fake-693",
+      "pattern_source": "cluster",
+      "should_discuss": true,
+      "was_discussed": false,
+      "user_note": "Started the week the ADHD assessment letter came, couldn't focus at all and the stomach thing came back."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+marker_date,marker_type,medication_action,label
+"2026-08-19","cycle_phase","day_one","Day 1"
+"2026-08-28","medication","increase","Increased sertraline to 150mg"
+"2026-09-16","cycle_phase","day_one","Day 1"
+"2026-09-18","life_event","","ADHD assessment referral letter arrived"
+"2026-10-14","cycle_phase","day_one","Day 1"
+"2026-10-27","therapy","","Started hypermobility physiotherapy"
+"2026-11-11","cycle_phase","day_one","Day 1"

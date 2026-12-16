@@ -13,6 +13,8 @@ const DOMAINS = [
   { value: "social", label: "Social depletion" },
   { value: "sensory", label: "Sensory overwhelm" },
   { value: "motivation", label: "Motivation" },
+  { value: "sleep", label: "Sleep" },
+  { value: "body", label: "Body (any body symptom)" },
 ];
 
 const branch = process.env.HEAD || process.env.VERCEL_GIT_COMMIT_REF || "main";
@@ -103,8 +105,25 @@ export default defineConfig({
                 required: true,
                 options: DOMAINS,
               },
+              {
+                type: "string",
+                name: "evidence",
+                label: "What it opens to",
+                description: "The days this finding rests on, from src/data/evidence.json.",
+                options: [
+                  { value: "gut-anxiety", label: "Gut and anxiety, day by day" },
+                  { value: "dizziness", label: "Dizziness, first thing and evening" },
+                  { value: "sleep", label: "The days after poor and good nights" },
+                ],
+              },
             ],
           },
+          group("evidence", "What it found (findings that open to their days)", [
+            str("heading", "Heading"),
+            str("text", "Intro", { component: "textarea" }),
+            str("numbersLabel", "Label on the table of numbers"),
+            str("note", "Note under the findings"),
+          ]),
           group("demo", "Demo", [
             str("buttonLabel", "Start button"),
             str("note", "Note under the button", { component: "textarea" }),
@@ -156,6 +175,10 @@ export default defineConfig({
             str("heading", "Heading"),
             cards("cards", "Cards", "Icons follow the order: lock, person, download."),
             str("linkText", "Link to Your data"),
+            str("exportHeading", "Sample export: heading"),
+            str("exportText", "Sample export: text", { component: "textarea" }),
+            str("deleteHeading", "Deleting a week: heading"),
+            str("deleteText", "Deleting a week: text", { component: "textarea" }),
           ]),
           group("price", "Price", [
             str("heading", "Heading"),

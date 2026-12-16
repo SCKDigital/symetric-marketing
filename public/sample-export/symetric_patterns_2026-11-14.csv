@@ -1,0 +1,8 @@
+cluster_type,domains,start_date,end_date,ongoing,severity_score,flagged_for_report,data_quality,avg_sleep_during_pattern,user_notes,context_tags
+"sustained_deviation","anxiety","2026-08-16","2026-08-21","false","17","false","solid","2.5","",""
+"sustained_deviation","anxiety","2026-09-19","2026-09-25","false","26.3","false","solid","1.7142857142857142","",""
+"sustained_deviation","concentration","2026-09-19","2026-09-24","false","25.8","false","solid","1.5","",""
+"sustained_deviation","energy","2026-09-19","2026-09-24","false","17.2","false","solid","1.5","",""
+"sustained_deviation","concentration","2026-09-28","2026-10-02","false","15.7","false","partial","3.8","",""
+"sustained_deviation","anxiety","2026-10-04","2026-10-07","false","7.8","false","solid","3.3333333333333335","",""
+"sustained_deviation","concentration","2026-10-27","2026-10-29","false","8","false","partial","1","",""

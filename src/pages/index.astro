@@ -4,6 +4,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { inline } from "../lib/inline";
 import { DEMO_URL } from "../lib/demo";
 import RibbonsStory from "../components/RibbonsStory.astro";
+import FindingsEvidence from "../components/FindingsEvidence.astro";
+import ExportAndDelete from "../components/ExportAndDelete.astro";
 
 // The words are in src/content/home/home.md (edited in Tina). Layout and icons
 // stay here, so an edit can't break the design.
@@ -15,8 +17,10 @@ import RibbonsStory from "../components/RibbonsStory.astro";
 // The three findings around the demo are real: each is in the sample report
 // (public/symetric-sample-report.pdf, built by symetric-native's
 // scripts/sample-report from Aisha's data). If the report is rebuilt and a
-// figure moves, change it in home.md too, and rerun scripts/ninety-days.mjs,
-// which writes the ribbons' data.
+// figure moves, change it in home.md too, and rerun scripts/ninety-days.mjs
+// (the ribbons' data) and scripts/aisha-evidence.mjs (the days each finding
+// rests on, the sample export and the deleted week). The second stops if
+// home.md quotes a figure the data no longer gives.
 const entry = await getEntry("home", "home");
 if (!entry) throw new Error("src/content/home/home.md is missing");
 const c = entry.data;
@@ -56,6 +60,7 @@ const dataIcons = [
           <div class={`float float-${i + 1} acc-${f.colour}`}>
             <small>{f.label}</small>
             <p set:html={inline(f.text)} />
+            {f.evidence && <a class="float-more" href="#findings">The days it rests on</a>}
           </div>
         ))}
         <!-- A real check-in, recorded in the web demo and rendered by
@@ -91,6 +96,9 @@ const dataIcons = [
          the hero bullets, the data cards or the price card. "No AI reads your
          entries" moved into the hero bullets. Its words are still in home.md
          (facts) so the CMS schema didn't have to change. -->
+
+    <!-- ============ WHAT IT FOUND, and what each finding rests on ============ -->
+    <FindingsEvidence {...c.evidence} insights={c.insights} />
 
     <!-- ============ SAMPLE REPORT ============ -->
     <section class="panel" id="report" aria-labelledby="report-h" style="margin-top:96px">
@@ -162,6 +170,8 @@ const dataIcons = [
           <div class="card"><span class="iconwrap" set:html={pick(dataIcons, i)} /><h3 style="font-size:18px">{d.title}</h3><p set:html={inline(d.text)} /></div>
         ))}
       </div>
+      <!-- Shown, not claimed: her export and a deleted week, in place. -->
+      <ExportAndDelete exportHeading={c.data.exportHeading} exportText={c.data.exportText} deleteHeading={c.data.deleteHeading} deleteText={c.data.deleteText} />
       <p style="margin-top:22px;font-weight:600"><a href="/your-data">{c.data.linkText}</a></p>
     </section>
 
