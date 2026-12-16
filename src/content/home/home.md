@@ -65,7 +65,7 @@ demo:
   heading: The whole app, in your browser.
   text: 'The real app, running on Aisha’s 90 days of sample check-ins: Today, Insights and Prepare, the way she sees them.'
   buttonLabel: Start the demo
-  note: 'A real check-in, recorded in the app on sample data. The live demo is about 3 MB, and nothing you type in it leaves the page.'
+  note: 'A real check-in in the app, on sample data. The live demo is about 3 MB, and nothing you type in it leaves the page.'
 ribbons:
   heading: Three months, in one picture.
   steps:

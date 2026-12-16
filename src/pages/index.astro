@@ -53,13 +53,6 @@ const c = entry.data;
       <HeroCheckIn {...c.tryIt} />
     </section>
 
-  </div>
-
-  <!-- ============ THE HEADLINE, DRAWN: ninety days, then the last three ============ -->
-  <RibbonsStory {...c.ribbons} />
-
-  <div class="shell">
-
     <!-- The at-a-glance facts grid was cut on 2026-12-02: every line repeated
          the hero bullets, the data cards or the price card. "No AI reads your
          entries" moved into the hero bullets. Its words are still in home.md
@@ -87,34 +80,6 @@ const c = entry.data;
       </div>
     </section>
 
-    <!-- ============ THE DEMO: the whole app, in the browser ============ -->
-    <section class="sec demo-sec" id="demo" aria-labelledby="demo-h">
-      <h2 id="demo-h" style="margin-top:0">{c.demo.heading}</h2>
-      <p class="muted" style="margin-top:14px;font-size:18px;max-width:36em" set:html={inline(c.demo.text)} />
-      <div class="cta-row"><a class="btn btn-primary" href="/demo" data-demo-start-alt>{c.demo.buttonLabel}</a></div>
-      <div class="stage">
-        <!-- A real check-in, recorded in the web demo and rendered by
-             symetric-native/scripts/data-film (the HeroLoop composition) to
-             public/hero/. No autoplay attribute: the script starts it, unless
-             the visitor has asked for reduced motion, so without JS or with
-             reduced motion the poster shows at full brightness. The poster is
-             frame 160 (the sliders mid check-in, not the near-empty opening),
-             and playback starts from that moment, data-start, so it doesn't
-             jump back; the opening only shows when the loop comes round. -->
-        <div class="phone">
-          <video class="phone-screen" data-start="5.33" muted loop playsinline preload="metadata" poster="/hero/check-in.jpg" width="624" height="1350" aria-label="A mind check-in in the Symetric app, on sample data: Log now, three sliders moved, Save, and back to Today.">
-            <source src="/hero/check-in.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </div>
-      <p class="stage-note" data-stage-note>{c.demo.note}</p>
-      <!-- Replaces the note above once the live demo is in the phone (the
-           note describes the recording, which is gone by then). /demo has
-           what this in-place version doesn't: Reset, a short guide, and what
-           to do next. -->
-      <p class="stage-note" data-live-note hidden><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
-    </section>
-
     <!-- ============ PREPARE ============ -->
     <!-- The tab that turns the record into an appointment: questions before,
          a report scoped to this visit, and what got covered afterwards. -->
@@ -132,9 +97,9 @@ const c = entry.data;
   </div>
 
   <!-- ============ WHO IT'S FOR, and the first weeks ============ -->
-  <!-- The six-weeks chart that used to sit here was replaced by the ribbons
-       under the hero (2026-12-16): one scroll story on the page, not two. Its
-       four steps stay, as plain text. -->
+  <!-- Recognition, after the proof: who it's for, and what the first weeks
+       are like. The six-weeks chart that used to sit here was replaced by the
+       ribbons story that follows (2026-12-16). -->
   <section class="band who" aria-labelledby="who-h">
     <div class="shell">
       <h2 id="who-h" style="max-width:16em;margin:0 auto">{c.who.heading}</h2>
@@ -154,7 +119,35 @@ const c = entry.data;
     </div>
   </section>
 
+  <!-- The headline, drawn, after "who it's for": the hero's own lanes already
+       show where an entry lands, so the story sits further down, not straight
+       under them. -->
+  <!-- ============ THE HEADLINE, DRAWN: ninety days, then the last three ============ -->
+  <RibbonsStory {...c.ribbons} />
+
   <div class="shell">
+
+    <!-- ============ THE DEMO: the whole app, in the browser ============ -->
+    <section class="sec demo-sec" id="demo" aria-labelledby="demo-h">
+      <h2 id="demo-h" style="margin-top:0">{c.demo.heading}</h2>
+      <p class="muted" style="margin-top:14px;font-size:18px;max-width:36em" set:html={inline(c.demo.text)} />
+      <div class="cta-row"><a class="btn btn-primary" href="/demo" data-demo-start-alt>{c.demo.buttonLabel}</a></div>
+      <div class="stage">
+        <!-- A still of a real check-in in the web demo. The recorded check-in
+             that used to play here was retired on 2026-12-16: the hero's own
+             check-in shows the same thing with the visitor's hands, and an
+             autoplaying loop was motion nobody asked for. -->
+        <div class="phone">
+          <img class="phone-screen" src="/hero/check-in.jpg" width="624" height="1350" loading="lazy" alt="A mind check-in in the Symetric app, on sample data: five sliders for mood, energy, anxiety, concentration and sensory overwhelm." />
+        </div>
+      </div>
+      <p class="stage-note" data-stage-note>{c.demo.note}</p>
+      <!-- Replaces the note above once the live demo is in the phone (the
+           note describes the recording, which is gone by then). /demo has
+           what this in-place version doesn't: Reset, a short guide, and what
+           to do next. -->
+      <p class="stage-note" data-live-note hidden><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
+    </section>
 
     <!-- ============ YOUR DATA ============ -->
     <section class="panel" id="data" aria-labelledby="data-h" style="margin-top:96px">
@@ -247,32 +240,11 @@ const c = entry.data;
   const APP_WIDTH = 390;
   const start = document.querySelector<HTMLAnchorElement>("[data-demo-start]");
   const phone = document.querySelector<HTMLElement>(".phone");
-  const poster = phone?.querySelector("video");
+  const poster = phone?.querySelector<HTMLElement>(".phone-screen");
 
-  // The recorded check-in plays only while it's on screen, and never for a
-  // visitor who has asked for reduced motion or turned on Comfort mode (they
-  // keep the still poster). Comfort mode can change at any moment, from the
-  // switch in the nav.
+  // Comfort mode or reduced motion: jump, don't glide, to the demo.
   const comfort = () => document.documentElement.getAttribute("data-theme") === "comfort";
   const still = () => comfort() || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (poster) {
-    let begun = false;
-    let onScreen = false;
-    const update = () => {
-      if (phone?.classList.contains("is-live")) return;
-      if (onScreen && !still()) {
-        // First play starts where the poster is, so the screen doesn't jump.
-        if (!begun) poster.currentTime = Number(poster.dataset.start) || 0;
-        begun = true;
-        poster.play().catch(() => {});
-      } else poster.pause();
-    };
-    new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting;
-      update();
-    }, { threshold: 0.25 }).observe(poster);
-    addEventListener("symetric:theme", update);
-  }
 
   // The demo section's own button does the same as the hero's.
   const sectionTry = document.querySelector<HTMLAnchorElement>("[data-demo-start-alt]");
@@ -299,7 +271,6 @@ const c = entry.data;
       phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
       return;
     }
-    poster.pause();
     const frame = document.createElement("iframe");
     frame.className = "phone-app";
     frame.title = "Symetric demo";
