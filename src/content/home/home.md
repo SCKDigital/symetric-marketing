@@ -101,7 +101,7 @@ prepare:
   linkText: What goes in the report
 who:
   heading: Built for bodies that don’t fit one label.
-  text: 'Anxiety and depression that don’t respond the way they’re “supposed” to. Autism. ADHD. Mood disorders. POTS. EDS. MCAS. ME/CFS.  Often two or three at once. **Symetric doesn’t diagnose, and you don’t need a diagnosis to start.**'
+  text: 'Vague-sounding symptoms might not mean much on their own, but once you see the full picture, they can start to make sense. Anxiety and depression that don’t respond the way they’re “supposed” to. Autism. ADHD. Mood disorders. POTS. EDS. MCAS. ME/CFS. Often two or three at once. **Symetric doesn’t diagnose, and you don’t need a diagnosis to start.**'
   weeks:
     - when: Week 1
       lead: You’re just logging
