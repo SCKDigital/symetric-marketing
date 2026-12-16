@@ -1,8 +1,9 @@
 /* Design tokens, the only place hex values are allowed to live.
-   Dark is the default (the audience is sensitive to bright screens,
-   especially in the evening). :root holds the dark values; [data-theme="light"]
-   overrides them. See BaseLayout.astro for the before-paint theme script and
-   Nav.astro for the toggle.
+   Tidepool is the default and the only look until someone turns on Comfort
+   mode ([data-theme="comfort"], below). There is no light theme: the
+   audience is sensitive to bright screens, and all marketing is Tidepool.
+   See BaseLayout.astro for the before-paint script and Nav.astro for the
+   switch.
 
    Tidepool (the Ribbons brand): pale lemon controls on deep teal, surface
    steps instead of borders, and the measurement colours as the only other
@@ -10,8 +11,7 @@
 
    The values are the design system's (symetric-native
    docs/design-system/tokens.css). If it changes one, change it here. */
-/* Dark values are Tidepool, from the app's design system
-   (symetric-native docs/design-system/tokens.css). Site names map onto its
+/* Site names map onto the design system's
    roles: paper = ground, band = surface, card = raised, rule = line,
    dot = line-strong, fill = brand, ink-2 and mute = ink-muted (the brand
    lets nothing people read sit below ink-muted). */
@@ -71,38 +71,43 @@
   --font: "DM Sans Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* The app has no light theme, so this one is the site's own: the same roles
-   turned over, dark controls on warm paper, and each domain colour one step
-   darker on the same hue so text in it clears 4.5:1. */
-[data-theme="light"] {
-  --paper: #F7F5F1;
-  --band: #EFEBE3;
-  --card: #FFFFFF;
+/* Comfort mode: the design system's Mineral values (its [data-theme="comfort"]).
+   Warm slate chrome, softer ink (13.5:1, never brighter), and every
+   measurement colour through the one warm filter, so each colour still names
+   the same measurement. It also turns type up by --type-scale and turns all
+   motion off (global.css, "Comfort mode"). Same role mapping as above. */
+[data-theme="comfort"] {
+  --paper: #14120F;
+  --band: #1E1B17;
+  --card: #29251F;
 
-  --ink: #14161C;
-  --ink-2: #2B2F3C;
-  --mute: #565B6B;
+  --ink: #E3DACB;
+  --ink-2: #B0A796;
+  --mute: #B0A796;
 
-  --rule: #DDD7CC;
-  --dot: #CFC6B6;
+  --rule: #3A342C;
+  --dot: #807461;
 
-  --fill: #14161C;
-  --fill-hover: #2B2F3C;
-  --on-fill: #F7F5F1;
+  --fill: #DACEAC;
+  --fill-hover: #C4B894;
+  --on-fill: #14120F;
 
-  --brand: #14161C;
+  --brand: #DACEAC;
+  --link: #C9BB91;
 
-  --mood: #4F46E5;
-  --energy: #047857;
-  --anxiety: #B13A0A;
-  --concentration: #0369A1;
-  --irritability: #BE185D;
-  --social: #6D28D9;
-  --sensory: #8F5605;
-  --motivation: #7E22CE;
-  --sleep: #4A6B85;
-  --body: #523216;
-  --link: #14161C;
+  --mood: #B392D8;
+  --energy: #B6CA7A;
+  --anxiety: #ECA255;
+  --concentration: #94C8B9;
+  --irritability: #E887AB;
+  --social: #D2ADD6;
+  --sensory: #E7BF6E;
+  --motivation: #92D69F;
+  --sleep: #99A4C8;
+  --body: #B38360;
 
-  --page-dim: none;
+  --page-dim: brightness(0.76);
+
+  /* The design system's comfort-type-scale. */
+  --type-scale: 1.15;
 }

@@ -244,19 +244,28 @@ const dataIcons = [
   const poster = phone?.querySelector("video");
 
   // The recorded check-in plays only while it's on screen, and never for a
-  // visitor who has asked for reduced motion (they keep the still poster).
-  if (poster && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // visitor who has asked for reduced motion or turned on Comfort mode (they
+  // keep the still poster). Comfort mode can change at any moment, from the
+  // switch in the nav.
+  const comfort = () => document.documentElement.getAttribute("data-theme") === "comfort";
+  const still = () => comfort() || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (poster) {
     let begun = false;
-    new IntersectionObserver(([entry]) => {
+    let onScreen = false;
+    const update = () => {
       if (phone?.classList.contains("is-live")) return;
-      if (entry.isIntersecting) {
+      if (onScreen && !still()) {
         // First play starts where the poster is, so the screen doesn't jump.
         if (!begun) poster.currentTime = Number(poster.dataset.start) || 0;
         begun = true;
         poster.play().catch(() => {});
-      }
-      else poster.pause();
+      } else poster.pause();
+    };
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
     }, { threshold: 0.25 }).observe(poster);
+    addEventListener("symetric:theme", update);
   }
 
   // The header's "Try the demo" does the same as the hero's on this page.
@@ -273,7 +282,7 @@ const dataIcons = [
     if (!phone || !poster || window.innerWidth < 600) return;
     e.preventDefault();
     if (phone.classList.contains("is-live")) {
-      phone.scrollIntoView({ block: "center", behavior: "smooth" });
+      phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
       return;
     }
     poster.pause();
@@ -294,7 +303,7 @@ const dataIcons = [
     document.querySelector<HTMLElement>("[data-stage-note]")?.setAttribute("hidden", "");
     document.querySelector<HTMLElement>("[data-live-note]")?.removeAttribute("hidden");
     // The button is above the phone, so bring the whole phone into view.
-    phone.scrollIntoView({ block: "center", behavior: "smooth" });
+    phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
     frame.addEventListener("load", () => frame.focus(), { once: true });
   });
 </script>

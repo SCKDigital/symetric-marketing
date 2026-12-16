@@ -17,7 +17,7 @@ const links = [
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="/">
         <img src="/brand/symetric-logo.svg" alt="" width="28" height="28" />
-        symetric
+        <span class="brand-name">symetric</span>
       </a>
       <a class="btn btn-primary nav-cta" href="/demo">Try the demo</a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle" />
@@ -28,17 +28,14 @@ const links = [
         {links.map((l) => (
           <a href={l.href} aria-current={currentPath === l.href ? "page" : undefined}>{l.label}</a>
         ))}
-        <!-- Fixed in the corner on wide screens; the last menu row on a phone. -->
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">
-          <svg class="icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <circle cx="10" cy="10" r="4" />
-            <path stroke-linecap="round" d="M10 1.5v2M10 16.5v2M18.5 10h-2M3.5 10h-2M15.6 4.4l-1.4 1.4M5.8 14.2l-1.4 1.4M15.6 15.6l-1.4-1.4M5.8 5.8L4.4 4.4" />
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 12.4A7 7 0 0 1 7.6 3a7 7 0 1 0 9.4 9.4Z" />
-          </svg>
-          <span class="theme-label">Light mode</span>
+        <!-- Comfort mode, as in the app: warmer colours, larger text, and on
+             this site no motion. The last item in the links on wide screens;
+             the last menu row on a phone. -->
+        <button type="button" id="comfort-switch" class="comfort-switch" role="switch" aria-checked="false" aria-describedby="comfort-what">
+          <span>Comfort mode</span>
+          <span class="comfort-track" aria-hidden="true"><span class="comfort-knob"></span></span>
         </button>
+        <span id="comfort-what" class="sr-only">Warmer, dimmer colours, larger text and no motion.</span>
       </div>
     </nav>
   </div>
@@ -50,28 +47,34 @@ const links = [
     .navlinks { grid-column: 2; grid-row: 1; }
     .nav-cta { grid-column: 3; grid-row: 1; }
   }
+  /* Comfort mode's larger type leaves no room on a small phone for the name
+     beside the button; the mark stays, and the name is still read out. */
+  @media (max-width: 440px) {
+    :global([data-theme="comfort"]) .brand-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
 </style>
 
 <script>
-  const btn = document.getElementById("theme-toggle");
+  // The choice is kept in this browser only, so it holds on the next page and
+  // the next visit. Pages that run their own motion (the homepage's hero
+  // video) listen for "symetric:theme" to stop it.
+  const sw = document.getElementById("comfort-switch");
+  const isComfort = () => document.documentElement.getAttribute("data-theme") === "comfort";
+  const sync = () => sw?.setAttribute("aria-checked", String(isComfort()));
+  sync();
 
-  function current() {
-    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-  }
-
-  function syncLabel() {
-    const isLight = current() === "light";
-    btn?.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-    const label = btn?.querySelector(".theme-label");
-    if (label) label.textContent = isLight ? "Dark mode" : "Light mode";
-  }
-
-  syncLabel();
-
-  btn?.addEventListener("click", () => {
-    const next = current() === "light" ? "dark" : "light";
+  sw?.addEventListener("click", () => {
+    const next = isComfort() ? "tidepool" : "comfort";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("symetric-theme", next);
-    syncLabel();
+    try { localStorage.setItem("symetric-theme", next); } catch {}
+    sync();
+    window.dispatchEvent(new CustomEvent("symetric:theme", { detail: next }));
   });
 </script>

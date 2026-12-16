@@ -22,16 +22,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- Sets the theme before first paint, so there's no flash of the wrong
-         theme. Dark is the default; only overrides to "light" if the visitor
-         has explicitly chosen it before. This is the one deliberate exception
-         to "no client JS beyond the theme toggle": a persistent theme choice
-         genuinely can't be done in pure CSS. -->
+    <!-- Sets Comfort mode before first paint, so there's no flash of
+         Tidepool for someone who turned it on. Tidepool is the default; an
+         old "light" or "dark" choice from the retired light theme reads as
+         Tidepool. A persistent choice can't be done in pure CSS. -->
     <script is:inline>
       (function () {
-        var stored = localStorage.getItem("symetric-theme");
-        var theme = stored === "light" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", theme);
+        var stored = null;
+        try { stored = localStorage.getItem("symetric-theme"); } catch (e) {}
+        document.documentElement.setAttribute("data-theme", stored === "comfort" ? "comfort" : "tidepool");
       })();
     </script>
     <title>{title}</title>

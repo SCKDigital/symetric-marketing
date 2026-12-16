@@ -205,12 +205,13 @@ const summary =
   }
 
   /* ---- The story: only when the browser can tie it to scrolling, and only
-     for someone who hasn't asked for less motion ---- */
+     for someone who hasn't asked for less motion, here (Comfort mode) or in
+     their system settings ---- */
   @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
     @media (prefers-reduced-motion: no-preference) {
       /* Three screens of scrolling, while the stage stays put. */
-      .rib-track { height: 320vh; view-timeline-name: --rib; }
-      .rib-stage {
+      :global(:root:not([data-theme="comfort"])) .rib-track { height: 320vh; view-timeline-name: --rib; }
+      :global(:root:not([data-theme="comfort"])) .rib-stage {
         position: sticky;
         top: 0;
         min-height: 100svh;
@@ -221,24 +222,25 @@ const summary =
         padding-bottom: 32px;
       }
       /* The three captions share one place and take turns. */
-      .rib-steps { display: grid; }
-      .rib-step { grid-area: 1 / 1; color: var(--ink); }
+      :global(:root:not([data-theme="comfort"])) .rib-step { grid-area: 1 / 1; color: var(--ink); }
 
-      /* The shorthand resets the timeline, so it comes first. Firefox needs a
-         duration above zero even though scroll drives it. */
-      .rib-svg, .rib-dim, .rib-last, .rib-last-label, .rib-gap, .rib-step {
-        animation: none linear both;
+      /* Longhands only: the `animation` shorthand would reset the timeline,
+         and in it `none` reads as the fill mode. Firefox needs a duration
+         above zero even though scroll drives it. */
+      :global(:root:not([data-theme="comfort"])) :is(.rib-svg, .rib-dim, .rib-last, .rib-last-label, .rib-gap, .rib-step) {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-duration: 1ms;
         animation-timeline: --rib;
         animation-range: contain 0% contain 100%;
       }
-      .rib-svg { animation-name: rib-draw; }
-      .rib-dim { animation-name: rib-dim; }
-      .rib-last, .rib-last-label { animation-name: rib-last; }
-      .rib-gap { animation-name: rib-gap; }
-      .rib-step-1 { animation-name: rib-step-1; }
-      .rib-step-2 { animation-name: rib-step-2; }
-      .rib-step-3 { animation-name: rib-step-3; }
+      :global(:root:not([data-theme="comfort"])) .rib-svg { animation-name: rib-draw; }
+      :global(:root:not([data-theme="comfort"])) .rib-dim { animation-name: rib-dim; }
+      :global(:root:not([data-theme="comfort"])) :is(.rib-last, .rib-last-label) { animation-name: rib-last; }
+      :global(:root:not([data-theme="comfort"])) .rib-gap { animation-name: rib-gap; }
+      :global(:root:not([data-theme="comfort"])) .rib-step-1 { animation-name: rib-step-1; }
+      :global(:root:not([data-theme="comfort"])) .rib-step-2 { animation-name: rib-step-2; }
+      :global(:root:not([data-theme="comfort"])) .rib-step-3 { animation-name: rib-step-3; }
     }
   }
 
