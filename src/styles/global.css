@@ -215,17 +215,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   gap: 10px 16px;
   padding: 18px 0;
 }
+/* The Ribbon S beside the wordmark (design system, Logo): the bare symbol
+   on Tidepool's ground, at its 40px minimum, and "symetric" in Bricolage
+   Grotesque 800, lowercase. */
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -.02em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -.03em;
   color: var(--ink);
   text-decoration: none;
 }
-.brand img { width: 28px; height: 28px; border-radius: 7px; }
+.brand img { width: auto; height: 40px; }
 .navlinks { display: flex; justify-content: center; gap: 28px; font-size: 15px; font-weight: 500; }
 .navlinks a { color: var(--ink-2); text-decoration: none; }
 .navlinks a:hover, .navlinks a[aria-current="page"] { color: var(--ink); }
