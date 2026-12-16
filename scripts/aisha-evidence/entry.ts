@@ -17,6 +17,11 @@ import { detectBodyTimeOfDayPatterns, type MorningEveningPair } from '@/lib/dete
 import { dailyBodyValue } from '@/lib/detection/body-daily-value';
 import { computeRawConnection } from '@/lib/detection/compute-connection';
 import { addDays, dateToString } from '@/lib/date-utils';
+import { buildDayScores } from '@/lib/day-scores';
+import { DOMAIN_NAMES, SLIDER_LABELS } from '@/lib/domains';
+import { computeDomainTrends, periodTrendArrow } from '@/lib/report/period-trend';
+// The site's copy of the row rule, which the homepage runs in the browser.
+import { rowMeta, trendRow } from '../../src/lib/report-row';
 import {
   bodyMindConnectionFindings, bodyTimeOfDayFindings, CONFIDENCE_COPY, sleepConnectionFindings,
   type PatternFinding,
@@ -213,7 +218,52 @@ const deleteWeek = {
   csvRows: checkInsCsv.slice(1).filter(l => inRange(l.slice(1, 11))).slice(0, 6),
 };
 
-writeFileSync(outPath, JSON.stringify({ builtFor: nowIso.slice(0, 10), dizziness, sleep, gutAnxiety, export: { files }, deleteWeek }, null, 1) + '\n');
+// ── 6. The report's Domain sparklines rows (pages 6 and 7) ───────────────────
+// generate-report.ts: completed check-ins and sleep logs in the period, day
+// averages from buildDayScores, trends from computeDomainTrends. The homepage
+// check-in adds a visitor's entry to these rows in the browser, with the
+// site's copy of the rule (src/lib/report-row.ts), so it must agree exactly.
+const reportFrom = rows('check_ins').map(c => c.scheduled_date as string).sort()[0];
+const reportTo = addDays(nowIso.slice(0, 10), -1);
+const completedIn = rows('check_ins').filter(c => c.status === 'completed' && c.scheduled_date >= reportFrom && c.scheduled_date <= reportTo);
+const sleepIn = rows('sleep_logs').filter(s => s.log_date >= reportFrom && s.log_date <= reportTo);
+const dayScores = buildDayScores(completedIn as never, sleepIn as never);
+const mindDomains = (tables.check_in_settings[0].active_domains as string[]).slice();
+const trends = computeDomainTrends(dayScores, [...mindDomains, 'sleep']);
+const baselineMap: Record<string, number> = {};
+for (const b of rows('baselines')) if (b.is_current) baselineMap[b.domain] = b.baseline_score;
+const periodDates: string[] = [];
+for (let d = reportFrom; d <= reportTo; d = addDays(d, 1)) periodDates.push(d);
+const scoreOn = new Map(dayScores.map(d => [d.date, d.scores]));
+const LABEL = DOMAIN_NAMES as Record<string, string>;
+const anchorFirst = dayScores[0].date;
+const anchorLast = dayScores[dayScores.length - 1].date;
+// The report lists mind domains alphabetically by label.
+const sparkRows = mindDomains.map(key => {
+  const values = periodDates.map(d => {
+    const v = scoreOn.get(d)?.[key as never] as number | undefined;
+    return v == null ? null : Math.round(v * 1000) / 1000;
+  });
+  const exact = periodDates.map(d => (scoreOn.get(d)?.[key as never] as number | undefined) ?? null);
+  const mine = trendRow(periodDates, exact, anchorFirst, anchorLast);
+  const app = trends.byDomain[key];
+  if (!app || mine.windowDays !== trends.windowDays || !same(mine.earlier!, app.earlier) || !same(mine.recent!, app.recent) || mine.arrow !== periodTrendArrow(app)) {
+    fail(`${key}: src/lib/report-row.ts no longer matches the report's computeDomainTrends`);
+  }
+  if (baselineMap[key] == null) fail(`no current baseline for ${key}`);
+  return { key, label: LABEL[key] ?? key, baseline: baselineMap[key], values, meta: rowMeta(baselineMap[key], mine), arrow: mine.arrow };
+}).sort((a, b) => a.label.localeCompare(b.label));
+// The check-in's sliders: Aisha's domains in the app's order, with the app's
+// own words at each end.
+const sliders = mindDomains.map(key => {
+  const ends = (SLIDER_LABELS as Record<string, { low: string; high: string }>)[key];
+  if (!ends || !LABEL[key]) fail(`no slider words for ${key}`);
+  return { key, label: LABEL[key], low: ends.low, high: ends.high };
+});
+const sparklines = { from: reportFrom, to: reportTo, reportDate: nowIso.slice(0, 10), anchorFirst, anchorLast, dates: periodDates, rows: sparkRows, sliders };
+
+writeFileSync(outPath, JSON.stringify({ builtFor: nowIso.slice(0, 10), dizziness, sleep, gutAnxiety, export: { files }, deleteWeek, sparklines }, null, 1) + '\n');
+for (const r of sparkRows) console.log(`  report row: ${r.label} ${r.arrow}  ${r.meta}`);
 console.log(`dizziness worse in the morning on ${dizziness.held} of ${dizziness.total} days`);
 console.log(`after a poor night (${sleepFrom} to ${sleepTo}): ${sleepSummary.map(s => `${s.domain} ${s.difference} lower, ${s.poor} poor / ${s.good} good`).join('; ')}`);
 console.log(`gut and anxiety: ${gutDays.length} days, ${gutFrom} to ${gutTo}`);

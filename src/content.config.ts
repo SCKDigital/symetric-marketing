@@ -31,7 +31,18 @@ const home = defineCollection({
     // evidence names the block of src/data/evidence.json a finding opens to.
     insights: z.array(z.object({ label: z.string(), text: z.string(), colour: domain, evidence: z.enum(["gut-anxiety", "dizziness", "sleep"]).optional() })),
     evidence: z.object({ heading: z.string(), text: z.string(), numbersLabel: z.string(), note: z.string() }),
-    demo: z.object({ buttonLabel: z.string(), note: z.string() }),
+    demo: z.object({ heading: z.string(), text: z.string(), buttonLabel: z.string(), note: z.string() }),
+    // The visitor's own check-in in the hero, landing on page 6 of the report.
+    tryIt: z.object({
+      heading: z.string(),
+      intro: z.string(),
+      saveLabel: z.string(),
+      againLabel: z.string(),
+      privacy: z.string(),
+      savedNote: z.string(),
+      previewCaption: z.string(),
+      youLabel: z.string(),
+    }),
     // The ninety days as ribbons, under the hero. Three captions, in the order
     // the scroll story shows them; the gap's dates are added from the data.
     ribbons: z.object({

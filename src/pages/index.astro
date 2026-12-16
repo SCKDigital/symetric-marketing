@@ -6,6 +6,7 @@ import { DEMO_URL } from "../lib/demo";
 import RibbonsStory from "../components/RibbonsStory.astro";
 import FindingsEvidence from "../components/FindingsEvidence.astro";
 import ExportAndDelete from "../components/ExportAndDelete.astro";
+import HeroCheckIn from "../components/HeroCheckIn.astro";
 
 // The words are in src/content/home/home.md (edited in Tina). Layout and icons
 // stay here, so an edit can't break the design.
@@ -39,50 +40,25 @@ const dataIcons = [
 <BaseLayout title={c.seoTitle} description={c.seoDescription} structuredData>
   <div class="shell">
 
-    <!-- ============ HERO, demo first ============ -->
+    <!-- ============ HERO: the visitor's own check-in, and the report ============ -->
     <section class="hero" aria-labelledby="hero-h">
       <h1 id="hero-h">{c.hero.heading}</h1>
       <p class="lede" set:html={inline(c.hero.lede)} />
       <div class="cta-row">
-        <!-- The one control that starts the live demo. On a wide screen the
-             script below opens it inside the hero phone; on a narrow one, or
-             without JS, the link goes to /demo, which keeps the visitor on
-             this site with a way back and a next step. -->
-        <a class="btn btn-primary" href="/demo" data-demo-start data-demo-app={DEMO_URL}>{c.hero.tryLabel}</a>
-        <a class="btn btn-ghost" href="#report">{c.hero.reportLabel}</a>
+        <!-- The report is the primary action. The demo button is the one
+             control that starts the live demo: on a wide screen the script
+             below opens it inside the phone in the demo section; on a narrow
+             one, or without JS, the link goes to /demo, which keeps the
+             visitor on this site with a way back and a next step. -->
+        <a class="btn btn-primary" href="#report">{c.hero.reportLabel}</a>
+        <a class="btn btn-ghost" href="/demo" data-demo-start data-demo-app={DEMO_URL}>{c.hero.tryLabel}</a>
       </div>
       <div class="trust">
         {c.hero.trust.map((t) => <span><i class="dot"></i>{t}</span>)}
       </div>
 
-      <div class="stage" id="demo">
-        {c.insights.slice(0, 3).map((f, i) => (
-          <div class={`float float-${i + 1} acc-${f.colour}`}>
-            <small>{f.label}</small>
-            <p set:html={inline(f.text)} />
-            {f.evidence && <a class="float-more" href="#findings">The days it rests on</a>}
-          </div>
-        ))}
-        <!-- A real check-in, recorded in the web demo and rendered by
-             symetric-native/scripts/data-film (the HeroLoop composition) to
-             public/hero/. No autoplay attribute: the script starts it, unless
-             the visitor has asked for reduced motion, so without JS or with
-             reduced motion the poster shows at full brightness. The poster is
-             frame 160 (the sliders mid check-in, not the near-empty opening),
-             and playback starts from that moment, data-start, so it doesn't
-             jump back; the opening only shows when the loop comes round. -->
-        <div class="phone">
-          <video class="phone-screen" data-start="5.33" muted loop playsinline preload="metadata" poster="/hero/check-in.jpg" width="624" height="1350" aria-label="A mind check-in in the Symetric app, on sample data: Log now, three sliders moved, Save, and back to Today.">
-            <source src="/hero/check-in.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </div>
-      <p class="stage-note" data-stage-note>{c.demo.note}</p>
-      <!-- Replaces the note above once the live demo is in the phone (the
-           note describes the recording, which is gone by then). /demo has
-           what this in-place version doesn't: Reset, a short guide, and what
-           to do next. -->
-      <p class="stage-note" data-live-note hidden><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
+      <!-- The visitor's own check-in, landing on page 6 of the report. -->
+      <HeroCheckIn {...c.tryIt} />
     </section>
 
   </div>
@@ -117,6 +93,34 @@ const dataIcons = [
           <img src="/report/page-17.webp" alt="" width="960" height="742" loading="lazy" />
         </div>
       </div>
+    </section>
+
+    <!-- ============ THE DEMO: the whole app, in the browser ============ -->
+    <section class="sec demo-sec" id="demo" aria-labelledby="demo-h">
+      <h2 id="demo-h" style="margin-top:0">{c.demo.heading}</h2>
+      <p class="muted" style="margin-top:14px;font-size:18px;max-width:36em" set:html={inline(c.demo.text)} />
+      <div class="cta-row"><a class="btn btn-primary" href="/demo" data-demo-start-alt>{c.demo.buttonLabel}</a></div>
+      <div class="stage">
+        <!-- A real check-in, recorded in the web demo and rendered by
+             symetric-native/scripts/data-film (the HeroLoop composition) to
+             public/hero/. No autoplay attribute: the script starts it, unless
+             the visitor has asked for reduced motion, so without JS or with
+             reduced motion the poster shows at full brightness. The poster is
+             frame 160 (the sliders mid check-in, not the near-empty opening),
+             and playback starts from that moment, data-start, so it doesn't
+             jump back; the opening only shows when the loop comes round. -->
+        <div class="phone">
+          <video class="phone-screen" data-start="5.33" muted loop playsinline preload="metadata" poster="/hero/check-in.jpg" width="624" height="1350" aria-label="A mind check-in in the Symetric app, on sample data: Log now, three sliders moved, Save, and back to Today.">
+            <source src="/hero/check-in.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+      <p class="stage-note" data-stage-note>{c.demo.note}</p>
+      <!-- Replaces the note above once the live demo is in the phone (the
+           note describes the recording, which is gone by then). /demo has
+           what this in-place version doesn't: Reset, a short guide, and what
+           to do next. -->
+      <p class="stage-note" data-live-note hidden><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
     </section>
 
     <!-- ============ PREPARE ============ -->
@@ -277,6 +281,14 @@ const dataIcons = [
     }, { threshold: 0.25 }).observe(poster);
     addEventListener("symetric:theme", update);
   }
+
+  // The demo section's own button does the same as the hero's.
+  const sectionTry = document.querySelector<HTMLAnchorElement>("[data-demo-start-alt]");
+  sectionTry?.addEventListener("click", (e) => {
+    if (!start || window.innerWidth < 600) return;
+    e.preventDefault();
+    start.click();
+  });
 
   // The header's "Try the demo" does the same as the hero's on this page.
   const navTry = document.querySelector<HTMLAnchorElement>(".nav-cta");

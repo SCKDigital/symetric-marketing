@@ -1,0 +1,245 @@
+---
+// The visitor's own check-in, in the hero: five sliders (Aisha's domains, the
+// app's words at each end), and Save adds the entry as "today" to page 6 of
+// her sample report, the Domain sparklines page. Each row's figures then
+// change the way the report would work them out (src/lib/report-row.ts,
+// checked against the app's own code by scripts/aisha-evidence.mjs).
+//
+// Nothing leaves the page: no form submission, no request, no storage.
+// Without JavaScript the sliders still move but there's no Save, and the
+// report rows show as printed.
+import ev from "../data/evidence.json";
+
+interface Props {
+  heading: string;
+  intro: string;
+  saveLabel: string;
+  againLabel: string;
+  privacy: string;
+  savedNote: string;
+  previewCaption: string;
+  youLabel: string;
+}
+const { heading, intro, saveLabel, againLabel, privacy, savedNote, previewCaption, youLabel } = Astro.props;
+const sp = ev.sparklines;
+
+const TOKEN: Record<string, string> = {
+  mood: "--mood", energy: "--energy", anxiety: "--anxiety", concentration: "--concentration",
+  irritability: "--irritability", social_battery: "--social", sensory_sensitivity: "--sensory", motivation: "--motivation",
+};
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const day = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+const longDay = (iso: string) => `${+iso.slice(8, 10)} ${LONG[+iso.slice(5, 7) - 1]} ${iso.slice(0, 4)}`;
+
+// One slot per day of the period, plus one for today, kept empty until Save.
+const SLOTS = sp.dates.length + 1;
+const X = (i: number) => ((i + 0.5) / SLOTS) * 1000;
+const Y = (v: number) => (1 - (v - 1) / 9) * 100;
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const pct = (n: number) => `${Math.round(n * 100) / 100}%`;
+
+const rows = sp.rows.map((row) => {
+  let d = "";
+  let pen = false;
+  row.values.forEach((v, i) => {
+    if (v == null) { pen = false; return; }
+    d += `${pen ? "L" : "M"}${r1(X(i))},${r1(Y(v))} `;
+    pen = true;
+  });
+  return { ...row, token: TOKEN[row.key], d, bandTop: Y(row.baseline + 0.5), bandH: Y(row.baseline - 0.5) - Y(row.baseline + 0.5) };
+});
+const todayLeft = pct(X(SLOTS - 1) / 10);
+---
+
+<div class="try" data-try>
+  <section class="try-card" aria-labelledby="try-h">
+    <h2 id="try-h" class="try-h">{heading}</h2>
+    <p class="try-intro">{intro}</p>
+    <div class="try-sliders">
+      {sp.sliders.map((s) => (
+        <div class="try-slider">
+          <label for={`try-${s.key}`}><i class="try-dot" style={`background:var(${TOKEN[s.key]})`}></i>{s.label}<output id={`try-${s.key}-out`} for={`try-${s.key}`}>5</output></label>
+          <input id={`try-${s.key}`} type="range" min="1" max="10" step="1" value="5" data-key={s.key} aria-valuetext={`5 out of 10`} />
+          <div class="try-ends" aria-hidden="true"><span>{s.low}</span><span>{s.high}</span></div>
+        </div>
+      ))}
+    </div>
+    <div class="try-actions">
+      <button type="button" class="btn btn-primary try-save" data-save hidden>{saveLabel}</button>
+      <button type="button" class="try-again" data-again hidden>{againLabel}</button>
+    </div>
+    <p class="try-privacy">{privacy}</p>
+    <p class="try-saved" data-saved hidden>{savedNote}</p>
+  </section>
+
+  <figure class="try-report">
+    <div class="rp-head">
+      <span><b>SYMETRIC</b> · Mind Charts</span>
+      <span>Page 6 of 20 · {longDay(sp.reportDate)}</span>
+    </div>
+    <div class="rp-label">
+      <span>Domain sparklines</span>
+      <span data-period>{day(sp.from)} – {day(sp.to)}</span>
+    </div>
+    {rows.map((row, i) => (
+      <div class="rp-row" data-row={row.key}>
+        <div class="rp-row-head">
+          <span class="rp-name"><i class="try-dot" style={`background:var(${row.token})`}></i>{row.label} <span data-arrow>{row.arrow}</span></span>
+          <span class="rp-meta" data-meta>{row.meta}</span>
+        </div>
+        <div class="rp-spark">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="0" y={r1(row.bandTop)} width="1000" height={r1(row.bandH)} class="rp-band" />
+            <path d={row.d} style={`stroke:var(${row.token})`} />
+          </svg>
+          <i class="rp-you" data-you hidden style={`left:${todayLeft}`}>{i === 0 && <span>{youLabel}</span>}</i>
+        </div>
+      </div>
+    ))}
+    <div class="rp-axis" aria-hidden="true"><span>{day(sp.from)}</span><span data-axis-end>{day(sp.to)}</span></div>
+    <figcaption>{previewCaption}</figcaption>
+    <p class="sr-only" aria-live="polite" data-live></p>
+  </figure>
+</div>
+
+<script type="application/json" id="try-data" set:html={JSON.stringify({
+  dates: sp.dates, reportDate: sp.reportDate, anchorFirst: sp.anchorFirst,
+  rows: sp.rows.map((r) => ({ key: r.key, label: r.label, baseline: r.baseline, values: r.values, meta: r.meta, arrow: r.arrow })),
+  from: day(sp.from), to: day(sp.to), today: day(sp.reportDate),
+})} />
+
+<script>
+  import { rowMeta, trendRow } from "../lib/report-row";
+
+  // Everything stays in this tab: nothing is sent, stored or put in the URL.
+  const root = document.querySelector<HTMLElement>("[data-try]");
+  const raw = document.getElementById("try-data")?.textContent;
+  if (root && raw) {
+    const data = JSON.parse(raw) as {
+      dates: string[]; reportDate: string; anchorFirst: string; from: string; to: string; today: string;
+      rows: { key: string; label: string; baseline: number; values: (number | null)[]; meta: string; arrow: string }[];
+    };
+    const sliders = [...root.querySelectorAll<HTMLInputElement>('input[type="range"]')];
+    const save = root.querySelector<HTMLButtonElement>("[data-save]")!;
+    const again = root.querySelector<HTMLButtonElement>("[data-again]")!;
+    const saved = root.querySelector<HTMLElement>("[data-saved]")!;
+    const live = root.querySelector<HTMLElement>("[data-live]")!;
+    const period = root.querySelector<HTMLElement>("[data-period]")!;
+    const axisEnd = root.querySelector<HTMLElement>("[data-axis-end]")!;
+
+    for (const s of sliders) {
+      const out = document.getElementById(`${s.id}-out`);
+      s.addEventListener("input", () => {
+        if (out) out.textContent = s.value;
+        s.setAttribute("aria-valuetext", `${s.value} out of 10`);
+      });
+    }
+
+    const show = (entry: Record<string, number> | null) => {
+      const dates = entry ? [...data.dates, data.reportDate] : data.dates;
+      const lines: string[] = [];
+      for (const row of data.rows) {
+        const el = root.querySelector<HTMLElement>(`[data-row="${row.key}"]`)!;
+        const you = el.querySelector<HTMLElement>("[data-you]")!;
+        const meta = el.querySelector<HTMLElement>("[data-meta]")!;
+        const arrow = el.querySelector<HTMLElement>("[data-arrow]")!;
+        if (entry) {
+          const v = entry[row.key];
+          const t = trendRow(dates, [...row.values, v], data.anchorFirst, data.reportDate);
+          meta.textContent = rowMeta(row.baseline, t);
+          arrow.textContent = t.arrow;
+          you.style.top = `${(1 - (v - 1) / 9) * 100}%`;
+          you.hidden = false;
+          lines.push(`${row.label}: ${meta.textContent}`);
+        } else {
+          meta.textContent = row.meta;
+          arrow.textContent = row.arrow;
+          you.hidden = true;
+        }
+      }
+      period.textContent = `${data.from} – ${entry ? data.today : data.to}`;
+      axisEnd.textContent = entry ? `${data.today} (today)` : data.to;
+      saved.hidden = !entry;
+      again.hidden = !entry;
+      live.textContent = entry ? `Added as today. ${lines.join(". ")}.` : "";
+    };
+
+    save.hidden = false;
+    save.addEventListener("click", () => {
+      show(Object.fromEntries(sliders.map((s) => [s.dataset.key!, Number(s.value)])));
+      // On a phone the report sits under the card: bring it into view, or
+      // Save would look like it did nothing. Instantly for anyone who has
+      // asked for less motion, here or in their system settings.
+      const report = root.querySelector<HTMLElement>(".try-report");
+      if (report && report.getBoundingClientRect().top > window.innerHeight * 0.6) {
+        const still = document.documentElement.getAttribute("data-theme") === "comfort" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+        report.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+      }
+    });
+    again.addEventListener("click", () => {
+      for (const s of sliders) {
+        s.value = "5";
+        s.dispatchEvent(new Event("input"));
+      }
+      show(null);
+      sliders[0]?.focus();
+    });
+  }
+</script>
+
+<style>
+  .try { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 20px; max-width: 1080px; margin: 48px auto 0; text-align: left; align-items: start; }
+  .try-card, .try-report { background: var(--band); border-radius: 30px; padding: 24px; }
+  .try-h { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+  .try-intro { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+  .try-sliders { display: grid; gap: 18px; margin-top: 20px; }
+  .try-slider label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+  .try-slider output { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 700; }
+  .try-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .try-ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--ink-2); }
+
+  /* The slider: a 44px-tall hit area, a neutral track, a pale thumb. The
+     domain is named by the dot beside its label, not by colouring the control. */
+  .try-slider input { display: block; width: 100%; height: 44px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+  .try-slider input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--card); box-shadow: inset 0 0 0 1px var(--dot); }
+  .try-slider input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--card); box-shadow: inset 0 0 0 1px var(--dot); }
+  .try-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: var(--fill); border: 0; }
+  .try-slider input::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--fill); border: 0; }
+  .try-slider input:focus-visible { outline: none; }
+  .try-slider input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--band), 0 0 0 4px var(--brand); }
+  .try-slider input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--band), 0 0 0 4px var(--brand); }
+
+  .try-actions { display: flex; flex-direction: column; gap: 4px; margin-top: 20px; }
+  .try-save { width: 100%; min-height: 52px; }
+  .try-again { min-height: 44px; border: 0; background: none; color: var(--link); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .try-privacy { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .try-saved { margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
+
+  /* Page 6, in the site's colours rather than as white paper, so the top of
+     the page never glares. Lines take each measurement's colour. */
+  .try-report { margin: 0; }
+  .rp-head, .rp-label { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--ink-2); }
+  .rp-head { padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+  .rp-head b { letter-spacing: .12em; color: var(--ink); }
+  .rp-label { margin-top: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
+  .rp-row { margin-top: 12px; }
+  .rp-row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
+  .rp-name { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+  .rp-meta { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rp-spark { position: relative; height: 40px; margin-top: 4px; }
+  .rp-spark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .rp-spark path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .rp-band { fill: var(--card); }
+  /* The visitor's entry: a ring in ink, so it reads as "not Aisha's" by shape. */
+  .rp-you { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--band); box-sizing: border-box; transition: top .28s var(--ease-out); }
+  .rp-you[hidden] { display: none; }
+  .rp-you span { position: absolute; right: 14px; top: -7px; font-size: 11px; font-weight: 700; color: var(--ink); white-space: nowrap; font-style: normal; }
+  .rp-axis { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--mute); }
+  .try-report figcaption { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+
+  @media (max-width: 900px) {
+    .try { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+    .try-card, .try-report { padding: 20px; border-radius: 26px; }
+  }
+</style>

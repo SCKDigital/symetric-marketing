@@ -11,6 +11,15 @@ hero:
     - No AI reads your entries
     - 'AU$9.99 launch price, once. No subscription'
     - iOS and Android
+tryIt:
+  heading: Try a check-in
+  intro: 'Move the sliders, then save. Your entry lands on page 6 of Aisha’s sample report, as today.'
+  saveLabel: Save
+  againLabel: Start again
+  privacy: 'Nothing you set here leaves this page. It isn’t stored anywhere, and reloading clears it.'
+  savedNote: 'Added as today. In the app, it would join your own record instead.'
+  previewCaption: 'Page 6 of the sample report, from Aisha’s 90 days of sample data. Each row’s figures change the way the report works them out.'
+  youLabel: You
 insights:
   - label: What moves with what
     text: Your **gut** and your ==anxiety== tend to rise and fall together.
@@ -30,6 +39,8 @@ evidence:
   numbersLabel: Every day, as numbers
   note: 'Sample data. A pattern is something to talk through with your clinician, not a diagnosis.'
 demo:
+  heading: The whole app, in your browser.
+  text: 'The real app, running on Aisha’s 90 days of sample check-ins: Today, Insights and Prepare, the way she sees them.'
   buttonLabel: Start the demo
   note: 'A real check-in, recorded in the app on sample data. The live demo is about 3 MB, and nothing you type in it leaves the page.'
 ribbons:

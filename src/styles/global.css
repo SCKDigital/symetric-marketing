@@ -340,54 +340,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   transform-origin: top left;
   background: #0A0C12;
 }
-.float {
-  position: absolute;
-  width: 260px;
-  text-align: left;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 18px;
-  padding: 16px 18px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .25);
-}
-.float small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 6px; }
-/* Each finding links down to the days it rests on. A link, not a data colour. */
-.float .float-more { display: inline-flex; align-items: center; min-height: 32px; margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--link); }
-.float p { font-size: 14.5px; line-height: 1.45; color: var(--ink); }
-.float b { font-weight: 700; }
-.float-1 { left: 0; top: 110px; }
-.float-2 { right: 0; top: 260px; }
-.float-3 { left: 30px; top: 470px; }
-/* The highlighted word in an insight card, in that card's domain colour. */
-.float .hl { color: var(--acc); }
-/* The three findings arrive one after another, once, as the page loads; the
-   domain word takes its colour last. Never loops. */
-@keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes tint { from { color: var(--ink); } to { color: var(--acc); } }
-.float { animation: arrive .7s var(--ease-out) both; }
-.float .hl { animation: tint .6s ease-out both; }
-.float-1 { animation-delay: .5s; }
-.float-1 .hl { animation-delay: 1.3s; }
-.float-2 { animation-delay: 1.5s; }
-.float-2 .hl { animation-delay: 2.3s; }
-.float-3 { animation-delay: 2.5s; }
-.float-3 .hl { animation-delay: 3.3s; }
-@media (prefers-reduced-motion: reduce) {
-  /* The blanket rule at the top shortens animations but keeps their delays,
-     which would leave the cards missing for the first seconds. */
-  .float, .float .hl { animation: none; }
-}
+/* The demo section (the hero has the visitor's own check-in instead). */
+.demo-sec .stage { margin-top: 40px; }
 @media (max-width: 900px) {
   .hero { padding-top: 28px; }
   .stage { margin-top: 36px; }
   .phone { width: 280px; border-radius: 40px; }
   .phone-screen { border-radius: 32px; }
-  .float { display: none; }
-  /* One finding stays on a phone: the second card (the body one, dizziness
-     by time of day), under the phone, so a phone visitor doesn't see a
-     mind-only hero. */
   .stage { flex-direction: column; align-items: center; }
-  .float-2 { display: block; position: static; order: 1; width: auto; max-width: 298px; margin-top: 16px; animation: none; }
 }
 
 /* ---------- homepage: report panel ---------- */
