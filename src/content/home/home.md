@@ -116,6 +116,79 @@ who:
       lead: You have a record
       rest: Something solid to hand across the desk.
   linkText: What the first six weeks are like
+turns:
+  heading: Most mood apps track one thing. Your symptoms don’t take turns.
+  caption: What gets recorded
+  otherLabel: A typical mood diary
+  otherNote: 'Mood out of five, plus what you did'
+  otherItems:
+    - Mood
+    - Activities
+    - Notes
+    - Photos
+    - Goals
+  otherEnd: A chart of your mood
+  usNote: What you choose
+  mindLabel: 'Mind and sleep (pick 2 to 8 mind measures)'
+  bodyLabel: 'Body (optional, once each evening)'
+  usEnd: 'One record, one report'
+  key: 'Each colour is one measure, the same colour it has in the app and the report. Body measures share one, so mind and body read as two groups.'
+  columns:
+    - title: Mind and body in one record
+      text: 'Your mood and energy sit beside your dizziness and joint pain, on the same days, in the same picture.'
+    - title: You choose the list
+      text: 'Track what matters to you, and change it any time in Settings.'
+    - title: Patterns across them
+      text: 'When two things move together, the report says so, over how many days, and how sure it is.'
+journey:
+  heading: Follow your record, from the first check-in to your GP’s desk.
+  lede: 'Ninety days of sample check-ins, drawn on the list you picked in the check-in at the top. Scroll, and it fills in the way yours would.'
+  steps:
+    - when: Day 1
+      title: You pick what to track
+      text: 'Whatever you picked in the check-in at the top is the list. Nothing is preset, and nothing on it needs a diagnosis.'
+      who: You
+      aside: 'about two minutes, once.'
+    - when: Week 1
+      title: 'Thirty seconds, a few times a day'
+      text: 'One question at a time. On a rough day, answer just two and save, or skip one altogether.'
+      who: You
+      aside: about 30 seconds a check-in.
+    - when: Week 3
+      title: Your typical takes shape
+      text: 'Each measure gets a typical level, worked out from your own check-ins. Later days are compared with you, never with anyone else.'
+      who: You
+      aside: nothing extra.
+    - when: Week 6
+      title: A pattern shows up
+      text: 'In the sample, sensory overwhelm ran higher on {dayName}s in {consistent} of {weeks} weeks: {standout} on average, against {comparison} on other days. The app says what moved and how often. It doesn’t guess why.'
+      who: You
+      aside: read one sentence.
+    - when: Any day
+      title: Missed days stay missed
+      text: '{missed} of these {days} days have no check-in. Each one stays a gap. Nothing is filled in, and nothing asks you to catch up.'
+      who: You
+      aside: nothing to make up.
+    - when: Day 90
+      title: You hand your GP the report
+      text: 'The clearest findings come first, each with how sure it is. Every page says correlation is not causation.'
+      who: Your GP
+      aside: reads page one to start.
+  captions:
+    day1Saved: Day 1 is your own check-in, outlined.
+    day1Unsaved: Save a check-in at the top and it becomes day 1 here.
+    untracked: 'The sample doesn’t track {list}, so it stays empty here: your check-ins would be its first days.'
+    week1: 'Seven days in. Each lane is one measure: the thicker the ribbon, the higher the score.'
+    week3: 'The dashed outline on each lane is typical, worked out from the check-ins so far.'
+    week6: 'Sensory overwhelm, weeks 1 to 6: Wednesdays stay bright, the other days are dimmed.'
+    week6Added: 'Sensory overwhelm isn’t on your list, so it’s added from the sample for this step. Wednesdays stay bright; the other days are dimmed.'
+    all: 'All {days} days. The outlined columns are the {missed} days with no check-in, left empty.'
+    noScript: 'The sample’s five mind measures over {days} days. Thicker means higher; a darker column is a day with no check-in.'
+  reportTitle: Page 1 of your report
+  reportMine: 'Findings from the sample, for the measures on your list.'
+  reportAll: 'None of the sample’s findings are on your list, so here are all three. Your own report shows yours.'
+  noData: no sample data
+  fromSample: from the sample
 data:
   heading: Where your entries go.
   cards:

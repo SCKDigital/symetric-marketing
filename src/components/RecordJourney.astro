@@ -1,0 +1,377 @@
+---
+// "Follow your record": the visitor's own 90 days, from the first check-in
+// to page 1 of the report.
+//
+// Steps on one side; on the other, one chart that stays put and draws in as
+// the visitor scrolls: day 1, week 1, week 3 (typical appears), week 6 (the
+// Wednesday pattern), all 90 days (the gaps outlined), then page 1 of the
+// report. Its lanes are whatever the visitor picked in the hero check-in, and
+// a saved check-in there becomes day 1. Nothing is sent or stored.
+//
+// The link to the hero is read-only: this reads the hero's chips
+// (aria-pressed) and sliders when they're clicked, so HeroCheckIn needs no
+// change. If HeroCheckIn's markup changes, check this still follows it.
+//
+// Without JavaScript: the finished picture for the sample's five mind
+// measures, with every step readable. Reduced motion or Comfort mode: each
+// step jumps to its picture; nothing glides.
+//
+// Words: the `journey` block of home.md. The report's findings are the
+// `insights` block (the same sentences as the findings section), with each
+// one's evidence and confidence from evidence.json. The week 6 figures come
+// from first-six-weeks.json, so a sample rebuild can't leave them stale.
+import ev from "../data/evidence.json";
+import six from "../data/first-six-weeks.json";
+import { inline } from "../lib/inline";
+import { buildChart, colourOf, type JourneyRow } from "../lib/journey-chart";
+
+interface Step { when: string; title: string; text: string; who: string; aside: string }
+interface Props {
+  heading: string;
+  lede: string;
+  steps: Step[];
+  captions: { day1Saved: string; day1Unsaved: string; untracked: string; week1: string; week3: string; week6: string; week6Added: string; all: string; noScript: string };
+  reportTitle: string;
+  reportMine: string;
+  reportAll: string;
+  noData: string;
+  fromSample: string;
+  insights: { label: string; text: string; evidence?: string }[];
+}
+const p = Astro.props;
+
+const sp = ev.sparklines;
+// App order: mind as the check-in asks it, then body as the evening check-in does.
+const MIND = ["mood", "energy", "anxiety", "concentration", "irritability", "social_battery", "sensory_sensitivity", "motivation"];
+const rowsAll: JourneyRow[] = [
+  ...MIND.map((k) => sp.rows.find((r) => r.key === k)).filter((r) => r != null),
+  ...sp.rows.filter((r) => r.area === "body"),
+].map((r) => ({ key: r.key, label: r.label, area: r.area as "mind" | "body", baseline: r.baseline, values: r.tracked ? r.values : [] }));
+
+const DAYS = sp.dates.length;
+const defaultKeys = rowsAll.filter((r) => r.area === "mind" && r.values.length).map((r) => r.key);
+const defaultRows = rowsAll.filter((r) => defaultKeys.includes(r.key));
+const missed = defaultRows[0].values.filter((v) => v == null).length;
+const pat = six.pattern;
+
+const vars: Record<string, string | number> = {
+  days: DAYS, missed, dayName: pat.dayName, consistent: pat.consistentWeeks, weeks: pat.weekCount, standout: pat.standoutAvg, comparison: pat.comparisonAvg,
+};
+const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+
+// Which picks bring each finding onto page 1, and what it rests on. Clearest first.
+const SOURCE: Record<string, { needs: string[]; app: { confidence: string; evidence: string } }> = {
+  dizziness: { needs: ["orthostatic"], app: ev.dizziness.app },
+  sleep: { needs: ["concentration", "energy"], app: ev.sleep.app[0] },
+  "gut-anxiety": { needs: ["gut", "anxiety"], app: ev.gutAnxiety.app },
+};
+const RANK: Record<string, number> = { Clear: 0, Likely: 1, Early: 2 };
+const findings = p.insights
+  .filter((i) => i.evidence && SOURCE[i.evidence])
+  .map((i) => ({ label: i.label, html: inline(i.text), needs: SOURCE[i.evidence!].needs, conf: SOURCE[i.evidence!].app.confidence, evidence: SOURCE[i.evidence!].app.evidence }))
+  .sort((a, b) => (RANK[a.conf] ?? 9) - (RANK[b.conf] ?? 9));
+
+const c = p.captions;
+const json = JSON.stringify({
+  rows: rowsAll, days: DAYS, firstDate: sp.dates[0], defaultKeys, findings, sensoryKey: "sensory_sensitivity",
+  when: [...p.steps.slice(0, 4).map((s) => s.when), `${DAYS} days`, p.reportTitle],
+  captions: [c.day1Saved, c.day1Unsaved, c.untracked, c.week1, c.week3, c.week6, c.week6Added, fill(c.all)],
+  reportMine: p.reportMine, reportAll: p.reportAll, noData: p.noData, fromSample: p.fromSample,
+});
+---
+<section class="sec jr" id="journey" aria-labelledby="jr-h" data-journey data-step="4">
+  <h2 id="jr-h">{p.heading}</h2>
+  <p class="muted jr-lede" set:html={inline(p.lede)} />
+
+  <div class="jr-grid">
+    <ol class="jr-steps">
+      {p.steps.map((s, i) => (
+        <li class="jr-step" data-step-i={i}>
+          <span class="jr-when">{s.when}</span>
+          <h3>{s.title}</h3>
+          <p class="muted" set:html={inline(fill(s.text))} />
+          <span class="jr-aside">{s.who}: <b>{s.aside}</b></span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="jr-stage-wrap">
+      <figure class="jr-stage" aria-labelledby="jr-cap">
+        <div class="jr-head">
+          <b data-jr-when>{DAYS} days</b>
+          <span class="jr-tag">Sample data</span>
+        </div>
+
+        <div class="jr-chart" data-jr-chart style={`--lanes:${defaultRows.length}`}>
+          <ul class="jr-labels" data-jr-labels>
+            {defaultRows.map((r) => <li><i style={`background:${colourOf(r)}`}></i>{r.label}</li>)}
+          </ul>
+          <div class="jr-plot" data-jr-plot set:html={buildChart(defaultRows, { days: DAYS, firstDate: sp.dates[0] })} />
+        </div>
+        <div class="jr-axis" aria-hidden="true"><span>Day 1</span><span>Day 30</span><span>Day 60</span><span>Day 90</span></div>
+        <figcaption id="jr-cap" class="fine" data-jr-cap>{fill(c.noScript)}</figcaption>
+
+        <div class="jr-report" data-jr-report hidden>
+          <div class="jr-head"><b>{p.reportTitle}</b><span class="jr-tag">Sample data</span></div>
+          <ol data-jr-findings></ol>
+          <p class="fine" data-jr-report-note></p>
+          <p class="jr-ccn">Correlation is not causation.</p>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="jr-data" set:html={json} />
+
+<script>
+  import { buildChart, colourOf, type JourneyRow } from "../lib/journey-chart";
+
+  const root = document.querySelector<HTMLElement>("[data-journey]");
+  const raw = document.getElementById("jr-data")?.textContent;
+  if (root && raw) {
+    const data = JSON.parse(raw) as {
+      rows: JourneyRow[]; days: number; firstDate: string; defaultKeys: string[]; sensoryKey: string;
+      findings: { label: string; html: string; needs: string[]; conf: string; evidence: string }[];
+      when: string[]; captions: string[]; reportMine: string; reportAll: string; noData: string; fromSample: string;
+    };
+    const [capSaved, capUnsaved, capUntracked, capWeek1, capWeek3, capWeek6, capWeek6Added, capAll] = data.captions;
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const chart = $("[data-jr-chart]");
+    const plot = $("[data-jr-plot]");
+    const labels = $("[data-jr-labels]");
+    const when = $("[data-jr-when]");
+    const cap = $("[data-jr-cap]");
+    const report = $("[data-jr-report]");
+    const findingsEl = $("[data-jr-findings]");
+    const reportNote = $("[data-jr-report-note]");
+    const wrap = $(".jr-stage-wrap");
+    const steps = [...root.querySelectorAll<HTMLElement>("[data-step-i]")];
+
+    // Where each step has drawn to, in days.
+    const CUT = [1, 7, 21, 42, data.days, data.days];
+
+    // ---- The visitor's picks and check-in, read from the hero (read-only) ----
+    const hero = document.querySelector<HTMLElement>("[data-try]");
+    let entry: Record<string, number> | null = null;
+    const pickedKeys = (): string[] => {
+      const on = hero ? [...hero.querySelectorAll<HTMLElement>('[data-pick][aria-pressed="true"]')].map((el) => el.dataset.pick!) : [];
+      return on.length ? on : data.defaultKeys;
+    };
+    const readEntry = () => {
+      if (!hero) return null;
+      const out: Record<string, number> = {};
+      for (const s of hero.querySelectorAll<HTMLInputElement>("input[data-key]")) if (!s.closest<HTMLElement>("[data-slider]")?.hidden) out[s.dataset.key!] = Number(s.value);
+      const bodyStep = hero.querySelector<HTMLElement>("[data-body-step]");
+      if (bodyStep && !bodyStep.hidden) {
+        for (const s of hero.querySelectorAll<HTMLInputElement>("[data-body-key]")) if (!s.closest<HTMLElement>("[data-body-slider]")?.hidden) out[s.dataset.bodyKey!] = Number(s.value);
+      }
+      return out;
+    };
+
+    let step = 0;
+    let sig = "";
+    let addedSensory = false;
+
+    const setClip = (instant = false) => {
+      const g = plot.querySelector<SVGGElement>(".jr-drawn");
+      if (!g) return;
+      const pct = 100 - (CUT[step] / data.days) * 100;
+      if (instant) g.style.transition = "none";
+      g.style.clipPath = `inset(0 ${pct.toFixed(2)}% 0 0)`;
+      if (instant) { g.getBoundingClientRect(); g.style.transition = ""; }
+    };
+
+    const draw = () => {
+      const picked = pickedKeys();
+      addedSensory = step === 3 && !picked.includes(data.sensoryKey);
+      const want = addedSensory ? [...picked, data.sensoryKey] : picked;
+      const rows = data.rows.filter((r) => want.includes(r.key));
+      const next = rows.map((r) => r.key).join() + JSON.stringify(entry);
+      if (next === sig) return;
+      sig = next;
+      chart.style.setProperty("--lanes", String(rows.length));
+      labels.innerHTML = "";
+      for (const r of rows) {
+        const li = document.createElement("li");
+        const dot = document.createElement("i");
+        dot.style.background = colourOf(r);
+        li.append(dot, r.label);
+        const note = !r.values.length ? data.noData : addedSensory && r.key === data.sensoryKey ? data.fromSample : "";
+        if (note) {
+          const s = document.createElement("small");
+          s.textContent = ` (${note})`;
+          li.append(s);
+        }
+        labels.append(li);
+      }
+      plot.innerHTML = buildChart(rows, { days: data.days, firstDate: data.firstDate, entry });
+      setClip(true);
+    };
+
+    const caption = () => {
+      const untracked = data.rows.filter((r) => pickedKeys().includes(r.key) && !r.values.length).map((r) => r.label.toLowerCase());
+      const noData = untracked.length ? ` ${capUntracked.replace("{list}", untracked.join(" or "))}` : "";
+      switch (step) {
+        case 0: return (entry ? capSaved : capUnsaved) + noData;
+        case 1: return capWeek1;
+        case 2: return capWeek3;
+        case 3: return addedSensory ? capWeek6Added : capWeek6;
+        case 4: return capAll;
+        default: return "";
+      }
+    };
+
+    const renderReport = () => {
+      const picked = pickedKeys();
+      const mine = data.findings.filter((f) => f.needs.some((k) => picked.includes(k)));
+      const list = mine.length ? mine : data.findings;
+      findingsEl.innerHTML = "";
+      for (const f of list) {
+        const li = document.createElement("li");
+        const label = document.createElement("small");
+        label.textContent = f.label;
+        const text = document.createElement("p");
+        text.innerHTML = f.html; // built on the server by inline(), which escapes everything else
+        const meta = document.createElement("span");
+        const conf = document.createElement("b");
+        conf.textContent = f.conf;
+        meta.append(`${f.evidence} (`, conf, ")");
+        li.append(label, text, meta);
+        findingsEl.append(li);
+      }
+      reportNote.textContent = mine.length ? data.reportMine : data.reportAll;
+    };
+
+    // The current step is the last one whose top has passed a line: the
+    // middle of the screen on a wide one, just under the pinned chart on a
+    // phone (where the middle is behind the chart, so the last step could
+    // never reach it).
+    const narrow = matchMedia("(max-width: 860px)");
+    let queued = false;
+    const pick = () => {
+      queued = false;
+      const line = narrow.matches ? wrap.getBoundingClientRect().bottom + 48 : innerHeight * 0.5;
+      let cur = 0;
+      steps.forEach((s, k) => { if (s.getBoundingClientRect().top < line) cur = k; });
+      if (cur !== step) setStep(cur);
+    };
+    const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+
+    function setStep(i: number) {
+      step = i;
+      root!.dataset.step = String(i);
+      steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      draw();
+      setClip();
+      when.textContent = data.when[i];
+      cap.textContent = caption();
+      report.hidden = i !== 5;
+      if (i === 5) renderReport();
+      // The new step can change the stage's height; check again once it's laid out.
+      requestAnimationFrame(onScroll);
+    }
+
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+
+    // Picks and check-ins in the hero redraw the lanes. The hero's own
+    // handlers run first (they're on the chips; this is on the card).
+    hero?.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("[data-save]")) entry = readEntry();
+      if (t.closest("[data-again]")) entry = null;
+      if (t.closest("[data-pick], [data-save], [data-again], [data-more]")) {
+        sig = "";
+        draw();
+        cap.textContent = caption();
+        if (step === 5) renderReport();
+      }
+    });
+
+    setStep(0);
+    root.classList.add("is-live");
+    pick();
+  }
+</script>
+
+<style>
+  .jr h2 { max-width: 15em; margin-top: 0; }
+  .jr-lede { margin-top: 16px; font-size: 18px; max-width: 36em; }
+  .jr-grid { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+
+  .jr-steps { list-style: none; margin: 0; padding: 0; }
+  .jr-step { padding: 28px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .jr.is-live .jr-step { min-height: 72vh; justify-content: center; opacity: .45; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1); }
+  .jr.is-live .jr-step.is-on { opacity: 1; }
+  .jr.is-live .jr-step:first-child { min-height: 52vh; justify-content: flex-start; }
+  .jr-when { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; color: var(--ink); }
+  .jr-step h3 { font-size: 22px; }
+  .jr-step p { font-size: 17px; line-height: 1.55; }
+  .jr-aside { background: var(--card); border-radius: 16px; padding: 8px 14px; font-size: 15px; color: var(--ink-2); }
+  .jr-aside b { color: var(--ink); }
+
+  .jr-stage-wrap { position: sticky; top: 24px; }
+  .jr-stage { margin: 0; background: var(--band); border-radius: 30px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .jr-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .jr-head b { font-family: var(--font-display); font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+  .jr-tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--dot); border-radius: 9999px; padding: 4px 10px; white-space: nowrap; }
+
+  /* Lane height shrinks as the list grows, so 17 lanes still fit a screen. */
+  .jr-chart { --lane: clamp(20px, calc(340px / var(--lanes)), 40px); display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; }
+  .jr-labels { list-style: none; margin: 0; padding: 0; }
+  /* Labels and report rows are rebuilt by the script, so they can't carry
+     Astro's scoping attribute: style them through :global. */
+  .jr-labels :global(li) { height: var(--lane); display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .jr-labels :global(i) { width: 8px; height: 8px; border-radius: 4px; flex: none; }
+  .jr-labels :global(small) { color: var(--ink-2); font-size: 12px; margin-left: 4px; }
+  .jr-plot :global(.jr-svg) { display: block; width: 100%; height: calc(var(--lane) * var(--lanes)); }
+  .jr-plot :global(.jr-gap) { fill: var(--card); }
+  .jr-plot :global(.jr-drawn) { transition: clip-path 900ms cubic-bezier(.22, 1, .36, 1); }
+  .jr-plot :global(.jr-wed rect) { fill: var(--band); }
+  .jr-plot :global(.jr-typ path) { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+  .jr-plot :global(.jr-gapl rect) { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+  .jr-plot :global(.jr-you rect) { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .jr-plot :global(.jr-typ), .jr-plot :global(.jr-wed), .jr-plot :global(.jr-gapl) { opacity: 0; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1); }
+  .jr[data-step="2"] .jr-plot :global(.jr-typ), .jr[data-step="3"] .jr-plot :global(.jr-typ), .jr[data-step="4"] .jr-plot :global(.jr-typ) { opacity: .9; }
+  .jr[data-step="3"] .jr-plot :global(.jr-wed) { opacity: .78; }
+  .jr[data-step="4"] .jr-plot :global(.jr-gapl) { opacity: 1; }
+
+  .jr-axis { display: flex; justify-content: space-between; margin-left: 162px; font-size: 13px; color: var(--ink-2); }
+  .jr-stage figcaption { min-height: 3em; }
+
+  /* Day 90: page 1 of the report takes the chart's place. */
+  .jr-report { display: flex; flex-direction: column; gap: 14px; }
+  .jr-report[hidden] { display: none; }
+  .jr[data-step="5"] .jr-stage > .jr-head, .jr[data-step="5"] .jr-chart, .jr[data-step="5"] .jr-axis, .jr[data-step="5"] .jr-stage figcaption { display: none; }
+  .jr-report ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .jr-report :global(li) { background: var(--card); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .jr-report :global(li small) { font-size: 13px; color: var(--ink-2); }
+  .jr-report :global(li p) { font-size: 17px; line-height: 1.45; font-weight: 600; color: var(--ink); }
+  .jr-report :global(li p b) { color: var(--ink); font-weight: 800; }
+  .jr-report :global(li span) { font-size: 13px; color: var(--ink-2); }
+  .jr-report :global(li span b) { color: var(--ink); }
+  .jr-ccn { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 12px; }
+
+  /* Phones: the chart stays pinned at the top while the steps scroll under it. */
+  @media (max-width: 860px) {
+    .jr-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .jr-stage-wrap { order: -1; top: 0; z-index: 2; background: var(--paper); padding: 8px 0 12px; }
+    .jr-stage { padding: 16px; border-radius: 22px; }
+    /* A steady height, so the line that picks the step doesn't move. */
+    .jr-chart { --lane: clamp(11px, calc(190px / var(--lanes)), 38px); grid-template-columns: 132px minmax(0, 1fr); gap: 8px; }
+    .jr-stage figcaption { min-height: 6em; }
+    .jr-labels :global(li) { font-size: 12px; }
+    .jr-labels :global(small) { display: none; }
+    .jr-axis { margin-left: 140px; font-size: 12px; }
+    .jr.is-live .jr-step, .jr.is-live .jr-step:first-child { min-height: 60vh; justify-content: flex-start; }
+    .jr.is-live .jr-steps { padding-bottom: 30vh; }
+    .jr-report :global(li p) { font-size: 15px; }
+  }
+
+  /* Comfort mode and reduced motion: every step jumps to its picture. */
+  @media (prefers-reduced-motion: reduce) {
+    .jr *, .jr-plot :global(*) { transition: none !important; }
+  }
+  :global(:root[data-theme="comfort"]) .jr *, :global(:root[data-theme="comfort"]) .jr-plot :global(*) { transition: none !important; }
+</style>
