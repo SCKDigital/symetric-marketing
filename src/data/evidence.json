@@ -4,8 +4,8 @@
   "app": {
    "sentence": "Your Dizziness tends to be worse first thing than by evening, holding true on 58 of 59 days.",
    "evidence": "58 of 59 days with both a morning and an evening reading",
-   "confidence": "Firm",
-   "confidenceFull": "Firm: enough data to stand on"
+   "confidence": "Clear",
+   "confidenceFull": "Clear: enough data to stand on"
   },
   "held": 58,
   "total": 59,
@@ -375,15 +375,15 @@
     "domain": "concentration",
     "sentence": "Your Concentration tends to be higher after good sleep.",
     "evidence": "10 good and 5 poor nights compared",
-    "confidence": "Partial",
-    "confidenceFull": "Partial: worth watching another few weeks"
+    "confidence": "Likely",
+    "confidenceFull": "Likely: worth watching another few weeks"
    },
    {
     "domain": "energy",
     "sentence": "Your Energy tends to be higher after good sleep.",
     "evidence": "10 good and 5 poor nights compared",
-    "confidence": "Partial",
-    "confidenceFull": "Partial: worth watching another few weeks"
+    "confidence": "Likely",
+    "confidenceFull": "Likely: worth watching another few weeks"
    }
   ],
   "summary": [
@@ -518,8 +518,8 @@
   "app": {
    "sentence": "Your Anxiety and Gut tend to move together.",
    "evidence": "19 days compared",
-   "confidence": "Partial",
-   "confidenceFull": "Partial: worth watching another few weeks"
+   "confidence": "Likely",
+   "confidenceFull": "Likely: worth watching another few weeks"
   },
   "days": [
    {

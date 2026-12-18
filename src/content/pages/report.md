@@ -21,7 +21,7 @@ You also choose what goes in. The report can start from your last appointment, f
 **On your phone.** The PDF is made for paper: A4, black on white, readable in greyscale. The app also shows the same report on your phone, laid out for a small screen in the colours you've chosen for the app. It opens with how much of the period you logged, then the patterns with the most behind them, what you want to discuss, and what changed. Use it to read the report through before an appointment, or hold it up in the room. The PDF is one tap away from there when you want to print or send it.
 
 <figure class="report-page report-phone report-solo">
-  <img src="/report/mobile-report.webp" alt="The report in the app on a phone: how many check-ins were done, then the firmest findings, each marked Firm." width="780" height="1688" loading="lazy" />
+  <img src="/report/mobile-report.webp" alt="The report in the app on a phone: how many check-ins were done, then the clearest findings, each marked Clear." width="780" height="1688" loading="lazy" />
   <figcaption>The report on a phone · Sample data</figcaption>
 </figure>
 
