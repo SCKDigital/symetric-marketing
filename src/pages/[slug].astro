@@ -15,13 +15,22 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props;
 const { Content } = await render(page);
+
+// The label (Tina's "label" field) is not an eyebrow above the title: a small
+// uppercase word over every heading is a template. Where it adds something
+// the title doesn't ("Just me, not a company"), it reads as a quiet line in
+// ink under the title. Where it only names the kind of page, or repeats the
+// title, it's left out. The field stays in the content schema either way.
+const saysNothingNew = new Set(["help", "help & contact", "ai assisted implementation"]);
+const label = page.data.label?.trim();
+const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null;
 ---
 
 <BaseLayout title={`symetric: ${page.data.title}`} description={page.data.description}>
   <div class="shell">
     <section class="page-head">
-      {page.data.label && <p class="eyebrow">{page.data.label}</p>}
       <h1>{page.data.title}</h1>
+      {subline && <p class="page-subline">{subline}</p>}
     </section>
     <div class="prose sec-tight" style="padding-top:32px">
       <Content />

@@ -46,23 +46,28 @@ const mindDomains = [
     </section>
 
     <!-- ============ MIND + SLEEP ============ -->
+    <!-- No small label over each section's heading: the headings already say
+         always on or optional, and three identical label-over-title blocks
+         read as a template. The eyebrow fields stay in the content file so
+         the CMS schema doesn't change.
+         Only a card about one measurement carries a mark: Sleep, with the
+         small dot in sleep's colour beside its name. Mind's eight domains are
+         named by their own chip dots; the other cards are about no single
+         measurement, so they have none. -->
     <section class="sec" aria-labelledby="core-h">
-      <p class="eyebrow">{c.core.eyebrow}</p>
-      <h2 id="core-h">{c.core.heading}</h2>
+      <h2 id="core-h" style="margin-top:0">{c.core.heading}</h2>
       <div class="grid-2" style="margin-top:32px">
         <div class="card">
-          <i class="mark"></i>
           <h3>{c.core.mindTitle}</h3>
           <p set:html={inline(c.core.mindText)} />
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">
             {mindDomains.map((d) => (
-              <span class="chip" style="display:inline-flex;align-items:center;gap:7px"><i style={`width:8px;height:8px;border-radius:4px;background:${d.c}`}></i>{d.name}</span>
+              <span class="chip" style="display:inline-flex;align-items:center;gap:7px"><i style={`width:8px;height:8px;border-radius:50%;background:${d.c}`}></i>{d.name}</span>
             ))}
           </div>
         </div>
         <div class="card acc-sleep">
-          <i class="mark"></i>
-          <h3>{c.core.sleepTitle}</h3>
+          <h3><i class="mark" aria-hidden="true"></i>{c.core.sleepTitle}</h3>
           <p set:html={inline(c.core.sleepText)} />
         </div>
       </div>
@@ -70,12 +75,10 @@ const mindDomains = [
            is read against. Both apply to mind and body alike. -->
       <div class="grid-2" style="margin-top:16px">
         <div class="card">
-          <i class="mark"></i>
           <h3>{c.core.dayTitle}</h3>
           <p set:html={inline(c.core.dayText)} />
         </div>
         <div class="card">
-          <i class="mark"></i>
           <h3>{c.core.eventsTitle}</h3>
           <p set:html={inline(c.core.eventsText)} />
           <div class="chips">{c.core.events.map((e) => <span class="chip">{e}</span>)}</div>
@@ -85,16 +88,14 @@ const mindDomains = [
     </section>
 
     <!-- ============ BODY ============ -->
-    <section class="panel acc-body" aria-labelledby="body-h" style="margin-top:96px">
-      <p class="eyebrow">{c.body.eyebrow}</p>
-      <h2 id="body-h">{c.body.heading}</h2>
+    <section class="panel" aria-labelledby="body-h" style="margin-top:96px">
+      <h2 id="body-h" style="margin-top:0">{c.body.heading}</h2>
       <p class="muted" style="margin-top:16px;max-width:40em;font-size:18px" set:html={inline(c.body.intro)} />
 
       <!-- When it asks: evening, morning, in the moment -->
       <div class="grid-3 swipe" style="margin-top:36px">
         {c.body.rhythm.map((r) => (
           <div class="card">
-            <i class="mark"></i>
             <small class="when">{r.when}</small>
             <h3>{r.title}</h3>
             <p set:html={inline(r.text)} />
@@ -131,8 +132,7 @@ const mindDomains = [
 
     <!-- ============ CYCLE ============ -->
     <section class="sec" aria-labelledby="cycle-h">
-      <p class="eyebrow">{c.cycle.eyebrow}</p>
-      <h2 id="cycle-h">{c.cycle.heading}</h2>
+      <h2 id="cycle-h" style="margin-top:0">{c.cycle.heading}</h2>
       <p class="muted" style="margin-top:16px;max-width:40em" set:html={inline(c.cycle.text)} />
       <div class="cycle-callout" style="margin-top:24px;max-width:46em">
         {c.cycle.callout.map((p) => <p set:html={inline(p)} />)}
@@ -143,8 +143,9 @@ const mindDomains = [
     <section class="closing" aria-labelledby="close-h">
       <h2 id="close-h">{c.closing.heading}</h2>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/#demo">{c.closing.tryLabel}</a>
-        <a class="btn btn-ghost" href="/report">{c.closing.reportLabel}</a>
+        <!-- The sample report is the primary everywhere; the demo is the edge. -->
+        <a class="btn btn-primary" href="/report">{c.closing.reportLabel}</a>
+        <a class="btn btn-ghost" href="/demo">{c.closing.tryLabel}</a>
       </div>
     </section>
   </div>

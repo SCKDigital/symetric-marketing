@@ -1,9 +1,9 @@
 ---
 seoTitle: 'symetric: Hand your clinician the last three months'
-seoDescription: 'Symetric keeps a record of how you''re doing, twenty seconds at a time, and turns it into a report your clinician can read.'
+seoDescription: 'symetric keeps a record of how you''re doing, twenty seconds at a time, and turns it into a report your clinician can read.'
 hero:
   heading: 'Hand your clinician the last three months, not the last three days.'
-  lede: 'Symetric is a symptom tracker for your next appointment. It keeps the record for you, twenty seconds at a time, and turns it into a report your clinician can read.'
+  lede: 'symetric is a symptom tracker for your next appointment. It keeps the record for you, twenty seconds at a time, and turns it into a report your clinician can read.'
   tryLabel: Try the demo
   reportLabel: Read the sample report
   trust:
@@ -16,8 +16,8 @@ tryIt:
   intro: 'Two questions, then save. Your answers land in the sample report, as today.'
   pickerLabel: Change what’s tracked
   pickerHint: 'The report only has rows for what you track. These start on the five in the sample.'
-  mindLabel: Mind · pick 2 to 8
-  bodyLabel: Body · optional
+  mindLabel: Mind (pick 2 to 8)
+  bodyLabel: Body (optional)
   minNote: At least two, as in the app.
   untracked: Not tracked in the sample, so the report has no line here.
   untrackedYou: 'Your entry would be its first day.'
@@ -87,7 +87,7 @@ report:
   heading: The report your clinician actually gets.
   text: '**See it before you install it.** Built by the app from 90 days of sample check-ins, in both versions you can choose: a five-page summary, or the full report with every entry. The app also shows it on your phone, laid out for a small screen, so you can read it before you print or send it. Every pattern in them was found the way the app finds yours.'
   buttonLabel: Open the sample report
-  fine: 'PDF · 5 pages · or the [18-page full report](/symetric-sample-report.pdf) · no email, no sign-up · [for clinicians](/for-clinicians)'
+  fine: 'A 5-page PDF, or the [18-page full report](/symetric-sample-report.pdf). No email, no sign-up. [For clinicians](/for-clinicians)'
 prepare:
   heading: Make the appointment count.
   text: 'If you only get fifteen minutes every few weeks, they have to go on the right things. **The Prepare tab gets you ready for the next one**: the date, what you want to ask, and a report that covers the time since you were last seen.'
@@ -101,7 +101,7 @@ prepare:
   linkText: What goes in the report
 who:
   heading: Built for bodies that don’t fit one label.
-  text: 'Some symptoms might not mean much on their own, but once you see the full picture, they can start to make sense. Anxiety and depression that don’t respond the way they’re “supposed” to. Autism. ADHD. Mood disorders. POTS. EDS. MCAS. ME/CFS. Often two or three at once. **Symetric doesn’t diagnose, and you don’t need a diagnosis to start.**'
+  text: 'Some symptoms might not mean much on their own, but once you see the full picture, they can start to make sense. Anxiety and depression that don’t respond the way they’re “supposed” to. Autism. ADHD. Mood disorders. POTS. EDS. MCAS. ME/CFS. Often two or three at once. **symetric doesn’t diagnose, and you don’t need a diagnosis to start.**'
   weeks:
     - when: Week 1
       lead: You’re just logging
@@ -206,7 +206,7 @@ data:
 price:
   heading: One-off payment. No subscription, no ads.
   text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. If you buy at launch, you keep that price. Australia only for now. The guarantee: check in at least twice a day on any 28 of your first 60 days. A one-tap check-in on a bad day counts. If it’s no use to you, [get a full refund](/guarantee), no questions asked.'
-  offer: Launch offer · until 31 March 2027
+  offer: Launch offer until 31 March 2027
   amount: AU$9.99
   later: 'AU$19.99 from 1 April 2027'
   terms: Every feature, from day one. No in-app purchases, nothing locked.
@@ -220,7 +220,7 @@ faq:
   heading: Before you start
   items:
     - q: Do I need a diagnosis?
-      a: No. Symetric records what you report and shows what it finds. It never suggests a diagnosis.
+      a: No. symetric records what you report and shows what it finds. It never suggests a diagnosis.
     - q: What’s setting up like?
       a: 'Short. After your date of birth and consent, you pick what to track and when to check in. The rest comes one card at a time on the Today screen. Body and cycle tracking each have an “I don’t want to track this” option, and you can change any of it later in Settings.'
     - q: What happens if I miss check-ins?

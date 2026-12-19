@@ -263,10 +263,12 @@ Email: [privacy@symetric.app](mailto:privacy@symetric.app)
 
 If you'd like to make a complaint about how we've handled your information, contact us first and we'll respond within 30 days. If you're not satisfied with our response, you can complain to:
 
-**Office of the Australian Information Commissioner**
-oaic.gov.au · 1300 363 992
+**Office of the Australian Information Commissioner**\
+oaic.gov.au\
+1300 363 992
 
 You can also complain to the Victorian regulator about our handling of your health information:
 
-**Health Complaints Commissioner (Victoria)**
-hcc.vic.gov.au · 1300 582 113
+**Health Complaints Commissioner (Victoria)**\
+hcc.vic.gov.au\
+1300 582 113

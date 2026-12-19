@@ -47,14 +47,14 @@ const kept = [
 
 <div class="xd">
   <details class="xd-item">
-    <summary><span class="xd-title">{exportHeading}</span><span class="xd-sub">{files.length} files · Sample data</span></summary>
+    <summary><span class="xd-title">{exportHeading}</span><span class="xd-sub">{files.length} files (sample data)</span></summary>
     <div class="xd-body">
       <p>{exportText}</p>
       <ul class="xd-files">
         {files.map((f) => (
           <li>
             <a href={`/sample-export/${f.name}`} download>{f.name}</a>
-            <span>{describe[kindOf(f.name)] ?? ""} · {f.rows !== null ? `${f.rows} rows · ` : ""}{kb(f.bytes)}</span>
+            <span>{describe[kindOf(f.name)] ?? ""}, {f.rows !== null ? `${f.rows} rows, ` : ""}{kb(f.bytes)}</span>
           </li>
         ))}
       </ul>
@@ -66,7 +66,7 @@ const kept = [
   </details>
 
   <details class="xd-item">
-    <summary><span class="xd-title">{deleteHeading}</span><span class="xd-sub">{appDate(d.from)} to {appDate(d.to)} · Sample data</span></summary>
+    <summary><span class="xd-title">{deleteHeading}</span><span class="xd-sub">{appDate(d.from)} to {appDate(d.to)} (sample data)</span></summary>
     <div class="xd-body">
       <p>{deleteText}</p>
       <blockquote class="xd-quote">
@@ -94,8 +94,8 @@ const kept = [
   /* minmax(0, 1fr): the file previews are long unbroken lines, and must
      scroll inside their box rather than widen the page. */
   .xd { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .xd-item { min-width: 0; background: var(--card); border-radius: 22px; }
-  .xd-item > summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 20px 24px; min-height: 44px; cursor: pointer; list-style: none; border-radius: 22px; }
+  .xd-item { min-width: 0; background: var(--card); border-radius: var(--r-tile); }
+  .xd-item > summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 20px 24px; min-height: 44px; cursor: pointer; list-style: none; border-radius: var(--r-tile); }
   .xd-item > summary::-webkit-details-marker { display: none; }
   .xd-title { font-size: 18px; font-weight: 700; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
   .xd-item[open] .xd-title { color: var(--ink); text-decoration: none; }
@@ -107,10 +107,10 @@ const kept = [
   .xd-files a { min-height: 24px; font-weight: 600; overflow-wrap: anywhere; }
   .xd-files span { font-size: 14px; color: var(--ink-2); }
   .xd-label { margin-top: 22px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
-  .xd-pre { margin: 8px 0 0; padding: 14px 16px; max-height: 260px; overflow: auto; border-radius: 12px; background: var(--paper); color: var(--ink); font: 12.5px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre; }
+  .xd-pre { margin: 8px 0 0; padding: 14px 16px; max-height: 260px; overflow: auto; border-radius: var(--r-field); background: var(--paper); color: var(--ink); font: 12.5px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre; }
   .xd-head { color: var(--ink-2); }
   .xd-pre del { color: var(--ink-2); text-decoration-thickness: 1.5px; }
-  .xd-quote { margin: 18px 0 0; padding: 16px 18px; border-radius: 16px; background: var(--paper); color: var(--ink-2); max-width: 40em; }
+  .xd-quote { margin: 18px 0 0; padding: 16px 18px; border-radius: var(--r-field); background: var(--paper); color: var(--ink-2); max-width: 40em; }
   .xd-quote b { display: block; margin-bottom: 4px; color: var(--ink); }
   .xd-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
   .xd-cols ul { margin: 8px 0 0; padding-left: 1.1em; display: grid; gap: 6px; }

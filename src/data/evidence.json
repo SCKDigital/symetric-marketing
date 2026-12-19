@@ -891,7 +891,7 @@
      3.333,
      4.333
     ],
-    "meta": "base 4.0 · first 30d 5.3 → last 30d 4.0 · 74/90 days",
+    "meta": "base 4.0, first 30d 5.3 → last 30d 4.0, 74/90 days",
     "arrow": "↓"
    },
    {
@@ -992,7 +992,7 @@
      6.667,
      5
     ],
-    "meta": "base 6.0 · first 30d 5.0 → last 30d 6.0 · 74/90 days",
+    "meta": "base 6.0, first 30d 5.0 → last 30d 6.0, 74/90 days",
     "arrow": "↑"
    },
    {
@@ -1093,7 +1093,7 @@
      5.333,
      4
     ],
-    "meta": "base 5.0 · first 30d 5.0 → last 30d 5.3 · 74/90 days",
+    "meta": "base 5.0, first 30d 5.0 → last 30d 5.3, 74/90 days",
     "arrow": "↑"
    },
    {
@@ -1204,7 +1204,7 @@
      7,
      7.333
     ],
-    "meta": "base 7.0 · first 30d 6.7 → last 30d 7.0 · 74/90 days",
+    "meta": "base 7.0, first 30d 6.7 → last 30d 7.0, 74/90 days",
     "arrow": "↑"
    },
    {
@@ -1315,7 +1315,7 @@
      3.667,
      3
     ],
-    "meta": "base 3.0 · first 30d 3.7 → last 30d 3.0 · 74/90 days",
+    "meta": "base 3.0, first 30d 3.7 → last 30d 3.0, 74/90 days",
     "arrow": "↓"
    },
    {
@@ -1426,7 +1426,7 @@
      5,
      6.5
     ],
-    "meta": "base 4.5 · first 30d 5.0 → last 30d 4.8 · 76/90 days",
+    "meta": "base 4.5, first 30d 5.0 → last 30d 4.8, 76/90 days",
     "arrow": "→"
    },
    {
@@ -1527,7 +1527,7 @@
      3.5,
      3
     ],
-    "meta": "base 4.0 · first 30d 5.5 → last 30d 4.5 · 76/90 days",
+    "meta": "base 4.0, first 30d 5.5 → last 30d 4.5, 76/90 days",
     "arrow": "↓"
    },
    {
@@ -1628,7 +1628,7 @@
      5,
      5
     ],
-    "meta": "base 4.0 · first 30d 4.0 → last 30d 4.0 · 76/90 days",
+    "meta": "base 4.0, first 30d 4.0 → last 30d 4.0, 76/90 days",
     "arrow": "→"
    },
    {
@@ -1729,7 +1729,7 @@
      4,
      3
     ],
-    "meta": "base 3.0 · first 30d 5.0 → last 30d 4.0 · 76/90 days",
+    "meta": "base 3.0, first 30d 5.0 → last 30d 4.0, 76/90 days",
     "arrow": "↓"
    },
    {
@@ -1830,7 +1830,7 @@
      2,
      2
     ],
-    "meta": "base 2.0 · first 30d 2.0 → last 30d 2.0 · 76/90 days",
+    "meta": "base 2.0, first 30d 2.0 → last 30d 2.0, 76/90 days",
     "arrow": "→"
    },
    {
@@ -1931,7 +1931,7 @@
      5.5,
      5.5
     ],
-    "meta": "base 5.0 · first 30d 4.5 → last 30d 5.0 · 76/90 days",
+    "meta": "base 5.0, first 30d 4.5 → last 30d 5.0, 76/90 days",
     "arrow": "↑"
    },
    {
@@ -2032,7 +2032,7 @@
      1,
      2
     ],
-    "meta": "base 2.0 · first 30d 4.0 → last 30d 2.0 · 76/90 days",
+    "meta": "base 2.0, first 30d 4.0 → last 30d 2.0, 76/90 days",
     "arrow": "↓"
    },
    {
@@ -2133,7 +2133,7 @@
      3,
      4
     ],
-    "meta": "base 3.5 · first 30d 4.0 → last 30d 4.0 · 76/90 days",
+    "meta": "base 3.5, first 30d 4.0 → last 30d 4.0, 76/90 days",
     "arrow": "→"
    },
    {
@@ -2234,7 +2234,7 @@
      6,
      5
     ],
-    "meta": "base 5.0 · first 30d 5.0 → last 30d 5.0 · 76/90 days",
+    "meta": "base 5.0, first 30d 5.0 → last 30d 5.0, 76/90 days",
     "arrow": "→"
    }
   ],

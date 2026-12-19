@@ -18,7 +18,7 @@ import { DEMO_URL } from "../lib/demo";
 // Prepare with the appointment and Aisha's two questions. If the demo
 // changes what it opens on, change them here too.
 const title = "Try the demo: symetric";
-const description = "Try the Symetric app in your browser, on 90 days of sample check-ins. Nothing you type leaves the page.";
+const description = "Try the symetric app in your browser, on 90 days of sample check-ins. Nothing you type leaves the page.";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -30,8 +30,16 @@ const description = "Try the Symetric app in your browser, on 90 days of sample 
         <p class="fine">The app is about 3 MB and only loads when you tap Try the app.</p>
       </div>
 
-      <div class="demo-frame">
-        <iframe src={`${DEMO_URL}/demo`} title="The Symetric app, running on sample data" loading="lazy" allow="clipboard-write"></iframe>
+      <!-- Loading, slow and offline: the status sits behind the frame (shown
+           only once the script runs, so it never shows through without it)
+           and the line under the frame is there for everyone, script or not,
+           in case the frame stays blank. -->
+      <div class="demo-frame" data-demo-frame>
+        <div class="demo-status" data-demo-status hidden>
+          <p data-demo-status-text>Loading the demo</p>
+        </div>
+        <iframe src={`${DEMO_URL}/demo`} title="The symetric app, running on sample data" loading="lazy" allow="clipboard-write"></iframe>
+        <p class="fine demo-fallback">Not loading? <a href={`${DEMO_URL}/demo`} target="_blank" rel="noopener">Open the demo in its own tab</a>, or <a href="/symetric-sample-report-basic.pdf">read the sample report</a> instead.</p>
       </div>
 
       <div class="demo-guide">
@@ -54,7 +62,60 @@ const description = "Try the Symetric app in your browser, on 90 days of sample 
   </div>
 </BaseLayout>
 
+<script>
+  // Calm states for the embedded demo. An iframe can't report a failed load
+  // across origins (a browser error page still fires "load"), so this covers
+  // what it can: loading, slow, and offline. The line under the frame covers
+  // the rest.
+  const box = document.querySelector<HTMLElement>("[data-demo-frame]");
+  const frame = box?.querySelector("iframe");
+  const status = box?.querySelector<HTMLElement>("[data-demo-status]");
+  const text = box?.querySelector<HTMLElement>("[data-demo-status-text]");
+  if (box && frame && status && text) {
+    let loaded = false;
+    let slow: number | undefined;
+    const show = (t: string) => { text.textContent = t; status.hidden = false; };
+    const offline = () => show("You’re offline, so the demo can’t load. It will start once you’re back online.");
+    if (navigator.onLine === false) offline(); else show("Loading the demo");
+    frame.addEventListener("load", () => {
+      if (navigator.onLine === false) return;
+      loaded = true;
+      window.clearTimeout(slow);
+      status.hidden = true;
+    });
+    // The frame loads lazily, so the clock starts when it comes into view.
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      slow = window.setTimeout(() => {
+        if (!loaded && navigator.onLine !== false) show("The demo is taking a while. A slow connection can do this; it’s about 3 MB. The links under it still work.");
+      }, 15000);
+    }).observe(box);
+    window.addEventListener("offline", () => { if (!loaded) offline(); });
+    window.addEventListener("online", () => {
+      if (loaded) return;
+      show("Loading the demo");
+      frame.src = frame.src;
+    });
+  }
+</script>
+
 <style>
+  .demo-frame { position: relative; }
+  .demo-status {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 900px;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    border-radius: var(--r-card);
+    background: var(--band);
+    text-align: center;
+  }
+  .demo-status[hidden] { display: none; }
+  .demo-status p { max-width: 22em; font-size: 16px; color: var(--ink); }
+  .demo-fallback { margin-top: 12px; }
   /* Wide: words on the left, the phone on the right. The frame column is at
      least 540px so the demo draws its own phone frame (it does above 520px). */
   .demo-page {
@@ -75,7 +136,7 @@ const description = "Try the Symetric app in your browser, on 90 days of sample 
     width: 100%;
     height: 900px;
     border: 0;
-    border-radius: 28px;
+    border-radius: var(--r-card);
     background: var(--band);
   }
   .demo-guide h2 { font-size: 22px; margin-top: 40px; }
@@ -94,5 +155,7 @@ const description = "Try the Symetric app in your browser, on 90 days of sample 
     }
     .demo-frame { margin: 24px -20px 0; }
     .demo-frame iframe { height: calc(100svh - 96px); min-height: 560px; border-radius: 0; }
+    .demo-status { height: calc(100svh - 96px); min-height: 560px; border-radius: 0; }
+    .demo-fallback { padding: 0 20px; }
   }
 </style>

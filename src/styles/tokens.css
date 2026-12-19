@@ -63,6 +63,21 @@
   --mockup-page-mute: #6B7280;
   --mockup-page-row: #D1D0C8;
 
+  /* Radii by role (design system, Shape and space). Every border-radius on
+     the site is one of these, or 50% for a dot. Exceptions, each named:
+     --r-paper for a printed page or a picture of one (paper has a sharp
+     corner), --r-hairline for thin marks (tracks, ticks, bars) where a big
+     radius would turn them into pills, and the phone frame's own screen
+     corners (.phone, global.css). */
+  --r-chip: 15px;
+  --r-chip-on: 21px;
+  --r-field: 16px;
+  --r-tile: 22px;
+  --r-card: 30px;
+  --r-pill: 999px;
+  --r-paper: 6px;
+  --r-hairline: 3px;
+
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 

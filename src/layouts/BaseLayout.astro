@@ -77,5 +77,42 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+
+    <!-- The two forms (homepage waitlist, /support contact) post straight to
+         the site-forms function and work without this script. It only adds
+         the states a plain post can't show: offline before sending (the
+         browser would otherwise swap the page for its own error and lose
+         what was typed), sending, and a slow send. -->
+    <script>
+      const forms = document.querySelectorAll<HTMLFormElement>('form[action*="/functions/v1/site-forms"]');
+      for (const form of forms) {
+        const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        const label = button?.textContent ?? "";
+        const status = document.createElement("p");
+        status.className = "form-status";
+        status.setAttribute("role", "status");
+        status.hidden = true;
+        form.after(status);
+        let slow: number | undefined;
+        const say = (text: string) => { status.textContent = text; status.hidden = !text; };
+        const reset = () => {
+          window.clearTimeout(slow);
+          if (button) { button.disabled = false; button.textContent = label; button.removeAttribute("aria-busy"); }
+        };
+        form.addEventListener("submit", (e) => {
+          if (navigator.onLine === false) {
+            e.preventDefault();
+            say("You’re offline, so this can’t send yet. What you typed is still here: send it again once you’re connected.");
+            return;
+          }
+          say("");
+          if (button) { button.disabled = true; button.textContent = "Sending"; button.setAttribute("aria-busy", "true"); }
+          slow = window.setTimeout(() => say("Still sending. A slow connection can take a little while, so there’s no need to press again."), 12000);
+        });
+        // Back from the thank-you or error page: the form is usable again.
+        window.addEventListener("pageshow", () => { reset(); say(""); });
+        window.addEventListener("online", () => { if (status.textContent?.startsWith("You’re offline")) say(""); });
+      }
+    </script>
   </body>
 </html>

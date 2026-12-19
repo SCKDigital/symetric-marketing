@@ -22,7 +22,7 @@ You also choose what goes in. The report can start from your last appointment, f
 
 <figure class="report-page report-phone report-solo">
   <img src="/report/mobile-report.webp" alt="The report in the app on a phone: how many check-ins were done, then the clearest findings, each marked Clear." width="780" height="1688" loading="lazy" />
-  <figcaption>The report on a phone · Sample data</figcaption>
+  <figcaption>The report on a phone (sample data)</figcaption>
 </figure>
 
 ## What's in the comprehensive report

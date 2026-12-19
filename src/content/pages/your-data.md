@@ -21,7 +21,7 @@ Plenty of apps say "your data never leaves your phone" when that isn't quite tru
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>Your clinician sees only what you give them.</b> The report is made on your phone, and you decide who gets it. Symetric never sends it anywhere on its own.</span>
+    <span class="txt"><b>Your clinician sees only what you give them.</b> The report is made on your phone, and you decide who gets it. symetric never sends it anywhere on its own.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
@@ -38,7 +38,7 @@ Plenty of apps say "your data never leaves your phone" when that isn't quite tru
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&#10005;</span>
-    <span class="txt"><b>It never labels you.</b> Symetric shows what changed and when. It doesn't suggest a diagnosis, or read a condition into your data.</span>
+    <span class="txt"><b>It never labels you.</b> symetric shows what changed and when. It doesn't suggest a diagnosis, or read a condition into your data.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&#10005;</span>

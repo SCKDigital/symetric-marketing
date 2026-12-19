@@ -91,7 +91,7 @@ const LONG = ["January", "February", "March", "April", "May", "June", "July", "A
 const dm = (iso: string) => ({ d: +iso.slice(8, 10), m: +iso.slice(5, 7) - 1, y: iso.slice(0, 4) });
 const short = (iso: string) => `${dm(iso).d} ${MONTHS[dm(iso).m]}`;
 const range = (a: string, b: string) =>
-  dm(a).m === dm(b).m ? `${dm(a).d}–${dm(b).d} ${MONTHS[dm(b).m]}` : `${short(a)} – ${short(b)}`;
+  dm(a).m === dm(b).m ? `${dm(a).d} to ${dm(b).d} ${MONTHS[dm(b).m]}` : `${short(a)} to ${short(b)}`;
 
 const gapFrom = data.dates[data.gap.start];
 const gapTo = data.dates[data.gap.end];
@@ -101,7 +101,7 @@ const gapCentre = xAt((data.gap.start + data.gap.end + 1) / 2);
 const months = data.dates.flatMap((iso, i) => (i > 0 && iso.endsWith("-01") ? [{ x: pct(xAt(i)), t: MONTHS[dm(iso).m] }] : []));
 
 const firstLast = data.dates[N - LAST];
-const caption = `Sample data · ${short(data.from)} – ${short(data.to)} ${dm(data.to).y} · ${data.totals.days} days · ${data.totals.checkIns} check-ins · ${data.totals.missed} days with none · 7-day average`;
+const caption = `Sample data from ${short(data.from)} to ${short(data.to)} ${dm(data.to).y}. ${data.totals.days} days, ${data.totals.checkIns} check-ins, ${data.totals.missed} days with none. 7-day average.`;
 
 const names = data.domains.map((d) => d.label.toLowerCase());
 const list = `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
@@ -176,7 +176,7 @@ const summary =
     bottom: -8px;
     right: -4px;
     border: 1.5px solid var(--ink);
-    border-radius: 8px;
+    border-radius: var(--r-hairline);
   }
   .rib-gap {
     position: absolute;

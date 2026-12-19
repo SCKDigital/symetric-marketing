@@ -27,6 +27,11 @@ const entry = await getEntry("home", "home");
 if (!entry) throw new Error("src/content/home/home.md is missing");
 const c = entry.data;
 
+// The founder's words lead their section: the opening quotation, if the text
+// starts with one, is set apart from the sentence after it.
+const founderMatch = c.founder.text.match(/^\s*(“[^”]+”)\s*(.*)$/s);
+const founderQuote = founderMatch?.[1] ?? null;
+const founderRest = founderMatch?.[2]?.trim() || null;
 
 ---
 
@@ -63,7 +68,7 @@ const c = entry.data;
        (who.weeks), so the CMS schema didn't have to change. -->
   <section class="band who" aria-labelledby="who-h">
     <div class="shell">
-      <h2 id="who-h" style="max-width:16em;margin:0 auto">{c.who.heading}</h2>
+      <h2 id="who-h">{c.who.heading}</h2>
       <p class="muted who-text" set:html={inline(c.who.text)} />
       <p style="margin-top:28px"><a href="/first-six-weeks">{c.who.linkText}</a></p>
     </div>
@@ -106,7 +111,7 @@ const c = entry.data;
         <div class="report-pair">
           <figure class="report-page">
             <img src="/report/basic-page-01.webp" alt="Page 1 of the sample report: the patterns found in 90 days of sample data, each marked Clear, Likely or Early, two questions to discuss, and what changed in the period." width="960" height="1359" loading="lazy" />
-            <figcaption>Page 1 of 5 · Sample data</figcaption>
+            <figcaption>Page 1 of 5 (sample data)</figcaption>
           </figure>
           <figure class="report-page report-phone">
             <img src="/report/mobile-report.webp" alt="The same report in the app on a phone: how many check-ins were done, then the clearest findings, each marked Clear." width="780" height="1688" loading="lazy" />
@@ -120,14 +125,20 @@ const c = entry.data;
     <!-- The tab that turns the record into an appointment: questions before,
          a report scoped to this visit, and what got covered afterwards. -->
     <section class="sec" id="prepare" aria-labelledby="prepare-h">
-      <h2 id="prepare-h" style="max-width:18em;margin-top:0">{c.prepare.heading}</h2>
-      <p class="muted" style="margin-top:16px;max-width:40em;font-size:18px" set:html={inline(c.prepare.text)} />
-      <div class="grid-3 stack" style="margin-top:32px">
-        {c.prepare.steps.map((s) => (
-          <div class="card"><h3 style="font-size:18px">{s.title}</h3><p set:html={inline(s.text)} /></div>
-        ))}
+      <!-- Before, during, after: a sequence, so it reads as one numbered run
+           beside the heading, not three equal cards under it. -->
+      <div class="prep">
+        <div>
+          <h2 id="prepare-h" style="margin-top:0">{c.prepare.heading}</h2>
+          <p class="muted" style="margin-top:16px;font-size:18px" set:html={inline(c.prepare.text)} />
+          <p style="margin-top:22px;font-weight:600"><a href="/report">{c.prepare.linkText}</a></p>
+        </div>
+        <ol class="prep-steps">
+          {c.prepare.steps.map((s) => (
+            <li><h3>{s.title}</h3><p set:html={inline(s.text)} /></li>
+          ))}
+        </ol>
       </div>
-      <p style="margin-top:22px;font-weight:600"><a href="/report">{c.prepare.linkText}</a></p>
     </section>
 
   </div>
@@ -145,7 +156,7 @@ const c = entry.data;
              check-in shows the same thing with the visitor's hands, and an
              autoplaying loop was motion nobody asked for. -->
         <div class="phone">
-          <img class="phone-screen" src="/hero/check-in.jpg" width="624" height="1350" loading="lazy" alt="A mind check-in in the Symetric app, on sample data: five sliders for mood, energy, anxiety, concentration and sensory overwhelm." />
+          <img class="phone-screen" src="/hero/check-in.jpg" width="624" height="1350" loading="lazy" alt="A mind check-in in the symetric app, on sample data: five sliders for mood, energy, anxiety, concentration and sensory overwhelm." />
         </div>
       </div>
       <p class="stage-note" data-stage-note>{c.demo.note}</p>
@@ -153,7 +164,7 @@ const c = entry.data;
            note describes the recording, which is gone by then). /demo has
            what this in-place version doesn't: Reset, a short guide, and what
            to do next. -->
-      <p class="stage-note" data-live-note hidden><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
+      <p class="stage-note" data-live-note hidden><span data-live-state></span><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
     </section>
 
     <!-- ============ YOUR DATA ============ -->
@@ -178,7 +189,7 @@ const c = entry.data;
           <h2 id="price-h" style="margin-top:0">{c.price.heading}</h2>
           <p class="muted" style="margin-top:14px;font-size:18px" set:html={inline(c.price.text)} />
         </div>
-        <div class="card price" style="padding:40px;border-radius:30px">
+        <div class="card price" style="padding:40px;border-radius:var(--r-card)">
           {c.price.offer && <p class="offer">{c.price.offer}</p>}
           <p class="amt">{c.price.amount}</p>
           <p class="muted" style="margin-top:6px">{c.price.terms}</p>
@@ -200,8 +211,8 @@ const c = entry.data;
     <!-- ============ FAQ ============ -->
     <section class="sec" id="faq" aria-labelledby="faq-h">
       <div class="faq">
-        <h2 id="faq-h" style="text-align:center;margin-top:0">{c.faq.heading}</h2>
-        <div style="margin-top:28px">
+        <h2 id="faq-h" style="margin-top:0">{c.faq.heading}</h2>
+        <div class="faq-list">
           {c.faq.items.map((f) => (
             <details><summary>{f.q}</summary><p set:html={inline(f.a)} /></details>
           ))}
@@ -211,9 +222,19 @@ const c = entry.data;
 
     <!-- ============ WHO BUILT IT ============ -->
     <section class="sec" aria-labelledby="founder-h">
-      <div class="card" style="padding:44px;border-radius:30px;max-width:860px;margin:0 auto">
+      <!-- The quote leads, in ink and larger than the heading's follow-up;
+           what follows it is the small print. If home.md's text stops
+           starting with a quotation, it falls back to one paragraph. -->
+      <div class="founder">
         <h2 id="founder-h" style="margin-top:0">{c.founder.heading}</h2>
-        <p class="muted" style="margin-top:16px;font-size:18px" set:html={inline(c.founder.text)} />
+        {founderQuote ? (
+          <>
+            <blockquote class="founder-quote" set:html={inline(founderQuote)} />
+            {founderRest && <p class="muted founder-rest" set:html={inline(founderRest)} />}
+          </>
+        ) : (
+          <p class="muted founder-rest" set:html={inline(c.founder.text)} />
+        )}
         <p style="margin-top:18px;font-weight:600"><a href="/about">{c.founder.linkText}</a></p>
       </div>
     </section>
@@ -221,19 +242,23 @@ const c = entry.data;
     <!-- ============ CLOSE AND WAITLIST ============ -->
     <section class="closing" aria-labelledby="close-h">
       <h2 id="close-h" style="margin-top:0">{c.closing.heading}</h2>
+      <!-- One fill: the sample report is the primary everywhere (design
+           system, Data as the picture). The waitlist button is an edge, so
+           this screen has one filled button, not three. -->
       <div class="cta-row">
-        <a class="btn btn-primary" href="#get">{c.closing.getLabel}</a>
-        <a class="btn btn-ghost" href="/symetric-sample-report-basic.pdf">{c.closing.demoLabel}</a>
+        <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf">{c.closing.demoLabel}</a>
+        <a class="btn btn-ghost" href="#get">{c.closing.getLabel}</a>
       </div>
       <p class="waitlist-label">{c.closing.waitlistLabel}</p>
       <!-- Posts to the app backend's site-forms function (symetric-native repo, supabase/functions/site-forms),
-           which stores the address and redirects to /thanks/waitlist. -->
+           which stores the address and redirects to /thanks/waitlist. The
+           sending and offline states are BaseLayout's form script. -->
       <form class="waitlist-form" method="post" action="https://ovfnewvetuimfqitswdk.supabase.co/functions/v1/site-forms">
         <input type="hidden" name="form" value="waitlist" />
         <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
         <label for="waitlist-email" class="sr-only">Email address</label>
-        <input type="email" id="waitlist-email" name="email" placeholder="you@example.com" required />
-        <button type="submit" class="btn btn-primary">{c.closing.waitlistButton}</button>
+        <input type="email" id="waitlist-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        <button type="submit" class="btn btn-ghost">{c.closing.waitlistButton}</button>
       </form>
     </section>
 
@@ -274,13 +299,26 @@ const c = entry.data;
   start?.addEventListener("click", (e) => {
     if (!phone || !poster || window.innerWidth < 600) return;
     e.preventDefault();
+    const liveNote = document.querySelector<HTMLElement>("[data-live-note]");
+    const liveState = document.querySelector<HTMLElement>("[data-live-state]");
+    const sayLive = (t: string) => { if (liveState) liveState.textContent = t ? `${t} ` : ""; };
     if (phone.classList.contains("is-live")) {
       phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
       return;
     }
+    // Offline: don't swap the still for a blank frame. Say so, and leave the
+    // button to try again once the connection is back.
+    if (navigator.onLine === false) {
+      document.querySelector<HTMLElement>("[data-stage-note]")?.setAttribute("hidden", "");
+      liveNote?.removeAttribute("hidden");
+      sayLive("You’re offline, so the demo can’t load yet. Press the button again once you’re connected.");
+      phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
+      return;
+    }
+    sayLive("");
     const frame = document.createElement("iframe");
     frame.className = "phone-app";
-    frame.title = "Symetric demo";
+    frame.title = "symetric demo";
     frame.src = `${start.dataset.demoApp}/`;
     const fit = () => {
       const scale = poster.clientWidth / APP_WIDTH;
@@ -296,6 +334,16 @@ const c = entry.data;
     document.querySelector<HTMLElement>("[data-live-note]")?.removeAttribute("hidden");
     // The button is above the phone, so bring the whole phone into view.
     phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
-    frame.addEventListener("load", () => frame.focus(), { once: true });
+    // Until the app paints, the frame is clear, so the still stays in the
+    // phone instead of a blank screen; a slow load says so rather than
+    // leaving the phone looking broken.
+    frame.style.background = "transparent";
+    const slow = window.setTimeout(() => sayLive("Still loading. The demo is about 3 MB, so a slow connection can take a little while."), 12000);
+    frame.addEventListener("load", () => {
+      window.clearTimeout(slow);
+      sayLive("");
+      frame.style.background = "";
+      frame.focus();
+    }, { once: true });
   });
 </script>

@@ -40,8 +40,8 @@ a { color: var(--link); }
 @media (max-width: 900px) { .shell { padding: 0 20px; } }
 
 /* ---------- accent ----------
-   Sets --acc to one measurement's colour, for the small .mark on a card that
-   is about that measurement. Nothing else reads it: links, labels, focus
+   Sets --acc to one measurement's colour, for the small .mark dot beside the
+   name on a card that is about that measurement. Nothing else reads it: links, labels, focus
    rings and icons are chrome, and chrome never takes a data colour. */
 .acc-mood { --acc: var(--mood); }
 .acc-energy { --acc: var(--energy); }
@@ -86,7 +86,7 @@ h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; font-weight: 700
   background: var(--fill);
   color: var(--on-fill);
   padding: 10px 18px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
@@ -115,7 +115,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   font-weight: 700;
   padding: 0 22px;
   min-height: 48px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   border: 0;
   text-decoration: none;
   white-space: nowrap;
@@ -125,10 +125,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .btn-lg { min-height: 56px; padding: 0 26px; font-size: 16px; }
 .btn-primary { background: var(--fill); color: var(--on-fill); }
 .btn-primary:hover { background: var(--fill-hover); }
-.btn-primary:active { background: var(--fill-hover); border-radius: 16px; }
+.btn-primary:active { background: var(--fill-hover); border-radius: var(--r-field); }
 .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--dot); }
 .btn-ghost:hover { background: var(--card); }
-.btn-ghost:active { background: var(--card); border-radius: 16px; }
+.btn-ghost:active { background: var(--card); border-radius: var(--r-field); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
 
 /* ---------- Comfort mode ----------
@@ -155,7 +155,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   min-height: 44px;
   padding: 0 4px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: none;
   color: var(--ink-2);
   font: inherit;
@@ -185,7 +185,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   flex: none;
   width: 38px;
   height: 22px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--card);
   box-shadow: inset 0 0 0 1.5px var(--dot);
   transition: background-color .16s var(--ease-out);
@@ -261,7 +261,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     display: block;
     width: 18px;
     height: 2px;
-    border-radius: 2px;
+    border-radius: var(--r-hairline);
     background: var(--ink);
     position: relative;
     transition: transform .18s var(--ease-out);
@@ -288,15 +288,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* ---------- surfaces ---------- */
 .band { background: var(--band); padding: 96px 0; margin-top: 96px; }
 /* Boxes stand off the ground by being lighter, with no border or shadow. */
-.panel { background: var(--band); border-radius: 30px; padding: 56px; }
-.card { background: var(--card); border-radius: 22px; padding: 26px; }
+.panel { background: var(--band); border-radius: var(--r-card); padding: 56px; }
+.card { background: var(--card); border-radius: var(--r-tile); padding: 26px; }
 .card p { font-size: 16px; color: var(--ink-2); }
 .card h3 + p { margin-top: 10px; }
-.mark { display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--acc, var(--dot)); margin-bottom: 14px; }
+/* The app's sy-dot: the one place a data colour sits in chrome, beside the
+   name of the measurement it stands for. Only inside an .acc-* card, so it is
+   never grey or decorative. */
+.mark { display: inline-block; width: 9px; height: 9px; border-radius: var(--r-pill); background: var(--acc); margin-right: 10px; vertical-align: .12em; }
 @media (max-width: 900px) {
   .band { padding: 64px 0; margin-top: 64px; }
-  .panel { border-radius: 24px; padding: 32px 20px; }
-  .card { padding: 22px; border-radius: 18px; }
+  .panel { padding: 32px 20px; }
+  .card { padding: 22px; }
 }
 
 /* ---------- carousels: grids that become swipe rows on phones ---------- */
@@ -329,7 +332,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .hero .cta-row { justify-content: center; margin-top: 30px; }
 .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-top: 22px; font-size: 14px; color: var(--mute); }
 .trust span { display: inline-flex; align-items: center; gap: 7px; }
-.dot { width: 6px; height: 6px; border-radius: 3px; background: var(--brand); }
+/* Quiet markers: lemon is for the one primary action, not decoration. */
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2); }
 
 .stage { position: relative; max-width: 960px; margin: 56px auto 0; display: flex; justify-content: center; }
 /* The screen's own rounded edge on a raised ground: no drawn bezel, no shadow. */
@@ -367,14 +371,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 /* ---------- homepage: report panel ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 22px; }
-.chip { font-size: 13px; font-weight: 500; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--rule); color: var(--ink-2); }
+.chip { font-size: 13px; font-weight: 500; padding: 6px 11px; border-radius: var(--r-chip); border: 1px solid var(--rule); color: var(--ink-2); }
 /* The report, one page flat (dimmed on dark, so white paper doesn't glare). */
 .report-page { margin: 0; }
-.report-page img { width: 100%; height: auto; border-radius: 12px; filter: var(--page-dim); }
+.report-page img { width: 100%; height: auto; border-radius: var(--r-paper); filter: var(--page-dim); }
 /* The printed page beside the phone view: the page is wider, the phone
    narrower, and they share a baseline. */
 .report-pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: end; }
-.report-phone img { border-radius: 22px; filter: none; border: 1px solid var(--rule); }
+.report-phone img { border-radius: var(--r-tile); filter: none; border: 1px solid var(--rule); }
 .report-solo { max-width: 300px; margin: 28px auto 0; }
 .report-page figcaption { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 @media (max-width: 900px) {
@@ -391,25 +395,46 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .facts-list dd { margin: 0; color: var(--ink-2); }
 @media (max-width: 900px) { .facts-list > div { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- who it's for, and the first weeks ----------
-   Centred on wide screens; on a phone eight centred lines are hard to read,
-   so the section reads left-aligned there. */
-.who { text-align: center; }
-.who-text { font-size: 20px; line-height: 1.5; max-width: 34em; margin: 20px auto 0; }
+/* Prepare: the heading and its point on the left, the three steps as one
+   numbered run on the right, divided by hairlines rather than boxed. */
+.prep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px 64px; align-items: start; }
+.prep-steps { list-style: none; counter-reset: prep; margin: 0; padding: 0; }
+.prep-steps li { counter-increment: prep; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); column-gap: 12px; padding: 22px 0; border-top: 1px solid var(--rule); }
+.prep-steps li:first-child { border-top: 0; padding-top: 4px; }
+.prep-steps li::before { content: counter(prep); grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.prep-steps h3 { font-size: 19px; }
+.prep-steps p { margin-top: 6px; font-size: 16px; color: var(--ink-2); }
+@media (max-width: 900px) { .prep { grid-template-columns: minmax(0, 1fr); } }
+
+/* Who built it: her words lead, the facts after them are small. */
+.founder { max-width: 860px; }
+.founder-quote { margin: 20px 0 0; font-size: clamp(20px, 2.1vw, 25px); line-height: 1.45; font-weight: 500; color: var(--ink); max-width: 36em; }
+.founder-rest { margin-top: 16px; font-size: 16px; max-width: 40em; }
+
+/* ---------- who it's for ----------
+   Left-aligned, never centred: it sits straight under the centred hero, and
+   two centred blocks in a row read as a template. The content is a short
+   heading and one paragraph of recognition, so on wide screens the heading
+   holds the left column and the paragraph and its link read beside it; on a
+   phone they stack. */
+.who .shell { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; align-items: start; }
+.who h2 { grid-column: 1; grid-row: 1 / span 2; max-width: 12em; }
+.who-text { grid-column: 2; font-size: 20px; line-height: 1.5; max-width: 34em; margin: 6px 0 0; }
+.who-text + p { grid-column: 2; }
 .weeks { list-style: none; padding: 0; margin: 48px 0 0; text-align: left; }
 .week { display: flex; flex-direction: column; }
 .week small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
 .week b { display: block; font-size: 18px; margin: 8px 0 6px; }
 .week span { display: block; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
 @media (max-width: 900px) {
-  .who { text-align: left; }
-  .who-text { font-size: 18px; }
+  .who .shell { display: block; }
+  .who-text { font-size: 18px; margin-top: 20px; }
   .weeks { margin-top: 32px; }
 }
 
 
 /* ---------- pricing ---------- */
-.price .offer { display: inline-block; margin: 0 0 16px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--ink); background: var(--card); }
+.price .offer { display: inline-block; margin: 0 0 16px; padding: 6px 12px; border-radius: var(--r-pill); font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--ink); background: var(--card); }
 .price .later { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
 .price .amt { font-family: var(--font-display); font-size: 56px; font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--ink); }
 .price ul { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
@@ -424,16 +449,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   min-width: 160px;
   min-height: 56px;
   padding: 8px 24px;
-  border-radius: 999px;
-  background: var(--fill);
-  color: var(--on-fill);
+  border-radius: var(--r-pill);
+  /* Edges, like .btn-ghost: two store buttons side by side are a choice of
+     shop, not two primaries, so neither takes the fill. */
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--dot);
   text-decoration: none;
+  transition: background-color .16s var(--ease-out);
 }
-.storebtn small { font-size: 10px; opacity: .75; }
-.storebtn span { font-size: 16px; font-weight: 600; }
+.storebtn:hover { background: var(--card); }
+.storebtn small { font-size: 11px; color: var(--ink-2); }
+.storebtn span { font-size: 16px; font-weight: 700; }
 
-/* ---------- FAQ ---------- */
-.faq { max-width: 820px; margin: 0 auto; }
+/* ---------- FAQ ----------
+   The heading beside the questions on wide screens, rather than centred
+   above them: a list of questions reads down the left edge. */
+.faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 64px; align-items: start; }
+.faq-list > details:first-child { padding-top: 0; }
+@media (max-width: 900px) { .faq { grid-template-columns: minmax(0, 1fr); } }
 .faq details { border-bottom: 1px solid var(--rule); padding: 22px 0; }
 .faq summary { font-size: 19px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
@@ -452,7 +486,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   min-width: 0;
   min-height: 48px;
   padding: 12px 16px;
-  border-radius: 16px;
+  border-radius: var(--r-field);
   border: 0;
   box-shadow: inset 0 0 0 1.5px var(--dot);
   background: var(--card);
@@ -461,6 +495,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   font-size: 16px;
 }
 .waitlist-form input::placeholder { color: var(--mute); }
+/* Sending, slow and offline notes under either form (BaseLayout's script).
+   Ink, not a colour: a status note is never an alarm. */
+.form-status { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--ink); max-width: 30em; }
+.closing .form-status { margin-left: auto; margin-right: auto; }
+.btn:disabled { cursor: progress; }
 @media (max-width: 900px) { .closing { padding: 80px 0 24px; } }
 
 .sr-only {
@@ -489,6 +528,9 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .page-head { padding: 56px 0 8px; max-width: 820px; }
 .page-head h1 { margin-top: 14px; font-size: clamp(34px, 4.6vw, 54px); }
 .page-head .lede { max-width: 38em; }
+/* A content page's label, when it says something the title doesn't: one
+   quiet line in ink under the title, not an uppercase eyebrow above it. */
+.page-subline { margin-top: 14px; font-size: clamp(18px, 1.8vw, 21px); line-height: 1.4; font-weight: 500; color: var(--ink); max-width: 34em; }
 .sec { padding-top: 96px; }
 .sec-tight { padding-top: 64px; }
 @media (max-width: 900px) {
@@ -511,7 +553,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .prose blockquote {
   margin: 24px 0;
   padding: 16px 18px;
-  border-radius: 22px;
+  border-radius: var(--r-tile);
   background: var(--card);
   font-size: 15px;
 }
@@ -519,12 +561,12 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .prose table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14.5px; }
 .prose th, .prose td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose th { font-weight: 600; color: var(--ink); }
-.prose code { font-size: .9em; background: var(--card); border-radius: 6px; padding: 1px 6px; }
+.prose code { font-size: .9em; background: var(--card); border-radius: var(--r-hairline); padding: 1px 6px; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
 .prose p.in-short { font-weight: 600; color: var(--ink); font-size: 1.04em; margin: 10px 0 4px; }
 
 /* checklist cards, used on the homepage, What it tracks and Your data */
-.plain { background: var(--card); border-radius: 22px; padding: 8px 24px; }
+.plain { background: var(--card); border-radius: var(--r-tile); padding: 8px 24px; }
 .plain .line { display: flex; gap: 13px; padding: 16px 0; border-bottom: 1px solid var(--rule); align-items: flex-start; }
 .plain .line:last-child { border-bottom: 0; }
 .tick {
@@ -546,7 +588,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .plain .txt b { font-weight: 700; color: var(--ink); }
 
 /* a quiet highlighted note */
-.cycle-callout { background: var(--card); border-radius: 22px; padding: 22px 24px; }
+.cycle-callout { background: var(--card); border-radius: var(--r-tile); padding: 22px 24px; }
 .cycle-callout p { color: var(--ink-2); }
 .cycle-callout p + p { margin-top: 12px; }
 .cycle-callout b { color: var(--ink); }
@@ -559,7 +601,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
   width: 116px;
   height: 150px;
   background: var(--mockup-page-bg);
-  border-radius: 6px;
+  border-radius: var(--r-paper);
   padding: 10px 9px;
   color: var(--mockup-page-ink);
   display: flex;
@@ -569,13 +611,13 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 }
 .page .pnum { font-size: 9px; font-weight: 600; color: var(--mockup-page-mute); letter-spacing: .08em; }
 .page .pttl { font-size: 10.5px; font-weight: 700; line-height: 1.15; }
-.page .prow { height: 3px; border-radius: 2px; background: var(--mockup-page-row); }
+.page .prow { height: 3px; border-radius: var(--r-hairline); background: var(--mockup-page-row); }
 .page .pchart { flex: 1; display: flex; align-items: flex-end; gap: 2px; }
-.page .pchart i { flex: 1; background: var(--c, var(--mood)); border-radius: 1px; opacity: .8; font-style: normal; }
+.page .pchart i { flex: 1; background: var(--c, var(--mood)); border-radius: var(--r-hairline); opacity: .8; font-style: normal; }
 
 /* how AI was used: architecture diagram */
 .arch-diagram { margin: 28px 0; }
-.arch-node { background: var(--card); border-radius: 16px; padding: 16px 18px; }
+.arch-node { background: var(--card); border-radius: var(--r-field); padding: 16px 18px; }
 .arch-label { font-weight: 700; font-size: 16px; color: var(--ink); margin: 0; }
 .arch-detail { font-size: 15px; color: var(--ink-2); margin: 6px 0 0; }
 .arch-link { text-align: center; color: var(--mute); font-size: 18px; padding: 6px 0; }
@@ -589,7 +631,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
   width: 100%;
   min-height: 48px;
   padding: 12px 16px;
-  border-radius: 16px;
+  border-radius: var(--r-field);
   border: 0;
   box-shadow: inset 0 0 0 1.5px var(--dot);
   background: var(--card);
@@ -607,5 +649,5 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .tier { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--rule); }
 .tier:last-child { border-bottom: 0; }
 .tier b { font-size: 17px; }
-.badge { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--rule); color: var(--ink-2); }
+.badge { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 5px 11px; border-radius: var(--r-chip); border: 1px solid var(--rule); color: var(--ink-2); }
 .badge-on { background: var(--fill); color: var(--on-fill); border-color: var(--fill); }

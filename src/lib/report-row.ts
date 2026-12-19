@@ -54,8 +54,8 @@ export function trendRow(dates: string[], values: (number | null)[], firstDate: 
 
 export const fmtVal = (v: number | null) => (v != null ? (Math.round(v * 10) / 10).toFixed(1) : "-");
 
-/** "base 4.0 · first 30d 5.3 → last 30d 4.0 · 74/90 days", as the report prints it. */
+/** "base 4.0, first 30d 5.3 → last 30d 4.0, 74/90 days": the report's row figures, comma-separated. */
 export function rowMeta(baseline: number, t: TrendRow): string {
   const trend = t.earlier != null ? `first ${t.windowDays}d ${fmtVal(t.earlier)} → last ${t.windowDays}d ${fmtVal(t.recent)}` : "not enough days for a trend";
-  return `base ${fmtVal(baseline)} · ${trend} · ${t.logged}/${t.days} days`;
+  return `base ${fmtVal(baseline)}, ${trend}, ${t.logged}/${t.days} days`;
 }
