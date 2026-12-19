@@ -20,6 +20,12 @@ const groups = researchGroups
   .map((g) => ({ ...g, entries: researchEntries.filter((e) => e.theme === g.id) }))
   .filter((g) => g.entries.length > 0);
 const total = researchEntries.length;
+// "Read the full study" goes straight to the source, so it has to exist.
+const sourceHref = (id: string) => {
+  const e = researchEntries.find((x) => x.id === id);
+  if (!e) throw new Error(`research-story.ts names an unknown entry: ${id}`);
+  return e.href;
+};
 
 // The hero picture: 25 columns by 20 rows.
 const COLS = 25;
@@ -59,7 +65,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
         <figcaption>
           <b>{heroDots.filled} of {heroDots.total}</b>
           <span>Australians later diagnosed with POTS were first told their symptoms were anxiety.</span>
-          <small>One specialist clinic, 2021 to 2024. Medical Journal of Australia, 2025. <a href="#pots">The study, and what to be aware of</a></small>
+          <small>One specialist clinic, 2021 to 2024. Medical Journal of Australia, 2025. <a href={sourceHref("pots")} target="_blank" rel="noopener">Read the full study<span class="sr-only"> (opens in a new tab)</span></a></small>
         </figcaption>
       </figure>
     </section>
@@ -83,7 +89,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
                 <p class="rs-figure">{f.figure}</p>
                 <p class="rs-text">{f.text}</p>
                 <p class="rs-basis">{f.basis}</p>
-                <a href={`#${f.entry}`}>The study, and what to be aware of</a>
+                <a href={sourceHref(f.entry)} target="_blank" rel="noopener">Read the full study<span class="sr-only"> (opens in a new tab)</span></a>
               </article>
             ))}
           </div>
@@ -351,7 +357,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
   chips.forEach((c) => c.addEventListener("click", () => setTopic(c.dataset.topic ?? "all")));
   if (filter) filter.hidden = false;
 
-  // "The study, and what to be aware of" links, and /research#pots from elsewhere.
+  // The chart's links, and /research#pots from elsewhere.
   function openFromHash() {
     const row = location.hash ? document.getElementById(location.hash.slice(1)) : null;
     if (!(row instanceof HTMLDetailsElement)) return;
