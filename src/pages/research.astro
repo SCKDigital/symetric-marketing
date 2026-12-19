@@ -1,0 +1,250 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { researchEntries, researchGroups } from "../lib/research";
+
+// What the research says: a reading list on being dismissed, waiting for
+// answers, mind and body together, and keeping a record. The entries and the
+// rules for adding one are in src/lib/research.ts.
+//
+// Works without JavaScript: every entry shows, each opens with <details>.
+// The script adds the topic chips and the three-per-topic "Show all".
+
+const PREVIEW = 3;
+const groups = researchGroups
+  .map((g) => ({ ...g, entries: researchEntries.filter((e) => e.theme === g.id) }))
+  .filter((g) => g.entries.length > 0);
+const total = researchEntries.length;
+---
+
+<BaseLayout
+  title="symetric: What the research says"
+  description="Papers, inquiries and surveys on being dismissed, waiting for a diagnosis, living with mind and body symptoms together, and keeping a record. Each says who was studied and its main limit."
+>
+  <div class="shell">
+    <section class="page-head">
+      <h1>What the research says</h1>
+      <p class="lede">If you’ve been told it’s all in your head, you’re not the only one, and it has been studied. These are papers, inquiries and surveys on being dismissed, waiting for answers, living with mind and body symptoms together, and keeping a record.</p>
+    </section>
+
+    <div class="rs-layout sec-tight">
+      <div class="rs-main">
+        <!-- Shown by the script. Without it, every entry is already on the page. -->
+        <div class="rs-filter" data-rs-filter hidden>
+          <span class="rs-label" id="rs-topic-label">Topic</span>
+          <div class="rs-chips" role="group" aria-labelledby="rs-topic-label">
+            <button type="button" class="rs-chip" data-topic="all" aria-pressed="true">All topics</button>
+            {groups.map((g) => (
+              <button type="button" class="rs-chip" data-topic={g.id} aria-pressed="false">{g.title}</button>
+            ))}
+          </div>
+          <p class="rs-count" role="status" data-rs-count>Showing all {total} sources</p>
+        </div>
+
+        {groups.map((g) => (
+          <section class="rs-group" data-group={g.id} data-title={g.title} aria-labelledby={`rs-${g.id}`}>
+            <div class="rs-group-head">
+              <h2 id={`rs-${g.id}`}>{g.title}</h2>
+              <p>{g.intro}</p>
+            </div>
+
+            {g.entries.map((e) => (
+              <article class="rs-entry" id={e.id}>
+                <ul class="rs-tags" aria-label="About this source">
+                  {e.country && <li>{e.country}</li>}
+                  <li>{e.kind}</li>
+                </ul>
+                <h3>{e.tldr}</h3>
+                <p class="rs-source">{e.title}</p>
+                <dl class="rs-facts">
+                  <div class="rs-who"><dt>Who was studied</dt><dd>{e.who}</dd></div>
+                  <div><dt>Kind of source</dt><dd>{e.kind}</dd></div>
+                  <div><dt>Published in</dt><dd>{e.pub}</dd></div>
+                </dl>
+                <details open={e.id === "victoria"}>
+                  <summary>
+                    <span class="rs-closed">What it found, and the catch</span>
+                    <span class="rs-open">Hide what it found</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </summary>
+                  <div class="rs-body">
+                    <div><h4>What it found</h4><p>{e.found}</p></div>
+                    <div><h4>Use it for</h4><p>{e.use}</p></div>
+                    <div><h4>The catch</h4><p>{e.catch}</p></div>
+                    <a class="btn btn-ghost" href={e.href} target="_blank" rel="noopener">
+                      {e.linkLabel}
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 2.5h6.5V9M11.5 2.5L3 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </a>
+                  </div>
+                </details>
+              </article>
+            ))}
+
+            {g.entries.length > PREVIEW && (
+              <button type="button" class="btn btn-ghost rs-more" data-rs-more aria-expanded="false" hidden>
+                Show all {g.entries.length} in {g.title.toLowerCase()}
+              </button>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <aside class="rs-aside">
+        <div class="rs-how">
+          <h2>How sources are chosen</h2>
+          <ul>
+            <li>Every link goes to the full text, free to read. Abstract-only and paywalled sources are left out.</li>
+            <li>Every source says how many people were studied, and has a limit we state.</li>
+            <li>Government reports, universities and peer-reviewed papers come first. A survey run by a company is labelled as one.</li>
+            <li>Claims the evidence doesn’t settle are left out, even when they would help our case.</li>
+            <li>Where a study found nothing, it stays in. One trial below found a record didn’t change how understood people felt.</li>
+            <li>We never link to posts arguing that people are faking. Only to the evidence.</li>
+            <li>Nothing here is about symetric. These describe the problem, not the app.</li>
+          </ul>
+          <a class="rs-suggest" href="/support">Suggest a source</a>
+        </div>
+        <p class="fine">These are summaries. Read the source before you rely on a figure. symetric doesn’t diagnose, and none of these can tell you what you have.</p>
+      </aside>
+    </div>
+
+    <section class="closing" aria-labelledby="rs-close-h">
+      <h2 id="rs-close-h">Your experience is evidence.</h2>
+      <p class="muted rs-close-text">symetric keeps a record of your mind and body, about twenty seconds a check-in, and turns three months of it into a report you can take to your GP.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/report">Read the sample report</a>
+        <a class="btn btn-ghost" href="/demo">Try the demo</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  [hidden] { display: none !important; }
+
+  /* List and the "how sources are chosen" note side by side; the note drops
+     below the list on a phone. */
+  .rs-layout { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .rs-main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px; }
+  .rs-aside { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+  /* Topic chips: the design system's scale chip. Selected fills with the
+     brand colour and rounds further, so it never depends on colour alone. */
+  .rs-filter { display: flex; flex-direction: column; gap: 8px; }
+  .rs-label, .rs-count { font-size: 13px; color: var(--ink-2); margin: 0; }
+  .rs-count { margin-top: 8px; }
+  .rs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rs-chip {
+    min-height: 44px; padding: 0 18px; border: 0; cursor: pointer;
+    font: inherit; font-size: 15.5px; font-weight: 600;
+    background: var(--card); color: var(--ink); border-radius: var(--r-chip);
+    transition: border-radius .16s var(--ease-out), background-color .16s var(--ease-out);
+  }
+  .rs-chip[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); border-radius: var(--r-chip-on); }
+
+  .rs-group { display: flex; flex-direction: column; gap: 16px; }
+  .rs-group-head h2 { margin-top: 0; font-size: clamp(26px, 3vw, 32px); }
+  .rs-group-head p { margin-top: 8px; color: var(--ink-2); max-width: 40em; }
+
+  /* One entry. The one-line takeaway is the heading, because most people
+     read only that line. No colour marks: tags are neutral, and the catch
+     is plain text, never red. */
+  .rs-entry { background: var(--band); border-radius: var(--r-card); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+  .rs-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .rs-tags li { font-size: 13px; line-height: 18px; color: var(--ink-2); background: var(--card); border-radius: var(--r-pill); padding: 3px 11px; }
+  .rs-entry h3 { font-size: 20px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+  .rs-source { font-size: 13px; color: var(--ink-2); margin: 0; }
+
+  .rs-facts { margin: 0; padding-top: 14px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; }
+  .rs-facts div { display: flex; flex-direction: column; gap: 2px; }
+  .rs-facts .rs-who { grid-column: 1 / -1; }
+  .rs-facts dt { font-size: 13px; color: var(--ink-2); }
+  .rs-facts dd { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink); }
+
+  .rs-entry summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; font-size: 15px; font-weight: 700; color: var(--link);
+  }
+  .rs-entry summary::-webkit-details-marker { display: none; }
+  .rs-entry summary svg { transition: transform .16s var(--ease-out); }
+  .rs-entry details[open] summary svg { transform: rotate(180deg); }
+  .rs-open { display: none; }
+  .rs-entry details[open] .rs-open { display: inline; }
+  .rs-entry details[open] .rs-closed { display: none; }
+
+  .rs-body { display: flex; flex-direction: column; gap: 18px; padding-top: 8px; }
+  .rs-body h4 { margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink); }
+  .rs-body p { margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--ink); max-width: 44em; }
+  .rs-body .btn { align-self: flex-start; min-height: 44px; }
+  .rs-more { align-self: flex-start; }
+
+  .rs-how { background: var(--band); border-radius: var(--r-card); padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .rs-how h2 { margin: 0; font-family: inherit; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: 0; }
+  .rs-how ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 22px; color: var(--ink); }
+  .rs-suggest { color: var(--link); font-size: 15px; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; align-self: flex-start; }
+  .rs-aside .fine { padding: 0 8px; margin: 0; }
+
+  .rs-close-text { max-width: 34em; margin: 20px auto 0; font-size: 18px; }
+
+  @media (max-width: 560px) {
+    .rs-entry, .rs-how { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rs-chip, .rs-entry summary svg { transition: none; }
+  }
+</style>
+
+<script>
+  const PREVIEW = 3;
+  const filter = document.querySelector<HTMLElement>("[data-rs-filter]");
+  const count = document.querySelector<HTMLElement>("[data-rs-count]");
+  const chips = [...document.querySelectorAll<HTMLButtonElement>(".rs-chip")];
+  const groups = [...document.querySelectorAll<HTMLElement>(".rs-group")];
+  const total = document.querySelectorAll(".rs-entry").length;
+
+  let topic = "all";
+  const expanded = new Set<string>();
+
+  // A link to one entry (/research#pots) shows its topic in full and opens it.
+  const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (target?.classList.contains("rs-entry")) {
+    const id = target.closest<HTMLElement>(".rs-group")?.dataset.group;
+    if (id) expanded.add(id);
+    target.querySelector("details")?.setAttribute("open", "");
+  }
+
+  function apply() {
+    let shown = 0;
+    for (const g of groups) {
+      const id = g.dataset.group ?? "";
+      const title = (g.dataset.title ?? "").toLowerCase();
+      const visible = topic === "all" || topic === id;
+      g.hidden = !visible;
+      const entries = [...g.querySelectorAll<HTMLElement>(".rs-entry")];
+      const showAll = topic === id || expanded.has(id);
+      entries.forEach((el, i) => { el.hidden = !showAll && i >= PREVIEW; });
+      if (visible) shown += entries.length;
+      const more = g.querySelector<HTMLButtonElement>("[data-rs-more]");
+      if (more) {
+        more.hidden = topic !== "all";
+        more.setAttribute("aria-expanded", String(expanded.has(id)));
+        more.textContent = expanded.has(id) ? "Show fewer" : `Show all ${entries.length} in ${title}`;
+      }
+    }
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.topic === topic)));
+    if (count) count.textContent = shown === total ? `Showing all ${total} sources` : `Showing ${shown} of ${total} sources`;
+  }
+
+  chips.forEach((c) => c.addEventListener("click", () => { topic = c.dataset.topic ?? "all"; apply(); }));
+  for (const g of groups) {
+    const more = g.querySelector<HTMLButtonElement>("[data-rs-more]");
+    more?.addEventListener("click", () => {
+      const id = g.dataset.group ?? "";
+      if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+      apply();
+    });
+  }
+
+  if (filter) filter.hidden = false;
+  apply();
+  target?.scrollIntoView();
+</script>
