@@ -94,7 +94,8 @@ for (let dow = 0; dow < 7; dow++) {
 // The app's gates before it looks for a weekday at all: MIN_SPAN_DAYS days that
 // have a completed check-in (any measure), spanning at least MIN_SPAN_DAYS days.
 const daysWithData = [...new Set(scheduled.filter((c) => c.status === "completed").map((c) => c.scheduled_date))].sort();
-const span = daysWithData.length ? dayOf(daysWithData[daysWithData.length - 1]) - dayOf(daysWithData[0]) : 0;
+// Counted inclusively (first and last day both count), as the app does since 19 Dec 2026.
+const span = daysWithData.length ? dayOf(daysWithData[daysWithData.length - 1]) - dayOf(daysWithData[0]) + 1 : 0;
 if (daysWithData.length < MIN_SPAN_DAYS || span < MIN_SPAN_DAYS) {
   throw new Error(`The app wouldn't look for a weekday pattern yet: ${daysWithData.length} days with check-ins, spanning ${span}, in the first ${DAYS} days (it needs ${MIN_SPAN_DAYS} of each).`);
 }
