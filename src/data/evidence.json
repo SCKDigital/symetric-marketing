@@ -2,7 +2,7 @@
  "builtFor": "2026-11-14",
  "dizziness": {
   "app": {
-   "sentence": "Your Dizziness tends to be worse first thing than by evening, holding true on 58 of 59 days.",
+   "sentence": "Your Dizziness tends to be higher first thing than by evening, holding true on 58 of 59 days.",
    "evidence": "58 of 59 days with both a morning and an evening reading",
    "confidence": "Clear",
    "confidenceFull": "Clear: enough data to stand on"
@@ -2345,7 +2345,7 @@
      "label": "Gut",
      "hint": "Nausea, bloating, cramping, or things moving too fast or too slow.",
      "low": "Settled",
-     "high": "Bad"
+     "high": "Very unsettled"
     },
     {
      "key": "brain_fog",

@@ -14,7 +14,7 @@ Every measure is compared with the patient's own baseline: a rolling median of t
 
 ## How to read page 1
 
-- **The clearest findings come first.** Each says what moved, over how many days, and with what count, for example "worse first thing than by evening on 58 of 59 days".
+- **The clearest findings come first.** Each says what moved, over how many days, and with what count, for example "higher first thing than by evening on 58 of 59 days".
 - **Each finding carries a confidence word.** *Clear*: enough data to stand on. *Likely*: worth watching another few weeks. *Early*: limited coverage.
 - **A pattern that is real but under-logged is left out**, not shown with low confidence. So the report under-reports rather than over-reports, and an absence of findings is not an absence of symptoms.
 - **Missed days stay missed.** Nothing is filled in. The report says how complete the record is, and how many entries were one-tap "nothing unusual" check-ins on hard days.

@@ -49,7 +49,7 @@ insights:
     colour: anxiety
     evidence: gut-anxiety
   - label: Time of day
-    text: 'Your **dizziness** tends to be worse first thing than by evening: true on 58 of 59 days.'
+    text: 'Your **dizziness** tends to be higher first thing than by evening: true on 58 of 59 days.'
     colour: body
     evidence: dizziness
   - label: What follows a poor night
