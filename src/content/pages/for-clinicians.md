@@ -6,7 +6,7 @@ label: "A reference for clinicians"
 
 A patient of yours may have sent you this page, or handed you a symetric report at an appointment. This document sets out what the app measures, the reasoning and published evidence behind how it's built, and what it deliberately does not claim. It describes the approach at the level a clinician needs to weigh the report, not the underlying implementation.
 
-Where clinical evidence is cited, it has been drawn from the populations who actually use this app: ADHD, autism, mood disorders, POTS, ME/CFS, long COVID and hypermobility spectrum disorders.
+Where we cite clinical evidence, we have drawn it from the populations who actually use this app: ADHD, autism, mood disorders, POTS, ME/CFS, long COVID and hypermobility spectrum disorders.
 
 **What it is not:** symetric is not a medical device. It is a personal record-keeping tool that does not diagnose, advise or treat, and it does not monitor patients or alert anyone.
 

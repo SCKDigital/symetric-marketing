@@ -51,7 +51,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
     <section class="rs-hero">
       <div class="rs-hero-text">
         <h1>It’s not just you.</h1>
-        <p class="lede">Being told it’s anxiety, that you’re too young, that it can’t be that bad. All of it has been studied. This is what the research says, in plain words, and every source is free to read.</p>
+        <p class="lede">Being told it’s anxiety, that you’re too young, that it can’t be that bad. All of it has been studied. We searched the research and wrote up what it says in plain words, and every source is free to read.</p>
         <div class="cta-row">
           <a class="btn btn-ghost" href="#heard">Heard any of these?</a>
         </div>
@@ -73,7 +73,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
     <!-- ============ HEARD ANY OF THESE? ============ -->
     <section class="rs-heard sec" id="heard" aria-labelledby="heard-h" data-rs-heard>
       <h2 id="heard-h">Heard any of these?</h2>
-      <p class="rs-sub" data-rs-pick hidden>Pick one. Here’s what was found.</p>
+      <p class="rs-sub" data-rs-pick hidden>Pick one. Here’s what we found.</p>
       <div class="rs-lines" role="group" aria-labelledby="heard-h" data-rs-lines hidden>
         {heard.map((h, i) => (
           <button type="button" class="rs-line" data-line={h.id} aria-pressed={i === 0 ? "true" : "false"}>“{h.line}”</button>
@@ -121,7 +121,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
     <!-- ============ EVERY SOURCE ============ -->
     <section class="rs-index sec" id="sources" aria-labelledby="sources-h">
       <h2 id="sources-h">Every source</h2>
-      <p class="rs-sub">All {total}, each with who was studied, what it found and what to be aware of.</p>
+      <p class="rs-sub">All {total} we’ve compiled, each with who was studied, what it found and what to be aware of.</p>
 
       <div class="rs-filter" data-rs-filter hidden>
         <div class="rs-chips" role="group" aria-label="Topic">
@@ -165,18 +165,18 @@ const maxYears = Math.max(...waits.map((w) => w.years));
       ))}
     </section>
 
-    <!-- ============ HOW THESE WERE CHOSEN ============ -->
+    <!-- ============ HOW WE CHOSE THESE ============ -->
     <section class="rs-how sec" aria-labelledby="how-h">
-      <h2 id="how-h">How these were chosen</h2>
+      <h2 id="how-h">How we chose these</h2>
       <ul>
-        <li><b>Free to read.</b> Every link goes to the full text. Abstract-only and paywalled sources are left out.</li>
-        <li><b>A count and a limit.</b> Every source says how many people were studied, and has a limit we state.</li>
-        <li><b>Who ran it.</b> Government reports, universities and peer-reviewed papers come first. A survey run by a company is labelled as one.</li>
-        <li><b>Nothing convenient.</b> Claims the evidence doesn’t settle are left out, and a study that found nothing stays in.</li>
+        <li><b>Free to read.</b> Every link goes to the full text. We leave out abstract-only and paywalled sources.</li>
+        <li><b>A count and a limit.</b> We say how many people each source studied, and we state its limit.</li>
+        <li><b>Who ran it.</b> We put government reports, universities and peer-reviewed papers first. If a company ran a survey, we say so.</li>
+        <li><b>Nothing convenient.</b> We leave out claims the evidence doesn’t settle, and we keep a study that found nothing.</li>
         <li><b>Only the evidence.</b> We never link to posts arguing that people are faking.</li>
         <li><b>Not about the app.</b> These describe the problem. None of them is about symetric.</li>
       </ul>
-      <p class="fine">These are summaries. Read the source before you rely on a figure. symetric doesn’t diagnose, and none of these can tell you what you have. <a href="/support">Suggest a source</a></p>
+      <p class="fine">These are our summaries. Read the source before you rely on a figure. symetric doesn’t diagnose, and none of these can tell you what you have. <a href="/support">Suggest a source</a></p>
     </section>
 
     <section class="closing" aria-labelledby="rs-close-h">

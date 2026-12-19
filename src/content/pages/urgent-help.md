@@ -31,4 +31,4 @@ symetric records what you enter. Nobody reads your entries as they come in, and 
 
 In the app, the same numbers are under **Support now**, on every check-in, along with a place to keep the people you’d call.
 
-<p class="fine">Numbers checked against each service’s own website on 19 December 2026.</p>
+<p class="fine">We checked these numbers against each service’s own website on 19 December 2026.</p>

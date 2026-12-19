@@ -4,7 +4,7 @@ description: "How symetric fits when energy is the limit: twenty-second check-in
 label: "Built so that tracking costs as little energy as possible."
 ---
 
-The days that matter most to your clinician are often the ones you’re least able to record. symetric is built around that: short check-ins, a way to do even less on the worst days, and gaps that are left as gaps.
+The days that matter most to your clinician are often the ones you’re least able to record. We built symetric around that: short check-ins, a way to do even less on the worst days, and gaps that are left as gaps.
 
 ## What fits
 

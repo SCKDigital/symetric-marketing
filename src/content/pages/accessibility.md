@@ -1,10 +1,10 @@
 ---
 title: "Accessibility"
-description: "What symetric does to be usable on a hard day, what hasn’t been tested yet, and how to tell us when something gets in your way."
+description: "What symetric does to be usable on a hard day, what we haven’t tested yet, and how to tell us when something gets in your way."
 label: "Built for days when screens are hard. Not finished, and this page says where."
 ---
 
-A lot of the people symetric is for have days when bright screens, small text, movement or one more decision is too much. So this is part of how the app and this site are built, not something added at the end. It also isn’t finished.
+A lot of the people symetric is for have days when bright screens, small text, movement or one more decision is too much. So this is part of how we built the app and this site, not something we added at the end. It also isn’t finished.
 
 ## What’s in place
 
@@ -14,7 +14,7 @@ A lot of the people symetric is for have days when bright screens, small text, m
 - **Reduced motion is respected.** If your phone or computer asks for less motion, animations here stop.
 - **Keyboard use.** There’s a skip link to the content, and every link, button and form field shows a clear focus outline.
 - **Charts have words.** Each chart has a caption saying what it shows, and the sample findings can be opened as a table of numbers.
-- **Colour is never the only signal.** Each measure has its own colour, and its name is always written beside it. The colours were chosen and checked for the common forms of colour blindness.
+- **Colour is never the only signal.** Each measure has its own colour, and its name is always written beside it. We chose the colours and checked them for the common forms of colour blindness.
 
 **In the app**
 
@@ -26,7 +26,7 @@ A lot of the people symetric is for have days when bright screens, small text, m
 ## Known limits
 
 - **Neither the app nor this site has been independently audited** against the Web Content Accessibility Guidelines (WCAG) 2.2.
-- **Screen reader testing is incomplete.** The site is built with headings, labels and landmarks, but it hasn’t been tested end to end with VoiceOver or TalkBack, and neither has the app.
+- **Screen reader testing is incomplete.** We built the site with headings, labels and landmarks, but we haven’t tested it end to end with VoiceOver or TalkBack, or the app either.
 - **The body map** in the app is a picture you tap. There’s a list view beside it, which is the better route with a screen reader or if tapping small areas is hard.
 - **The PDF report** is laid out for print and for a clinician reading on screen. It may not read well with a screen reader.
 - **The interactive demo** on this site is the app running in a browser, so its limits are the app’s.
