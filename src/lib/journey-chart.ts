@@ -10,10 +10,12 @@
 // What each part is for, so the steps can show and hide it by class:
 //   .jr-drawn  the ribbons and their gaps, revealed left to right by clip-path
 //   .jr-typ    each lane's typical level, as a dashed outline
-//   .jr-wed    a veil over every day but Wednesday in the first six weeks,
+//   .jr-wed    a veil over every day but Wednesday before the first pattern,
 //              on the Sensory overwhelm lane only
 //   .jr-gapl   an outline round each day with no check-in
 //   .jr-you    the visitor's own check-in, outlined, as day 1
+
+import firstPattern from "../data/first-pattern.json";
 
 export interface JourneyRow {
   key: string;
@@ -52,8 +54,8 @@ function lanePaths(values: (number | null)[], mid: number): string {
   return out.join("");
 }
 
-/** Wednesday day indices in the first six weeks of the sample (it starts on a Sunday, 16 Aug 2026). */
-export function wednesdays(firstDate: string, days = 42): Set<number> {
+/** Wednesday day indices in the days before the sample's first pattern (first-pattern.json; it starts on a Sunday, 16 Aug 2026). */
+export function wednesdays(firstDate: string, days = firstPattern.days): Set<number> {
   const start = new Date(`${firstDate}T00:00:00Z`).getUTCDay();
   const set = new Set<number>();
   for (let i = 0; i < days; i++) if ((start + i) % 7 === 3) set.add(i);

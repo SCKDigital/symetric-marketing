@@ -1,9 +1,15 @@
-// Writes src/data/first-six-weeks.json, the data behind the homepage's
-// "first six weeks" chart: Aisha's real check-ins for one domain over her
-// first 42 days, when her baseline was first worked out, and the day-of-week
+// Writes src/data/first-pattern.json, the data behind the homepage journey's
+// "a pattern shows up" step: Aisha's real check-ins for one domain over her
+// first 35 days, when her baseline was first worked out, and the day-of-week
 // finding as the app's detector would state it from those days alone.
 //
-//   node scripts/first-six-weeks.mjs
+//   node scripts/first-pattern.mjs
+//
+// Why 35 days (week 5), when the store says "four weeks in": the app needs 28
+// days that have check-ins, spanning 28 days. Someone who checks in every day
+// gets there on day 29. Aisha misses about one day in six, so her first
+// day-of-week pattern arrives on day 34. The journey shows her real data, so
+// it says week 5. (Was 42 days, "week 6", until 19 Dec 2026.)
 //
 // Reads the sample dataset from the app repo beside this one
 // (../symetric-native/src/lib/demo/aisha-tables.json). Run it after the
@@ -18,11 +24,13 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const app = resolve(here, "../../symetric-native");
-const out = resolve(here, "../src/data/first-six-weeks.json");
+const out = resolve(here, "../src/data/first-pattern.json");
 
 const DOMAIN = "sensory_sensitivity";
-const DAYS = 42;
+const DAYS = 35;
 // The same thresholds as the app's src/lib/detection/day-of-week-patterns.ts.
+const MIN_SPAN_DAYS = 28;
+const MIN_CHECKINS_PER_DOW = 3;
 const MIN_DIFFERENCE = 1.5;
 const MIN_WEEKS = 4;
 const DOW_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -83,7 +91,14 @@ for (let dow = 0; dow < 7; dow++) {
     best = { dow, standoutAvg, comparisonAvg, difference, weekCount: weeks.size, consistentWeeks, dayCount: target.length };
   }
 }
-if (!best || best.difference < MIN_DIFFERENCE || best.weekCount < MIN_WEEKS) {
+// The app's gates before it looks for a weekday at all: MIN_SPAN_DAYS days that
+// have a completed check-in (any measure), spanning at least MIN_SPAN_DAYS days.
+const daysWithData = [...new Set(scheduled.filter((c) => c.status === "completed").map((c) => c.scheduled_date))].sort();
+const span = daysWithData.length ? dayOf(daysWithData[daysWithData.length - 1]) - dayOf(daysWithData[0]) : 0;
+if (daysWithData.length < MIN_SPAN_DAYS || span < MIN_SPAN_DAYS) {
+  throw new Error(`The app wouldn't look for a weekday pattern yet: ${daysWithData.length} days with check-ins, spanning ${span}, in the first ${DAYS} days (it needs ${MIN_SPAN_DAYS} of each).`);
+}
+if (!best || best.difference < MIN_DIFFERENCE || best.weekCount < MIN_WEEKS || best.dayCount < MIN_CHECKINS_PER_DOW) {
   throw new Error(`The first ${DAYS} days no longer show a day-of-week pattern in ${DOMAIN} the app would report. Rethink the chart before rebuilding it.`);
 }
 

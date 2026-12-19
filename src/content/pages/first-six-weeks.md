@@ -16,9 +16,13 @@ Nothing to see. Nothing's wrong, symetric just needs real data before it can say
 
 Once there's enough logged, symetric works out what normal actually looks like for you specifically, a rolling median of your own history, not a population average or a clinical cut-off. This is why the first few weeks matter: without your own baseline, symetric has nothing to compare a bad day against.
 
-## Week 6: it starts recognising patterns
+## Week 4: a pattern you couldn't see
 
-This is usually the first week there's something worth reading. A run of low days. A day everything dropped at once. A relationship between two domains, sleep and next-day energy, say. Every finding shown carries how much data it rests on, and if there isn't enough yet, symetric says so rather than guessing.
+Four weeks of check-ins is when the first patterns can show up. Which day of the week is hardest. What a poor night does to the next day. Whether something is worse first thing or by evening. They arrive marked *Likely*, with how many days they rest on, and if there isn't enough yet, symetric says so rather than guessing. Miss a few days and it takes a little longer: our sample, which misses about one day in six, shows its first pattern in week 5.
+
+## Week 6: patterns firm up
+
+With six weeks behind it, a pattern that has kept holding can be marked *Clear*. A run of low days, or a day everything dropped at once, shows up against weeks of your own typical, not a guess.
 
 ## By your next appointment: you have a record
 
@@ -26,7 +30,7 @@ Something that makes the subjective a little more objective. [Read a real sample
 
 ## The honest bit
 
-Six weeks is roughly how long it takes for a pattern to have real evidence behind it, not a promise that something specific will surface by then. Some weeks will have more to show than others, that's normal, and it isn't something you did wrong.
+Four weeks is roughly when a pattern can first have evidence behind it, and six when it can be called clear. Neither is a promise that something specific will surface by then. Some weeks will have more to show than others, that's normal, and it isn't something you did wrong.
 
 <!-- TODO: real App Store and Google Play listing URLs not available yet -->
 <div class="cta-row mt-2xl">

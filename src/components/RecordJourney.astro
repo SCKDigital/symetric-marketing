@@ -4,8 +4,8 @@
 //
 // Steps on one side; on the other, one chart that stays put and draws in as
 // the visitor scrolls. Four steps since 2026-12-19: week 1 (the visitor's own
-// check-in is day 1), week 3 (typical appears), week 6 (the Wednesday
-// pattern), then page 1 of the report. Its lanes are whatever is on the list
+// check-in is day 1), week 3 (typical appears), week 5 (the Wednesday
+// pattern, the first week the app would report it from the sample's days), then page 1 of the report. Its lanes are whatever is on the list
 // in the check-in section above (OneTap.astro). Nothing is sent or stored.
 //
 // The link to that section is read-only: this reads its chips (aria-pressed)
@@ -18,10 +18,10 @@
 //
 // Words: the `journey` block of home.md. The report's findings are the
 // `insights` block (the same sentences as the findings section), with each
-// one's evidence and confidence from evidence.json. The week 6 figures come
-// from first-six-weeks.json, so a sample rebuild can't leave them stale.
+// one's evidence and confidence from evidence.json. The week 5 figures come
+// from first-pattern.json (scripts/first-pattern.mjs), so a sample rebuild can't leave them stale.
 import ev from "../data/evidence.json";
-import six from "../data/first-six-weeks.json";
+import firstPattern from "../data/first-pattern.json";
 import { inline } from "../lib/inline";
 import { buildChart, colourOf, type JourneyRow } from "../lib/journey-chart";
 
@@ -54,7 +54,7 @@ const DAYS = sp.dates.length;
 const defaultKeys = rowsAll.filter((r) => r.area === "mind" && r.values.length).map((r) => r.key);
 const defaultRows = rowsAll.filter((r) => defaultKeys.includes(r.key));
 const missed = defaultRows[0].values.filter((v) => v == null).length;
-const pat = six.pattern;
+const pat = firstPattern.pattern;
 
 const vars: Record<string, string | number> = {
   days: DAYS, missed, dayName: pat.dayName, consistent: pat.consistentWeeks, weeks: pat.weekCount, standout: pat.standoutAvg, comparison: pat.comparisonAvg,
@@ -75,7 +75,7 @@ const findings = p.insights
 
 const c = p.captions;
 const json = JSON.stringify({
-  rows: rowsAll, days: DAYS, firstDate: sp.dates[0], defaultKeys, findings, sensoryKey: "sensory_sensitivity",
+  rows: rowsAll, days: DAYS, patternDays: firstPattern.days, firstDate: sp.dates[0], defaultKeys, findings, sensoryKey: "sensory_sensitivity",
   when: [...p.steps.slice(0, 3).map((s) => s.when), p.reportTitle],
   captions: [c.day1Saved, c.day1Unsaved, c.untracked, c.week1, c.week3, c.week6, c.week6Added],
   reportMine: p.reportMine, reportAll: p.reportAll, noData: p.noData, fromSample: p.fromSample,
@@ -156,7 +156,7 @@ const json = JSON.stringify({
     const steps = [...root.querySelectorAll<HTMLElement>("[data-step-i]")];
 
     // Where each step has drawn to, in days.
-    const CUT = [7, 21, 42, data.days];
+    const CUT = [7, 21, data.patternDays, data.days];
     const ZOOM = 14;
     const axis = [...root.querySelectorAll<HTMLElement>("[data-jr-axis]")];
     const AXIS = axis.map((a) => a.textContent ?? "");

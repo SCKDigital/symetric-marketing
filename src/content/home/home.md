@@ -66,8 +66,8 @@ journey:
       text: 'Each measure gets a typical level, worked out from your own check-ins. Later days are compared with you, never with anyone else.'
       do: Nothing extra.
       get: 'Your typical level for each measure, from your own check-ins.'
-    - when: Week 6
-      title: A pattern shows up
+    - when: Week 5
+      title: A pattern you couldn’t see
       text: 'In the sample, sensory overwhelm ran higher on {dayName}s in {consistent} of {weeks} weeks: {standout} on average, against {comparison} on other days. The app says what moved and how often. It doesn’t guess why.'
       do: Read one sentence.
       get: 'Patterns, each with its count and how sure it is.'
@@ -82,7 +82,7 @@ journey:
     untracked: 'The sample doesn’t track {list}, so it stays empty here: your check-ins would be its first days.'
     week1: 'Seven days in. Each lane is one measure: the thicker the ribbon, the higher the score.'
     week3: 'The dashed outline on each lane is typical, worked out from the check-ins so far.'
-    week6: 'Sensory overwhelm, weeks 1 to 6: Wednesdays stay bright, the other days are dimmed.'
+    week6: 'Sensory overwhelm, weeks 1 to 5: Wednesdays stay bright, the other days are dimmed.'
     week6Added: 'Sensory overwhelm isn’t on your list, so it’s added from the sample for this step. Wednesdays stay bright; the other days are dimmed.'
     noScript: 'The sample’s five mind measures over {days} days. Thicker means higher; a darker column is a day with no check-in.'
   reportTitle: Page 1 of your report
