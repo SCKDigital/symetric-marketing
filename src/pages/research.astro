@@ -59,7 +59,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
         <figcaption>
           <b>{heroDots.filled} of {heroDots.total}</b>
           <span>Australians later diagnosed with POTS were first told their symptoms were anxiety.</span>
-          <small>One specialist clinic, 2021 to 2024. Medical Journal of Australia, 2025. <a href="#pots">The study, and its catch</a></small>
+          <small>One specialist clinic, 2021 to 2024. Medical Journal of Australia, 2025. <a href="#pots">The study, and what to be aware of</a></small>
         </figcaption>
       </figure>
     </section>
@@ -83,7 +83,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
                 <p class="rs-figure">{f.figure}</p>
                 <p class="rs-text">{f.text}</p>
                 <p class="rs-basis">{f.basis}</p>
-                <a href={`#${f.entry}`}>The study, and its catch</a>
+                <a href={`#${f.entry}`}>The study, and what to be aware of</a>
               </article>
             ))}
           </div>
@@ -115,7 +115,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
     <!-- ============ EVERY SOURCE ============ -->
     <section class="rs-index sec" id="sources" aria-labelledby="sources-h">
       <h2 id="sources-h">Every source</h2>
-      <p class="rs-sub">All {total}, each with who was studied, what it found and its catch.</p>
+      <p class="rs-sub">All {total}, each with who was studied, what it found and what to be aware of.</p>
 
       <div class="rs-filter" data-rs-filter hidden>
         <div class="rs-chips" role="group" aria-label="Topic">
@@ -145,7 +145,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
                   <div><dt>Who was studied</dt><dd>{e.who}</dd></div>
                   <div><dt>What it found</dt><dd>{e.found}</dd></div>
                   <div><dt>Use it for</dt><dd>{e.use}</dd></div>
-                  <div><dt>The catch</dt><dd>{e.catch}</dd></div>
+                  <div><dt>But be aware</dt><dd>{e.catch}</dd></div>
                 </dl>
                 <a class="btn btn-ghost" href={e.href} target="_blank" rel="noopener">
                   {e.linkLabel}
@@ -164,7 +164,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
       <h2 id="how-h">How these were chosen</h2>
       <ul>
         <li><b>Free to read.</b> Every link goes to the full text. Abstract-only and paywalled sources are left out.</li>
-        <li><b>A count and a catch.</b> Every source says how many people were studied, and has a limit we state.</li>
+        <li><b>A count and a limit.</b> Every source says how many people were studied, and has a limit we state.</li>
         <li><b>Who ran it.</b> Government reports, universities and peer-reviewed papers come first. A survey run by a company is labelled as one.</li>
         <li><b>Nothing convenient.</b> Claims the evidence doesn’t settle are left out, and a study that found nothing stays in.</li>
         <li><b>Only the evidence.</b> We never link to posts arguing that people are faking.</li>
@@ -351,7 +351,7 @@ const maxYears = Math.max(...waits.map((w) => w.years));
   chips.forEach((c) => c.addEventListener("click", () => setTopic(c.dataset.topic ?? "all")));
   if (filter) filter.hidden = false;
 
-  // "The study, and its catch" links, and /research#pots from elsewhere.
+  // "The study, and what to be aware of" links, and /research#pots from elsewhere.
   function openFromHash() {
     const row = location.hash ? document.getElementById(location.hash.slice(1)) : null;
     if (!(row instanceof HTMLDetailsElement)) return;
