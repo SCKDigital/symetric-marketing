@@ -8,6 +8,8 @@ A patient of yours may have sent you this page, or handed you a symetric report 
 
 Where clinical evidence is cited, it has been drawn from the populations who actually use this app: ADHD, autism, mood disorders, POTS, ME/CFS, long COVID and hypermobility spectrum disorders.
 
+**What it is not:** symetric is not a medical device. It is a personal record-keeping tool that does not diagnose, advise or treat, and it does not monitor patients or alert anyone.
+
 **The one sentence version:** symetric runs no machine learning and no population level medical models. Everything it detects is a personal baseline comparison, computed with standard statistical methods, over data the patient logged about themselves. Nothing is inferred from other people's data, and nothing constitutes a diagnosis.
 
 ---

@@ -516,12 +516,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72px; font-size: 14px; color: var(--mute); }
-.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foot { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+.foot-about, .foot-country { grid-column: 1 / -1; }
+.foot .foot-inline { display: inline; color: var(--link); text-decoration: underline; margin: 0; }
+.foot-country { border-top: 1px solid var(--rule); padding-top: 20px; font-size: 13px; }
 .foot b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 10px; }
 .foot a { display: block; color: var(--mute); text-decoration: none; margin-bottom: 6px; }
 .foot a:hover { color: var(--ink); }
 .foot .brand { margin-bottom: 14px; }
-.foot p { max-width: 34em; }
+.foot p { max-width: 46em; }
 @media (max-width: 900px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- inner pages ---------- */
@@ -563,6 +566,12 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .prose th { font-weight: 600; color: var(--ink); }
 .prose code { font-size: .9em; background: var(--card); border-radius: var(--r-hairline); padding: 1px 6px; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 36px 0; }
+/* helplines on Urgent help: each number is a full-width tap target */
+.prose ul.help-lines { list-style: none; padding-left: 0; }
+.prose ul.help-lines li { padding: 14px 0; border-bottom: 1px solid var(--rule); margin-top: 0; }
+.prose ul.help-lines a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 19px; text-decoration: none; margin-bottom: 4px; min-height: 44px; align-items: center; }
+.prose ul.help-lines a b { color: var(--ink); }
+.prose ul.help-lines a span { font-weight: 700; font-variant-numeric: tabular-nums; text-decoration: underline; }
 .prose p.in-short { font-weight: 600; color: var(--ink); font-size: 1.04em; margin: 10px 0 4px; }
 
 /* checklist cards, used on the homepage, What it tracks and Your data */

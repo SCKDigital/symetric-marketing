@@ -58,6 +58,14 @@ Plenty of apps say "your data never leaves your phone" when that isn't quite tru
 
 A small number of named people can open entries, and only to answer a support request you've made, fix a fault, or keep the service secure. Every one of those accesses is logged. That's the honest answer most apps leave out.
 
+## If someone asks for your data
+
+Your entries are held in Sydney, under Australian law. We don’t hand them to anyone because they ask: not an employer, an insurer, a family member, or a company.
+
+The one exception is the law itself. If an Australian court order or warrant required it, we would have to comply. We would hand over only what the order names, and tell you unless the law forbade it.
+
+Two things limit what could ever be handed over. If you track your cycle, the only thing stored is the date of each Day 1: no predictions and no guesses about phase. And what you delete is removed from the database straight away, and from encrypted backups within 7 days. After that it isn’t there to be asked for.
+
 ## Taking it with you, or leaving
 
 <div class="plain">

@@ -236,6 +236,8 @@ faq:
   items:
     - q: Do I need a diagnosis?
       a: No. symetric records what you report and shows what it finds. It never suggests a diagnosis.
+    - q: Is it a medical device?
+      a: 'No. It’s a personal record-keeping tool. It doesn’t diagnose, advise or treat, and it isn’t a substitute for care from a clinician. If you need help now, see [urgent help](/urgent-help).'
     - q: What’s setting up like?
       a: 'Short. After your date of birth and consent, you pick what to track and when to check in. The rest comes one card at a time on the Today screen. Body and cycle tracking each have an “I don’t want to track this” option, and you can change any of it later in Settings.'
     - q: What happens if I miss check-ins?
@@ -244,6 +246,8 @@ faq:
       a: 'An executive summary, every domain against your own baseline, sleep, body if you track it, what moves with what, and how complete the record is.'
     - q: Is it available outside Australia?
       a: Not yet. Join the waitlist at the bottom of the page and you will hear when that changes.
+    - q: Where are the rest of the answers?
+      a: 'On the [help page](/help): phones, offline use, changing phones, refunds and your data.'
 founder:
   heading: 'One person, with the same problem.'
   text: '“I knew there was more going on with me than just anxiety, but my symptoms felt too vague to describe in a fifteen-minute appointment. So in February 2026 I built the app I needed, and I’ve used it every day since.” There’s no company or funding behind it.'

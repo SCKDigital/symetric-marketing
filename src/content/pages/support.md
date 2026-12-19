@@ -4,7 +4,11 @@ description: 'Get help with symetric, or get in touch.'
 label: Help & contact
 ---
 
+Most questions are answered on the [help page](/help). If you need help right now, see [urgent help](/urgent-help).
+
 ## Get in touch
+
+Use the form, or email [support@symetric.app](mailto:support@symetric.app).
 
 <!-- Posts to the app backend's site-forms function (symetric-native repo, supabase/functions/site-forms), which
      stores the message, emails it to support@symetric.app and redirects to
