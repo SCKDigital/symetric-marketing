@@ -21,10 +21,10 @@ tryIt:
   minNote: At least two, as in the app.
   untracked: Not tracked in the sample, so the report has no line here.
   untrackedYou: 'Your entry would be its first day.'
-  bodyNote: 'In the app this is its own check-in, once a day in the evening.'
+  bodyNote: 'In the app this is its own check-in in the evening, with an optional short one in the morning.'
   bodyStepLabel: Evening body check-in
   mapHint: Where does it hurt or feel unstable?
-  diffuseLabel: 'Diffuse: can’t pin it anywhere'
+  diffuseLabel: 'All over: can’t pin it anywhere'
   tagsLabel: What did it feel like? (optional)
   frontLabel: Front
   backLabel: Back
@@ -63,7 +63,7 @@ evidence:
   note: 'Sample data. A pattern is something to talk through with your clinician, not a diagnosis.'
 demo:
   heading: The whole app, in your browser.
-  text: 'The real app, running on 90 days of sample check-ins: Today, Insights and Prepare.'
+  text: 'The real app, running on 90 days of sample check-ins: Today, History, Insights and Prepare.'
   buttonLabel: Start the demo
   note: 'A real check-in in the app, on sample data. The live demo is about 3 MB, and nothing you type in it leaves the page.'
 ribbons:
@@ -93,7 +93,7 @@ prepare:
   text: 'If you only get fifteen minutes every few weeks, they have to go on the right things. **The Prepare tab gets you ready for the next one**: the date, what you want to ask, and a report that covers the time since you were last seen.'
   steps:
     - title: 'Before: questions, as they come up'
-      text: 'Write a question down the day you think of it, not in the waiting room. Mark one as the priority and put the rest in order. Today reminds you when the appointment is a week away.'
+      text: 'Write a question down the day you think of it, not in the waiting room. Mark what matters most and put the rest in order. Today reminds you when the appointment is a week away.'
     - title: 'The report for this visit'
       text: 'Start it from your last appointment, from a dose change, or any date you choose. In the full version, leave out body check-ins or cycle dates if they’re not for this appointment. Make it again whenever you need to.'
     - title: 'After: what got covered'
@@ -151,9 +151,9 @@ journey:
       get: 'A list that fits you. Nothing preset, no diagnosis needed.'
     - when: Week 1
       title: 'Twenty seconds, a few times a day'
-      text: 'One question at a time. On a rough day, answer just two and save, or skip one altogether.'
+      text: 'One question at a time. On a rough day, answer one and save, or let a check-in go altogether.'
       do: 'Answer one question at a time, twenty seconds a check-in.'
-      get: 'Every check-in on the record, even the two-question ones.'
+      get: 'Every check-in on the record, even the one-question ones.'
     - when: Week 3
       title: Your typical takes shape
       text: 'Each measure gets a typical level, worked out from your own check-ins. Later days are compared with you, never with anyone else.'
@@ -196,7 +196,7 @@ catch:
   priceText: 'No subscription, no ads, nothing locked. It’s {later} for new buyers; buy before then and you keep this price. [28-day refund](/guarantee) if it’s no use to you.'
   rows:
     - title: No streaks.
-      text: 'Miss a day and nothing breaks. On a hard day, one tap saves a check-in as nothing unusual.'
+      text: 'Miss a day and nothing breaks. On a hard day, turn on comfort mode and one tap saves “nothing unusual today”.'
     - title: Your entries stay yours.
       text: 'Never sold, no ads, no data partners, and no AI reads them. Export or delete them any time. [Where they go](/your-data)'
     - title: One person built it.

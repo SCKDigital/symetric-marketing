@@ -6,11 +6,11 @@ label: "AU$9.99 at launch, backed by a real guarantee"
 
 **The promise:** check in at least twice a day on any 28 of your first 60 days. The days don&rsquo;t have to be in a row, so a bad week or a flare doesn&rsquo;t cost you anything. If symetric hasn&rsquo;t been useful, you get a full refund. No questions asked.
 
-**Bad days count.** Turn on comfort mode and each check-in can be answered with one tap (&ldquo;Nothing unusual today&rdquo;). Those count towards the guarantee the same as any other check-in.
+**Bad days count.** Switch on comfort mode from Today, for two hours or the rest of the day, and each check-in can be answered with one tap (&ldquo;Nothing unusual today&rdquo;). Those count towards the guarantee the same as any other check-in.
 
 ## What &ldquo;no questions asked&rdquo; means
 
-You don&rsquo;t need to justify it, explain what didn&rsquo;t work, or convince anyone. If you&rsquo;ve genuinely checked in at least twice a day on 28 of your first 60 days and decide it&rsquo;s not for you, that&rsquo;s reason enough.
+You don&rsquo;t need to justify it, explain what didn&rsquo;t work, or convince anyone. If you&rsquo;ve genuinely checked in at least twice a day on 28 of your first 60 days and decide it&rsquo;s not for you, that&rsquo;s reason enough. We check this from your check-in record when you get in touch.
 
 ## How to claim it
 

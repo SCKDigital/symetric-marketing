@@ -1320,7 +1320,7 @@
    },
    {
     "key": "social_battery",
-    "label": "Social depletion",
+    "label": "Social battery",
     "area": "mind",
     "tracked": false,
     "baseline": null,
@@ -2276,9 +2276,9 @@
    },
    {
     "key": "social_battery",
-    "label": "Social depletion",
-    "low": "Fully recharged",
-    "high": "Completely depleted",
+    "label": "Social battery",
+    "low": "Completely flat",
+    "high": "Fully charged",
     "tracked": false
    },
    {

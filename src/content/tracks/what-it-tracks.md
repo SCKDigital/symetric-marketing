@@ -66,14 +66,14 @@ body:
       detail: Nausea, bloating, cramping.
     - name: Brain fog
       detail: Woolly thinking, losing the thread, reaching for words.
-    - name: End-of-day exhaustion
+    - name: End of day exhaustion
       detail: Right now, this evening, at the end of it.
       always: true
   eventsHeading: What you can log for the day
   events:
     - A joint went out
     - Nearly fainted, or did
-    - Migraine started
+    - Bad headache started
     - A crash began
     - A reaction
     - An injury or strain

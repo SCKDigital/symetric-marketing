@@ -14,7 +14,7 @@ This summary gives you the highlights. We recommend reading the whole policy, si
 * **Your consent:** We ask for it in separate steps, not one blanket tick box, and you can withdraw it at any time by deleting your account or adjusting Settings. [Read more](#2-your-consent)
 * **What we collect:** Your account details, the health data you choose to enter, and the patterns we generate from it. [Read more](#3-what-we-collect)
 * **What we don't collect:** No location, camera, photos, microphone or contacts. No connection to Apple Health, Google Fit or wearables. Your health information is never sent to an AI or LLM service, never sold, and never used for advertising. [Read more](#3-what-we-collect)
-* **How it's analysed:** Pattern detection runs **on your device**, your scores aren't sent anywhere to be analysed. [Read more](#7-how-your-information-is-analysed)
+* **How it's analysed:** Pattern detection runs **on your device**. The one exception: a weekly database job recalculates your baseline (your typical score) inside your own account. [Read more](#7-how-your-information-is-analysed)
 * **Who sees it:** Only the service providers that run the app (database, push notifications, email, usage analytics), never sold or shared for marketing. Usage analytics never include your health information, and you can turn them off in Settings. [Read more](#6-who-we-share-it-with-and-where-it-goes)
 * **Where it's stored:** Your health information is stored in Australia. [Read more](#6-who-we-share-it-with-and-where-it-goes)
 * **Your control:** You can view, edit, export or delete your data at any time from within the app. [Read more](#10-deleting-your-account-and-your-data)
@@ -54,18 +54,18 @@ You do not have to use symetric, and you do not have to enter any particular pie
 * Your date of birth, to confirm you're 18 or over
 * Your timezone
 * Your notification preferences, including any do-not-disturb hours you set
-* A record of the consents you give, including when you gave them, and the IP address and device or browser type (user agent) they were sent from, so we can show consent was given
+* A record of the consents you give, including when you gave them and, for the consents you give at sign-up, the IP address and device or browser type (user agent) they were sent from, so we can show consent was given
 
 ### Health information you enter
 
-* **Daily scores** across the mind areas you choose, from: mood, energy, anxiety, concentration, irritability, social depletion, sensory overwhelm, and motivation
+* **Daily scores** across the mind areas you choose, from: mood, energy, anxiety, concentration, irritability, social battery, sensory overwhelm, and motivation
 * **Baseline values** for each area, which start at a neutral placeholder and are then calculated from your own check-ins
 * **Check-in notes**: any free-text note you add to a check-in
 * **Check-in details**: when you completed each check-in, whether you logged it in one tap as "nothing unusual", whether you used the late-completion window, and whether you later edited an entry (the number of edits and when the latest one was made)
 * **Sleep**: a daily sleep rating and, if you choose to add it, hours slept
 * **Body tracking**, only if you turn it on: scores for the physical symptoms you choose (such as fatigue, pain, joint instability, dizziness, breathing, gut symptoms and brain fog), optional morning scores, where on your body pain or instability occurred, words you choose to describe pain or breathlessness, events you log (such as a joint going out, nearly fainting or palpitations), and any notes you add
 * **Cycle tracking**, only if you turn it on: the dates you log as Day 1 of your period
-* **Preferences** that shape how the app looks and behaves, such as comfort mode, your accent colour and whether app lock is on. If you set an app-lock PIN, we store a salted hash of it, never the PIN itself
+* **Preferences** that shape how the app looks and behaves, such as comfort mode, your theme and whether app lock is on. If you set an app-lock PIN, we store a salted hash of it, never the PIN itself
 * **Treatment and life context**: medication events you record (starting, stopping, increasing or decreasing a medication), therapy sessions, and significant life events. Each one has a short free-text label you write yourself, so if you type a medication name into it, that name is stored with the entry
 * **Appointment information**: appointment dates, the questions you prepare, which patterns you mark for discussion, and any notes you record after the appointment
 
@@ -143,7 +143,7 @@ We may also disclose your information where required by law, or where necessary 
 
 <p class="in-short">In short: Pattern detection happens on your device. Your scores aren't sent anywhere to be analysed by us or anyone else.</p>
 
-All pattern detection in symetric runs **on your device**. Your scores are not sent to a server to be analysed, and no third party performs analysis on your data.
+All pattern detection in symetric runs **on your device**. The only calculation on the server is a weekly database job that recalculates your baseline, the typical score each measure is compared with, inside your own account. No third party performs analysis on your data.
 
 Your entries are, however, stored in our database so they are available across sessions and so you don't lose them if you change devices. We want to be clear about the distinction: the analysis is local, the storage is not.
 

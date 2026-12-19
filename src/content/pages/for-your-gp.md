@@ -8,7 +8,7 @@ Your patient has brought a report from symetric, a symptom tracker. This page ex
 
 ## What it is
 
-Self-reported check-ins, several times a day, about twenty seconds each. The patient chose what to track: between two and eight mind measures (such as mood, anxiety or sensory overwhelm), sleep, and optionally body measures (such as dizziness, joint pain or fatigue) once each evening. Mind measures are scored 1 to 10.
+Self-reported check-ins, several times a day, about twenty seconds each. The patient chose what to track: between two and eight mind measures (such as mood, anxiety or sensory overwhelm), sleep, and optionally body measures (such as dizziness, joint pain or fatigue) once each evening, with an optional morning repeat. Mind measures are scored 1 to 10.
 
 Every measure is compared with the patient's own baseline: a rolling median of their recent scores, never a population norm. Nothing is compared with other people.
 
@@ -16,7 +16,7 @@ Every measure is compared with the patient's own baseline: a rolling median of t
 
 - **The clearest findings come first.** Each says what moved, over how many days, and with what count, for example "higher first thing than by evening on 58 of 59 days".
 - **Each finding carries a confidence word.** *Clear*: enough data to stand on. *Likely*: worth watching another few weeks. *Early*: limited coverage.
-- **A pattern that is real but under-logged is left out**, not shown with low confidence. So the report under-reports rather than over-reports, and an absence of findings is not an absence of symptoms.
+- **A pattern with too little data behind it is left out.** One just above the bar is marked *Early* and kept out of the summary. So the report under-reports rather than over-reports, and an absence of findings is not an absence of symptoms.
 - **Missed days stay missed.** Nothing is filled in. The report says how complete the record is, and how many entries were one-tap "nothing unusual" check-ins on hard days.
 
 ## What it doesn't claim

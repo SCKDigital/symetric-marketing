@@ -8,7 +8,7 @@ label: AI assisted implementation
 
 symetric started in February 2026 as the app I needed for my own symptoms, and it's now a native app for iOS and Android. It was built by one person with AI assisted implementation. I'm not a developer, so I'll be straight with you about what that means.
 
-It wasn't vibe coded in a couple of prompts over a long weekend. Prior to app store launch in November 2026 I iterated on the app for months. I have used the app myself Every. Single. Day. and I stand by it.
+It wasn't vibe coded in a couple of prompts over a long weekend. Before launch I iterated on the app for months. I have used the app myself Every. Single. Day. and I stand by it.
 
 ## Who did what
 
@@ -30,12 +30,12 @@ It wasn't vibe coded in a couple of prompts over a long weekend. Prior to app st
 <div class="arch-diagram">
   <div class="arch-node">
     <p class="arch-label">Your phone</p>
-    <p class="arch-detail">Check-ins, baselines, patterns, everything symetric works out about you is calculated here, on your device.</p>
+    <p class="arch-detail">Patterns, insights and your report: everything symetric works out about you is calculated here, on your device.</p>
   </div>
   <div class="arch-link" aria-hidden="true">&darr;</div>
   <div class="arch-node">
     <p class="arch-label">Your encrypted account</p>
-    <p class="arch-detail">Stores your entries, walled off from every other account. Never analyses them.</p>
+    <p class="arch-detail">Stores your entries, walled off from every other account. The one sum it does is a weekly median: your baseline.</p>
   </div>
   <div class="arch-excluded">
     <span class="tick no" aria-hidden="true">&#10005;</span>
@@ -58,7 +58,7 @@ A lot of people using symetric have one diagnosis, a couple of suspected ones, a
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>It tells you how sure it is.</b> Every pattern is graded Solid, Partial or Limited, so a stretch where you missed check-ins shows up as thin, rather than looking as certain as a good month.</span>
+    <span class="txt"><b>It tells you how sure it is.</b> Every pattern is marked Clear, Likely or Early, so a stretch where you missed check-ins shows up as thin, rather than looking as certain as a good month.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
@@ -66,7 +66,7 @@ A lot of people using symetric have one diagnosis, a couple of suspected ones, a
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>Edits are visible.</b> If you change an entry later, symetric records that it was edited and when, so a clinician reading your report can tell an original entry from a revised one.</span>
+    <span class="txt"><b>Edits are visible.</b> If you change an entry later, symetric records that it was edited and when, and that record is in your export.</span>
   </div>
 </div>
 
@@ -80,9 +80,9 @@ You sign in with a one-time link sent to your email, so there's no password to s
 
 <p><b>Storage and access.</b> Entries are stored in Supabase (Postgres) in Sydney. Access rules live in the database as Row Level Security rather than in the app, so every query is limited to the signed-in account. Sign-in is passwordless through Supabase Auth, so there is no hand-rolled credential or session handling. Real-time sync is switched off in the client, which keeps open connections and attack surface down.</p>
 
-<p><b>No server-side analysis.</b> Pattern detection and baseline recalculation run in the app. The small server functions that exist schedule check-ins, send reminders, record consent and delete accounts, and none of them read your scores. No health data is sent to any model provider.</p>
+<p><b>Almost no server-side analysis.</b> Pattern detection runs in the app. The one exception is a weekly database job that recalculates each baseline as the median of your own recent scores. The small server functions that exist schedule check-ins, send reminders, record consent, handle the website's forms and delete accounts, and none of them read your scores. No health data is sent to any model provider.</p>
 
-<p><b>Reminders.</b> Push notifications go through Expo's push service to Apple and Google, honour your do-not-disturb hours, and delivery receipts are checked rather than just the send, so a device that has quietly stopped receiving reminders gets noticed.</p>
+<p><b>Reminders.</b> Push notifications go through Expo's push service to Apple and Google, honour your do-not-disturb hours, and obvious failures, like a phone that's no longer registered, are caught and cleaned up. Settings has a test that checks your phone end to end.</p>
 
 <p><b>Data integrity.</b> Check-ins carry an edit count and an edited-at time. Baselines are a rolling median over the last 30 days, recalculated weekly, because a median resists a single outlier far better than a mean. Correlations need 14 overlapping check-ins. Check-in windows are timezone aware, with a 30-minute window to answer and a 90-minute rescue window for a late one, and there's one sleep log per date.</p>
 

@@ -16,7 +16,7 @@ When you make a report you choose how much goes in it.
 
 **Comprehensive** sets out everything: every pattern, every event, sleep, symptom descriptions, cycle Day 1, data quality and the method. The sample runs to 18 pages. The rest of this page describes it.
 
-You also choose what goes in. The report can start from your last appointment, from an event such as a dose change, or from any date you pick. In the comprehensive version, mind check-ins, body check-ins, the full body detail and cycle dates can each be left out if they're not for this appointment. Make it again whenever you need to, under whatever name you want your clinician to use.
+You also choose what goes in. The report can start from your last appointment, from your most recent logged event, such as a dose change, or from any date you pick. In the comprehensive version, mind check-ins, body check-ins, the full body detail and cycle dates can each be left out if they're not for this appointment. Make it again whenever you need to, under whatever name you want your clinician to use.
 
 **On your phone.** The PDF is made for paper: A4, black on white, readable in greyscale. The app also shows the same report on your phone, laid out for a small screen in the colours you've chosen for the app. It opens with how much of the period you logged, then the patterns with the most behind them, what you want to discuss, and what changed. Use it to read the report through before an appointment, or hold it up in the room. The PDF is one tap away from there when you want to print or send it.
 
@@ -87,7 +87,7 @@ The report is A4 portrait, so it prints on ordinary paper, and its length depend
 
 **Sleep.** Sleep quality and hours slept across the period, and what tends to follow a poor night.
 
-**Body overview and charts.** Only if you track body. Notable events (a joint giving way, a migraine, a crash), where pain or instability showed up most, how things moved around a medication or therapy change, and the same chart treatment for each body domain.
+**Body overview and charts.** Only if you track body. Notable events (a joint giving way, a bad headache starting, a crash), where pain or instability showed up most, how things moved around a medication or therapy change, and the same chart treatment for each body domain.
 
 **Symptom descriptions.** If you described what pain or breathlessness felt like, aching, burning, shooting, those words get a section of their own, because a score says how bad and only the words say what kind.
 

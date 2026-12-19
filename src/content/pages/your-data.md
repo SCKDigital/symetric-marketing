@@ -13,7 +13,7 @@ Plenty of apps say "your data never leaves your phone" when that isn't quite tru
 <div class="plain">
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>In your own encrypted account, in Australia.</b> Your entries are stored in a database in Sydney, walled off so no other user can reach them, and nobody who isn't signed in as you. That's also how your record survives a lost phone.</span>
+    <span class="txt"><b>In your own encrypted account, in Australia.</b> Your entries are stored in a database in Sydney, walled off so no other user can reach them. The only exception is the small number of named people described below. That's also how your record survives a lost phone.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
@@ -63,11 +63,11 @@ A small number of named people can open entries, and only to answer a support re
 <div class="plain">
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>Export everything.</b> One JSON file or a set of CSV files, from Settings, any time.</span>
+    <span class="txt"><b>Export your record.</b> One JSON file, or CSV files for check-ins, sleep, patterns, events and body entries, from Settings, any time.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>Delete a period.</b> Remove any stretch of dates you don't want on the record.</span>
+    <span class="txt"><b>Delete a period.</b> Removes every check-in, body check-in, body event and sleep log between two dates. Events such as dose changes and cycle dates are deleted one at a time.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
