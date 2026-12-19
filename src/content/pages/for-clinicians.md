@@ -16,7 +16,7 @@ Where clinical evidence is cited, it has been drawn from the populations who act
 
 Everything logged is self reported, on a schedule the patient sets rather than one the app imposes.
 
-**Mind domains.** Up to eight (mood, energy, anxiety, concentration, irritability, social depletion, sensory overwhelm, motivation). Patients select between two and eight to track. Logged several times a day, at roughly 20 to 30 seconds per check in.
+**Mind domains.** Up to eight (mood, energy, anxiety, concentration, irritability, social depletion, sensory overwhelm, motivation). Patients select between two and eight to track. Logged several times a day, at about 20 seconds per check in.
 
 **Sleep.** Logged once daily regardless of which mind domains are selected: a subjective sleep quality rating plus an optional hours slept figure.
 

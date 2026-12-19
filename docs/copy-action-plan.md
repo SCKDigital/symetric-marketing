@@ -43,7 +43,7 @@ Both are conversion blockers rather than correctness problems, and both need som
 
 **5. Three placeholder screenshots on the homepage.** Grey boxes reading "Real screenshot". For someone deciding whether to use an app every day on her phone, seeing the interface is close to decisive. The three intended shots are already specified in the code (Insights with a flagged pattern, the Today check-in screen, Prepare with drafted questions) with captions written. It only needs the actual images.
 
-The Today screen matters most of the three. The whole pitch is that the daily cost is thirty seconds, and a screenshot proves that faster than any sentence.
+The Today screen matters most of the three. The whole pitch is that the daily cost is twenty seconds, and a screenshot proves that faster than any sentence.
 
 **6. No social proof of any kind.** No testimonials, no quotes, nothing from anyone but you. Aisha checks reviews before she buys anything.
 

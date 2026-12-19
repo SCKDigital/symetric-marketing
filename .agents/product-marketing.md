@@ -4,7 +4,7 @@
 **Last updated:** 2026-08-21
 
 ## Product Overview
-**One-liner:** symetric is a quiet symptom-tracking app that turns thirty-second check-ins into a report you can hand your clinician.
+**One-liner:** symetric is a quiet symptom-tracking app that turns twenty-second check-ins into a report you can hand your clinician.
 
 **What it does:** A few times a day, symetric asks how you're doing across the domains you've chosen. Six weeks in, it starts surfacing patterns in your own data. Before an appointment, it generates a landscape PDF report whose length depends on what you track: executive summary, a domain summary against your own baseline, mind overview and charts, sleep, body overview and charts (if tracked), context and connections, and data quality and methodology.
 
@@ -40,7 +40,7 @@
 
 This is the part that changed since the site was first built and needs to be represented clearly, without overclaiming.
 
-**Mind (core, always on).** 8 domains: mood, energy, anxiety, concentration, irritability, social depletion, sensory overwhelm, motivation. User picks 2-8. Check-ins several times a day, thirty seconds each, inside a window the user sets (three a day default).
+**Mind (core, always on).** 8 domains: mood, energy, anxiety, concentration, irritability, social depletion, sensory overwhelm, motivation. User picks 2-8. Check-ins several times a day, twenty seconds each, inside a window the user sets (three a day default).
 
 **Sleep (core, always on).** Distinct from the 8 mind domains, not one of the selectable ones, present regardless of which mind domains are chosen. Once a day, not several times: "How did you sleep last night?" (a rating) plus "Hours slept" (a secondary, optional number). Can be skipped for the day, same no-punishment ethos as everything else. Verified directly against the app codebase (`src/components/sleep/SleepPrompt.tsx`, `src/content/copy.ts`), not just taken at face value.
 
