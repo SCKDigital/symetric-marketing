@@ -8,6 +8,7 @@ import ExportAndDelete from "../components/ExportAndDelete.astro";
 import HeroCheckIn from "../components/HeroCheckIn.astro";
 import TakeTurns from "../components/TakeTurns.astro";
 import RecordJourney from "../components/RecordJourney.astro";
+import WhatsTheCatch from "../components/WhatsTheCatch.astro";
 
 // The words are in src/content/home/home.md (edited in Tina). Layout and icons
 // stay here, so an edit can't break the design.
@@ -86,6 +87,14 @@ const founderRest = founderMatch?.[2]?.trim() || null;
          is day 1. Replaced the ribbons story (RibbonsStory) and the four
          first-weeks cards on 2026-12-19; the ribbons' words stay in home.md. -->
     <RecordJourney {...c.journey} insights={c.insights} />
+
+    <!-- ============ WHAT'S THE CATCH, then the install ============ -->
+    <!-- Money, effort and data in one card, straight after the journey, with
+         the install (or "Coming soon" and the waitlist) under it. It holds
+         #get, so "Price" in the menu and "Get the app" land here. Replaced the
+         separate Price section on 2026-12-19; price.text and price.included
+         are still in home.md. -->
+    <WhatsTheCatch {...c.catch} price={c.price} />
 
     <!-- The at-a-glance facts grid was cut on 2026-12-02: every line repeated
          the hero bullets, the data cards or the price card. "No AI reads your
@@ -180,32 +189,6 @@ const founderRest = founderMatch?.[2]?.trim() || null;
       <!-- Shown, not claimed: her export and a deleted week, in place. -->
       <ExportAndDelete exportHeading={c.data.exportHeading} exportText={c.data.exportText} deleteHeading={c.data.deleteHeading} deleteText={c.data.deleteText} />
       <p style="margin-top:22px;font-weight:600"><a href="/your-data">{c.data.linkText}</a></p>
-    </section>
-
-    <!-- ============ PRICE ============ -->
-    <section class="sec" id="get" aria-labelledby="price-h">
-      <div class="grid-2" style="gap:56px;align-items:center">
-        <div>
-          <h2 id="price-h" style="margin-top:0">{c.price.heading}</h2>
-          <p class="muted" style="margin-top:14px;font-size:18px" set:html={inline(c.price.text)} />
-        </div>
-        <div class="card price" style="padding:40px;border-radius:var(--r-card)">
-          {c.price.offer && <p class="offer">{c.price.offer}</p>}
-          <p class="amt">{c.price.amount}</p>
-          <p class="muted" style="margin-top:6px">{c.price.terms}</p>
-          {c.price.later && <p class="later">{c.price.later}</p>}
-          <ul>
-            {c.price.included.map((item) => (
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{item}</li>
-            ))}
-          </ul>
-          <!-- TODO: real App Store and Google Play listing URLs not available yet -->
-          <div class="store">
-            <a class="storebtn" href="#"><small>Download on the</small><span>App Store</span></a>
-            <a class="storebtn" href="#"><small>Get it on</small><span>Google Play</span></a>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ============ FAQ ============ -->

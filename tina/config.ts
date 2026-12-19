@@ -254,6 +254,16 @@ export default defineConfig({
             str("reportAll", "Report note, none on their list"),
             str("noData", "Lane note: no sample data"),
             str("fromSample", "Lane note: added from the sample"),
+            str("reportGp", "Day 90: the line about your GP", {}, MARKS),
+            str("reportFull", "Day 90: link to the full sample report"),
+          ]),
+          group("catch", "What's the catch (price, effort, data, then install)", [
+            str("heading", "Heading"),
+            str("priceText", "Price line", { component: "textarea" }, `${MARKS} {later} is replaced by the later price from the Price block.`),
+            cards("rows", "The other rows", "Effort, data, who built it."),
+            str("soonHeading", "Before the app is in the stores: heading"),
+            str("soonText", "Before the app is in the stores: text"),
+            str("soonButton", "Before the app is in the stores: button"),
           ]),
           group("data", "Your data", [
             str("heading", "Heading"),

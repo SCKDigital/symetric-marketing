@@ -1,13 +1,15 @@
 ---
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 // Ordered by what Aisha asks before she'd install anything: what her
-// clinician gets, what it asks of her, whether it punishes a bad week, where
-// her data goes, and what it costs. For clinicians lives in the footer; it's
-// a page she forwards, not one she reads.
+// clinician gets, whether they'll take it seriously, what it asks of her,
+// where her data goes, and what it costs. For your GP (one page) replaced The
+// first six weeks on 2026-12-19: the homepage journey now tells the first
+// weeks, and "will my GP take it seriously?" had no answer in the menu. The
+// full method, For clinicians, stays in the footer.
 const links = [
   { href: "/report", label: "Sample report" },
+  { href: "/for-your-gp", label: "For your GP" },
   { href: "/what-it-tracks", label: "What it tracks" },
-  { href: "/first-six-weeks", label: "The first six weeks" },
   { href: "/your-data", label: "Your data" },
   { href: "/#get", label: "Price" },
 ];

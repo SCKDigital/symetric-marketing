@@ -36,6 +36,8 @@ interface Props {
   reportAll: string;
   noData: string;
   fromSample: string;
+  reportGp: string;
+  reportFull: string;
   insights: { label: string; text: string; evidence?: string }[];
 }
 const p = Astro.props;
@@ -108,13 +110,15 @@ const json = JSON.stringify({
           </ul>
           <div class="jr-plot" data-jr-plot set:html={buildChart(defaultRows, { days: DAYS, firstDate: sp.dates[0] })} />
         </div>
-        <div class="jr-axis" aria-hidden="true"><span>Day 1</span><span>Day 30</span><span>Day 60</span><span>Day 90</span></div>
+        <div class="jr-axis" aria-hidden="true"><span data-jr-axis>Day 1</span><span data-jr-axis>Day 30</span><span data-jr-axis>Day 60</span><span data-jr-axis>Day 90</span></div>
         <figcaption id="jr-cap" class="fine" data-jr-cap>{fill(c.noScript)}</figcaption>
 
         <div class="jr-report" data-jr-report hidden>
           <div class="jr-head"><b>{p.reportTitle}</b><span class="jr-tag">Sample data</span></div>
           <ol data-jr-findings></ol>
           <p class="fine" data-jr-report-note></p>
+          <p class="jr-gp" set:html={inline(p.reportGp)} />
+          <a class="btn btn-ghost jr-full" href="#report">{p.reportFull}</a>
           <p class="jr-ccn">Correlation is not causation.</p>
         </div>
       </figure>
@@ -125,7 +129,7 @@ const json = JSON.stringify({
 <script type="application/json" id="jr-data" set:html={json} />
 
 <script>
-  import { buildChart, colourOf, type JourneyRow } from "../lib/journey-chart";
+  import { buildChart, colourOf, DAY, type JourneyRow } from "../lib/journey-chart";
 
   const root = document.querySelector<HTMLElement>("[data-journey]");
   const raw = document.getElementById("jr-data")?.textContent;
@@ -150,6 +154,17 @@ const json = JSON.stringify({
 
     // Where each step has drawn to, in days.
     const CUT = [1, 7, 21, 42, data.days, data.days];
+    const ZOOM = 14;
+    const axis = [...root.querySelectorAll<HTMLElement>("[data-jr-axis]")];
+    const AXIS = axis.map((a) => a.textContent ?? "");
+    const AXIS_ZOOM = ["Day 1", "Day 5", "Day 10", "Day 14"];
+    // Day 1 is one day of 90, a sliver; so day 1 shows the first two weeks,
+    // and the visitor's own check-in is a column you can see.
+    function applyZoom() {
+      const svg = plot.querySelector<SVGSVGElement>("svg");
+      if (svg) svg.setAttribute("viewBox", `0 0 ${(step === 0 ? ZOOM : data.days) * DAY} ${svg.viewBox.baseVal.height}`);
+      axis.forEach((a, k) => { a.textContent = (step === 0 ? AXIS_ZOOM : AXIS)[k]; });
+    }
 
     // ---- The visitor's picks and check-in, read from the hero (read-only) ----
     const hero = document.querySelector<HTMLElement>("[data-try]");
@@ -206,6 +221,7 @@ const json = JSON.stringify({
         labels.append(li);
       }
       plot.innerHTML = buildChart(rows, { days: data.days, firstDate: data.firstDate, entry });
+      applyZoom();
       setClip(true);
     };
 
@@ -253,7 +269,8 @@ const json = JSON.stringify({
       queued = false;
       const line = narrow.matches ? wrap.getBoundingClientRect().bottom + 48 : innerHeight * 0.5;
       let cur = 0;
-      steps.forEach((s, k) => { if (s.getBoundingClientRect().top < line) cur = k; });
+      // Steps hidden on phones (display: none) have no box: skip them.
+      steps.forEach((s, k) => { if (s.getClientRects().length && s.getBoundingClientRect().top < line) cur = k; });
       if (cur !== step) setStep(cur);
     };
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(pick); } };
@@ -263,6 +280,7 @@ const json = JSON.stringify({
       root!.dataset.step = String(i);
       steps.forEach((s, k) => s.classList.toggle("is-on", k === i));
       draw();
+      applyZoom();
       setClip();
       when.textContent = data.when[i];
       cap.textContent = caption();
@@ -351,6 +369,8 @@ const json = JSON.stringify({
   .jr-report :global(li p b) { color: var(--ink); font-weight: 800; }
   .jr-report :global(li span) { font-size: 13px; color: var(--ink-2); }
   .jr-report :global(li span b) { color: var(--ink); }
+  .jr-gp { font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .jr-full { align-self: flex-start; }
   .jr-ccn { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 12px; }
 
   /* Phones: the chart stays pinned at the top while the steps scroll under it. */
@@ -366,6 +386,9 @@ const json = JSON.stringify({
     .jr-axis { margin-left: 140px; font-size: 12px; }
     .jr.is-live .jr-step, .jr.is-live .jr-step:first-child { min-height: 60vh; justify-content: flex-start; }
     .jr.is-live .jr-steps { padding-bottom: 30vh; }
+    /* Three steps on a phone: day 1, week 6, day 90. Week 1, week 3 and the
+       gaps are said in week 6's and day 90's pictures anyway. */
+    .jr.is-live .jr-step[data-step-i="1"], .jr.is-live .jr-step[data-step-i="2"], .jr.is-live .jr-step[data-step-i="4"] { display: none; }
     .jr-report :global(li p) { font-size: 15px; }
   }
 

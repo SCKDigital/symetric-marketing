@@ -150,10 +150,10 @@ journey:
       who: You
       aside: 'about two minutes, once.'
     - when: Week 1
-      title: 'Thirty seconds, a few times a day'
+      title: 'Twenty seconds, a few times a day'
       text: 'One question at a time. On a rough day, answer just two and save, or skip one altogether.'
       who: You
-      aside: about 30 seconds a check-in.
+      aside: about twenty seconds a check-in.
     - when: Week 3
       title: Your typical takes shape
       text: 'Each measure gets a typical level, worked out from your own check-ins. Later days are compared with you, never with anyone else.'
@@ -189,6 +189,21 @@ journey:
   reportAll: 'None of the sample’s findings are on your list, so here are all three. Your own report shows yours.'
   noData: no sample data
   fromSample: from the sample
+  reportGp: 'Will your GP read it? Page 1 takes about two minutes, and here’s [a one-page note for them](/for-your-gp).'
+  reportFull: Read the full sample report
+catch:
+  heading: What’s the catch? There isn’t much.
+  priceText: 'No subscription, no ads, nothing locked. It’s {later} for new buyers; buy before then and you keep this price. [28-day refund](/guarantee) if it’s no use to you.'
+  rows:
+    - title: No streaks.
+      text: 'Miss a day and nothing breaks. On a hard day, one tap saves a check-in as nothing unusual.'
+    - title: Your entries stay yours.
+      text: 'Never sold, no ads, no data partners, and no AI reads them. Export or delete them any time. [Where they go](/your-data)'
+    - title: One person built it.
+      text: 'For the same problem, and uses it every day. [The full story](/about)'
+  soonHeading: Coming soon to the App Store and Google Play.
+  soonText: 'Leave your email and you’ll hear once, the day it’s out. Nothing else.'
+  soonButton: Tell me when
 data:
   heading: Where your entries go.
   cards:

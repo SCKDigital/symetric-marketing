@@ -129,6 +129,18 @@ const home = defineCollection({
       reportAll: z.string(),
       noData: z.string(),
       fromSample: z.string(),
+      reportGp: z.string(),
+      reportFull: z.string(),
+    }),
+    // "What's the catch?", straight after the journey, with the install.
+    // The price line takes {later} from the price block.
+    catch: z.object({
+      heading: z.string(),
+      priceText: z.string(),
+      rows: z.array(titled),
+      soonHeading: z.string(),
+      soonText: z.string(),
+      soonButton: z.string(),
     }),
     data: z.object({
       heading: z.string(),
