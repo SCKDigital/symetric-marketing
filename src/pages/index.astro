@@ -7,10 +7,13 @@ import OneTap from "../components/OneTap.astro";
 import RecordJourney from "../components/RecordJourney.astro";
 import ShowMe from "../components/ShowMe.astro";
 import WontTell from "../components/WontTell.astro";
+import NotJustYou from "../components/NotJustYou.astro";
 
 // Six sections since 2026-12-19, each showing one thing Aisha needs to know,
 // in the order she asks it:
 //   1. the record between appointments (is this for someone like me, and what is it)
+//      then "It's not just you": three findings from /research and a link to it
+//      (added 2026-12-19, same question: am I the only one?)
 //   2. track only what you experience (what does it ask of me)
 //   3. from your phone to your doctor's desk (how it becomes something to hand over)
 //   4. when someone says "show me" (what a finding looks like)
@@ -51,6 +54,9 @@ const founderRest = founderMatch?.[2]?.trim() || null;
       </div>
       <RecordBetween {...c.record} />
     </section>
+
+    <!-- ============ IT'S NOT JUST YOU (links to /research) ============ -->
+    <NotJustYou />
 
     <!-- ============ 2. TRACK ONLY WHAT YOU EXPERIENCE ============ -->
     <OneTap {...c.oneTap} />

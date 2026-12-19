@@ -1,0 +1,59 @@
+---
+// "It's not just you": three findings from /research and a way in. Sits
+// after the hero, where the question is "is this for someone like me?".
+//
+// The figures are read from src/lib/research-story.ts, the same data
+// /research draws, so the two pages can't disagree. The words are here,
+// not in home.md, because Tina's home schema doesn't carry this block.
+//
+// Figures are ink, never a data colour: colour on this page means one of
+// the app's measurements, and these are other people's studies.
+import { heard, waits } from "../lib/research-story";
+
+const find = (lineId: string, entry: string) => {
+  const f = heard.find((h) => h.id === lineId)?.findings.find((x) => x.entry === entry);
+  if (!f) throw new Error(`NotJustYou: no finding for ${lineId}/${entry} in research-story.ts`);
+  return f;
+};
+const wait = waits.find((w) => w.entry === "endosurvey");
+if (!wait) throw new Error("NotJustYou: no endosurvey wait in research-story.ts");
+
+const tiles = [
+  { figure: find("anxiety", "pots").figure, text: find("anxiety", "pots").text, basis: find("anxiety", "pots").basis },
+  { figure: find("young", "tai").figure, text: find("young", "tai").text, basis: find("young", "tai").basis },
+  {
+    figure: `${wait.years} years`,
+    text: "from first symptoms to an endometriosis diagnosis, on average, as people remember it.",
+    basis: "506 people with endometriosis. Journal of Psychosomatic Research, 2025.",
+  },
+];
+---
+<section class="sec njy" aria-labelledby="njy-h">
+  <div class="njy-head">
+    <h2 id="njy-h">It’s not just you.</h2>
+    <p class="muted">Told it’s anxiety, that you’re too young, that it can’t be that bad? It happens often enough that researchers have counted it.</p>
+  </div>
+  <div class="njy-tiles">
+    {tiles.map((t) => (
+      <div class="njy-tile">
+        <p class="njy-figure">{t.figure}</p>
+        <p class="njy-text">{t.text}</p>
+        <p class="njy-basis">{t.basis}</p>
+      </div>
+    ))}
+  </div>
+  <a class="btn btn-ghost" href="/research">What the research says</a>
+</section>
+
+<style>
+  .njy { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+  .njy-head h2 { margin-top: 0; }
+  .njy-head p { margin-top: 14px; font-size: 18px; max-width: 34em; }
+  .njy-tiles { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .njy-tile { background: var(--band); border-radius: var(--r-card); padding: 26px; display: flex; flex-direction: column; gap: 10px; }
+  .njy-figure { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(40px, 4.6vw, 60px); line-height: .95; letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .njy-text { margin: 0; font-size: 17px; line-height: 1.4; color: var(--ink); }
+  .njy-basis { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 900px) { .njy-tiles { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .njy-tile { padding: 20px; } }
+</style>
