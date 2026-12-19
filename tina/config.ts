@@ -234,8 +234,8 @@ export default defineConfig({
                 str("when", "When"),
                 str("title", "Title"),
                 str("text", "Text", { component: "textarea" }),
-                str("who", "Who the aside is about (You, Your GP)"),
-                str("aside", "What it asks of them"),
+                str("do", "What you do"),
+                str("get", "What you get"),
               ],
             },
             group("captions", "Captions under the chart", [

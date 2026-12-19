@@ -25,7 +25,7 @@ import six from "../data/first-six-weeks.json";
 import { inline } from "../lib/inline";
 import { buildChart, colourOf, type JourneyRow } from "../lib/journey-chart";
 
-interface Step { when: string; title: string; text: string; who: string; aside: string }
+interface Step { when: string; title: string; text: string; do: string; get: string }
 interface Props {
   heading: string;
   lede: string;
@@ -92,7 +92,10 @@ const json = JSON.stringify({
           <span class="jr-when">{s.when}</span>
           <h3>{s.title}</h3>
           <p class="muted" set:html={inline(fill(s.text))} />
-          <span class="jr-aside">{s.who}: <b>{s.aside}</b></span>
+          <dl class="jr-deal">
+            <div><dt>What you do</dt><dd>{s.do}</dd></div>
+            <div><dt>What you get</dt><dd>{s.get}</dd></div>
+          </dl>
         </li>
       ))}
     </ol>
@@ -326,8 +329,14 @@ const json = JSON.stringify({
   .jr-when { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; color: var(--ink); }
   .jr-step h3 { font-size: 22px; }
   .jr-step p { font-size: 17px; line-height: 1.55; }
-  .jr-aside { background: var(--card); border-radius: 16px; padding: 8px 14px; font-size: 15px; color: var(--ink-2); }
-  .jr-aside b { color: var(--ink); }
+  /* What the step asks of you, and what it gives back: the effort in a
+     muted row, the payoff in ink, so the second reads as the point. */
+  .jr-deal { margin: 4px 0 0; align-self: stretch; background: var(--card); border-radius: var(--r-field, 16px); padding: 4px 16px; display: flex; flex-direction: column; }
+  .jr-deal > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 10px 0; align-items: baseline; }
+  .jr-deal > div + div { border-top: 1px solid var(--rule); }
+  .jr-deal dt { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .jr-deal dd { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+  .jr-deal > div + div dd { color: var(--ink); font-weight: 600; }
 
   .jr-stage-wrap { position: sticky; top: 24px; }
   .jr-stage { margin: 0; background: var(--band); border-radius: 30px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }

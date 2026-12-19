@@ -147,33 +147,33 @@ journey:
     - when: Day 1
       title: You pick what to track
       text: 'Whatever you picked in the check-in at the top is the list. Nothing is preset, and nothing on it needs a diagnosis.'
-      who: You
-      aside: 'about two minutes, once.'
+      do: 'Pick what to track. About two minutes, once.'
+      get: 'A list that fits you. Nothing preset, no diagnosis needed.'
     - when: Week 1
       title: 'Twenty seconds, a few times a day'
       text: 'One question at a time. On a rough day, answer just two and save, or skip one altogether.'
-      who: You
-      aside: about twenty seconds a check-in.
+      do: 'Answer one question at a time, twenty seconds a check-in.'
+      get: 'Every check-in on the record, even the two-question ones.'
     - when: Week 3
       title: Your typical takes shape
       text: 'Each measure gets a typical level, worked out from your own check-ins. Later days are compared with you, never with anyone else.'
-      who: You
-      aside: nothing extra.
+      do: Nothing extra.
+      get: 'Your typical level for each measure, from your own check-ins.'
     - when: Week 6
       title: A pattern shows up
       text: 'In the sample, sensory overwhelm ran higher on {dayName}s in {consistent} of {weeks} weeks: {standout} on average, against {comparison} on other days. The app says what moved and how often. It doesn’t guess why.'
-      who: You
-      aside: read one sentence.
+      do: Read one sentence.
+      get: 'Patterns, each with its count and how sure it is.'
     - when: Any day
       title: Missed days stay missed
       text: '{missed} of these {days} days have no check-in. Each one stays a gap. Nothing is filled in, and nothing asks you to catch up.'
-      who: You
-      aside: nothing to make up.
+      do: Nothing to make up.
+      get: 'An honest record: gaps stay gaps, never filled in.'
     - when: Day 90
       title: You hand your GP the report
       text: 'The clearest findings come first, each with how sure it is. Every page says correlation is not causation.'
-      who: Your GP
-      aside: reads page one to start.
+      do: Hand it over.
+      get: 'A page your GP can read in two minutes, with the full report behind it.'
   captions:
     day1Saved: Day 1 is your own check-in, outlined.
     day1Unsaved: Save a check-in at the top and it becomes day 1 here.
