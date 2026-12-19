@@ -1,0 +1,87 @@
+---
+// "What symetric won't tell you": six things it leaves out on purpose, and the
+// price beside them. Replaced "What's the catch?" and the Your data cards on
+// 2026-12-19: the honest limits are the trust case, so they sit with the money.
+//
+// The price lines come from the `price` block of home.md, so the launch price
+// is still stated in one place. It holds #get, so "Price" in the menu lands
+// here.
+//
+// Install: real store buttons for each listing URL in src/lib/stores.ts.
+// While there are none, "Coming soon" and the waitlist form.
+import { inline } from "../lib/inline";
+import { APP_STORE_URL, PLAY_STORE_URL, storesLive } from "../lib/stores";
+
+interface Props {
+  heading: string;
+  tiles: { title: string; text: string }[];
+  priceText: string;
+  soonHeading: string;
+  soonText: string;
+  soonButton: string;
+  price: { amount: string; offer?: string; later?: string; terms: string };
+}
+const p = Astro.props;
+const priceLine = inline(p.priceText.replace("{later}", p.price.later ?? ""));
+---
+<section class="sec wt" id="get" aria-labelledby="wt-h">
+  <h2 id="wt-h">{p.heading}</h2>
+  <div class="wt-grid">
+    <ul class="wt-tiles">
+      {p.tiles.map((t) => <li><h3>{t.title}</h3><p set:html={inline(t.text)} /></li>)}
+    </ul>
+
+    <div class="wt-price">
+      {p.price.offer && <p class="wt-offer">{p.price.offer}</p>}
+      <p class="wt-amt">{p.price.amount}</p>
+      <p class="wt-terms" set:html={priceLine} />
+      {storesLive ? (
+        <div class="store">
+          {APP_STORE_URL && <a class="storebtn" href={APP_STORE_URL}><small>Download on the</small><span>App Store</span></a>}
+          {PLAY_STORE_URL && <a class="storebtn" href={PLAY_STORE_URL}><small>Get it on</small><span>Google Play</span></a>}
+        </div>
+      ) : (
+        <div class="wt-soon">
+          <p class="wt-soon-h">{p.soonHeading}</p>
+          <!-- Posts to the app backend's site-forms function and lands on
+               /thanks/waitlist. Sending and offline states are BaseLayout's. -->
+          <form class="wt-form" method="post" action="https://ovfnewvetuimfqitswdk.supabase.co/functions/v1/site-forms">
+            <input type="hidden" name="form" value="waitlist" />
+            <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
+            <label for="wt-email" class="wt-label">{p.soonText}</label>
+            <input type="email" id="wt-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary">{p.soonButton}</button>
+          </form>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wt h2 { margin-top: 0; max-width: 14em; }
+  .wt-grid { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 24px; align-items: stretch; }
+  .wt-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .wt-tiles li { background: var(--band); border-radius: var(--r-tile, 22px); padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .wt-tiles h3 { font-size: 20px; line-height: 1.3; }
+  .wt-tiles p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+  .wt-price { background: var(--card); border-radius: var(--r-card, 30px); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .wt-offer { align-self: flex-start; padding: 6px 12px; border-radius: var(--r-pill, 9999px); font-size: 14px; font-weight: 600; color: var(--ink); background: var(--band); }
+  .wt-amt { font-family: var(--font-display); font-size: 56px; font-weight: 800; letter-spacing: -.035em; line-height: 1; color: var(--ink); }
+  .wt-terms { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .wt-price .store { margin-top: auto; }
+  .wt-soon { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .wt-soon-h { font-size: 17px; font-weight: 700; color: var(--ink); }
+  .wt-form { display: flex; flex-direction: column; gap: 10px; }
+  .wt-label { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  .wt-form input[type="email"] { min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: var(--r-field, 16px); border: 1px solid var(--dot); background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; }
+  .wt-form input[type="email"]::placeholder { color: var(--mute); }
+
+  @media (max-width: 900px) {
+    .wt-grid { grid-template-columns: minmax(0, 1fr); }
+    .wt-tiles { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .wt-tiles li { padding: 18px 20px; }
+    .wt-price { padding: 24px 20px; }
+  }
+</style>

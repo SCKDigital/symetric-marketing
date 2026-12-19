@@ -28,92 +28,44 @@ const home = defineCollection({
       reportLabel: z.string(),
       trust: z.array(z.string()),
     }),
-    // evidence names the block of src/data/evidence.json a finding opens to.
-    insights: z.array(z.object({ label: z.string(), text: z.string(), colour: domain, evidence: z.enum(["pain-anxiety", "dizziness", "sleep"]).optional() })),
-    evidence: z.object({ heading: z.string(), text: z.string(), numbersLabel: z.string(), note: z.string() }),
-    demo: z.object({ heading: z.string(), text: z.string(), buttonLabel: z.string(), note: z.string() }),
-    // The visitor's own check-in in the hero, landing on page 6 of the report.
-    tryIt: z.object({
+    // 1. The record between appointments: the words around the first picture.
+    record: z.object({
+      gpLabel: z.string(),
+      visit: z.string(),
+      followUp: z.string(),
+      nothing: z.string(),
+      keptLabel: z.string(),
+      caption: z.string(),
+      tag: z.string(),
+    }),
+    // 2. Track only what you experience: the list and the one-question check-in.
+    oneTap: z.object({
       heading: z.string(),
-      intro: z.string(),
-      pickerLabel: z.string(),
-      pickerHint: z.string(),
+      lede: z.string(),
+      listLabel: z.string(),
       mindLabel: z.string(),
       bodyLabel: z.string(),
       minNote: z.string(),
-      untracked: z.string(),
-      untrackedYou: z.string(),
       bodyNote: z.string(),
-      bodyStepLabel: z.string(),
-      mapHint: z.string(),
-      diffuseLabel: z.string(),
-      tagsLabel: z.string(),
-      frontLabel: z.string(),
-      backLabel: z.string(),
-      mapLabel: z.string(),
-      listLabel: z.string(),
-      leftLabel: z.string(),
-      rightLabel: z.string(),
-      selectedLabel: z.string(),
-      reportMapLabel: z.string(),
-      reportMapNote: z.string(),
-      moreLabel: z.string(),
-      lessLabel: z.string(),
-      saveLabel: z.string(),
+      skipLabel: z.string(),
+      countLabel: z.string(),
+      todayText: z.string(),
+      todayUntracked: z.string(),
+      doneHeading: z.string(),
+      doneText: z.string(),
       againLabel: z.string(),
       privacy: z.string(),
-      savedNote: z.string(),
-      previewCaption: z.string(),
-      youLabel: z.string(),
+      chartLabel: z.string(),
     }),
-    // The ninety days as ribbons, under the hero. Three captions, in the order
-    // the scroll story shows them; the gap's dates are added from the data.
-    ribbons: z.object({
-      heading: z.string(),
-      steps: z.array(z.string()).length(3),
-      gapLabel: z.string(),
-      lastLabel: z.string(),
-    }),
-    facts: z.array(titled),
-    report: z.object({
-      heading: z.string(),
-      text: z.string(),
-      buttonLabel: z.string(),
-      fine: z.string(),
-    }),
-    // The Prepare tab: before, at and after an appointment.
-    prepare: z.object({
-      heading: z.string(),
-      text: z.string(),
-      steps: z.array(titled),
-      linkText: z.string(),
-    }),
-    who: z.object({
-      heading: z.string(),
-      text: z.string(),
-      weeks: z.array(z.object({ when: z.string(), lead: z.string(), rest: z.string() })),
-      linkText: z.string(),
-    }),
-    turns: z.object({
-      heading: z.string(),
-      caption: z.string(),
-      otherLabel: z.string(),
-      otherNote: z.string(),
-      otherItems: z.array(z.string()).min(2),
-      otherEnd: z.string(),
-      usNote: z.string(),
-      mindLabel: z.string(),
-      bodyLabel: z.string(),
-      usEnd: z.string(),
-      key: z.string(),
-      columns: z.array(titled).length(3),
-    }),
-    // The record journey: six steps, each with its own picture, in this order.
+    // The three sample findings. evidence names the block of
+    // src/data/evidence.json each rests on; headline is its big line in "show me".
+    insights: z.array(z.object({ label: z.string(), headline: z.string().optional(), text: z.string(), colour: domain, evidence: z.enum(["pain-anxiety", "dizziness", "sleep"]).optional() })),
+    // 3. The record journey: four steps, each with its own picture, in this order.
     journey: z.object({
       heading: z.string(),
       lede: z.string(),
       // Each step ends on what it asks of you and what it gives back.
-      steps: z.array(z.object({ when: z.string(), title: z.string(), text: z.string(), do: z.string(), get: z.string() })).length(6),
+      steps: z.array(z.object({ when: z.string(), title: z.string(), text: z.string(), do: z.string(), get: z.string() })).length(4),
       captions: z.object({
         day1Saved: z.string(),
         day1Unsaved: z.string(),
@@ -122,7 +74,6 @@ const home = defineCollection({
         week3: z.string(),
         week6: z.string(),
         week6Added: z.string(),
-        all: z.string(),
         noScript: z.string(),
       }),
       reportTitle: z.string(),
@@ -133,24 +84,17 @@ const home = defineCollection({
       reportGp: z.string(),
       reportFull: z.string(),
     }),
-    // "What's the catch?", straight after the journey, with the install.
+    // 4. When someone says "show me".
+    showMe: z.object({ eyebrow: z.string(), alsoLabel: z.string(), fromReport: z.string(), reportLabel: z.string() }),
+    // 5. What symetric won't tell you, with the price and the install.
     // The price line takes {later} from the price block.
-    catch: z.object({
+    wontTell: z.object({
       heading: z.string(),
+      tiles: z.array(titled).length(6),
       priceText: z.string(),
-      rows: z.array(titled),
       soonHeading: z.string(),
       soonText: z.string(),
       soonButton: z.string(),
-    }),
-    data: z.object({
-      heading: z.string(),
-      cards: z.array(titled),
-      linkText: z.string(),
-      exportHeading: z.string(),
-      exportText: z.string(),
-      deleteHeading: z.string(),
-      deleteText: z.string(),
     }),
     price: z.object({
       heading: z.string(),
@@ -161,15 +105,9 @@ const home = defineCollection({
       terms: z.string(),
       included: z.array(z.string()),
     }),
-    faq: z.object({ heading: z.string(), items: z.array(z.object({ q: z.string(), a: z.string() })) }),
+    // 6. Your experience is evidence: the founder, and three questions.
+    faq: z.object({ heading: z.string(), allLabel: z.string(), items: z.array(z.object({ q: z.string(), a: z.string() })) }),
     founder: z.object({ heading: z.string(), text: z.string(), linkText: z.string() }),
-    closing: z.object({
-      heading: z.string(),
-      getLabel: z.string(),
-      demoLabel: z.string(),
-      waitlistLabel: z.string(),
-      waitlistButton: z.string(),
-    }),
   }),
 });
 

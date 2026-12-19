@@ -56,3 +56,7 @@ These are written as below and need the owner's eye, because they are promises o
 - Edelman Trust Barometer: Trust and Health, 2025.
 - Nielsen Norman Group, young adults as web users, 2016 (old, still the most rigorous).
 - Martinengo et al., BMC Medicine 2019 (wrong crisis numbers in mental health apps).
+
+## Homepage rebuilt in six sections (19 December 2026)
+
+The fourteen sections became six, each showing one thing a visitor asks: the record between appointments (mind and body on one record), track only what you experience (the list and a one-question check-in), from your phone to your doctor's desk (four steps), when someone says "show me" (one finding on report paper), what symetric won't tell you (with the price), and your experience is evidence (founder and three questions). Cut from the homepage, still on their own pages: the Prepare tab (/report), the live demo (/demo), the sample export and deleted week (/your-data), the full FAQ (/help). Phone height went from 17.7 screens to 11.6.

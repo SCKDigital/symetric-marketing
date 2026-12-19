@@ -2151,8 +2151,8 @@
    {
     "key": "mood",
     "label": "Mood",
-    "low": "Very low spirits",
-    "high": "Very high spirits",
+    "low": "Very low",
+    "high": "Very good",
     "tracked": true
    },
    {

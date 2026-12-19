@@ -2,214 +2,72 @@
 import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { inline } from "../lib/inline";
-import { DEMO_URL } from "../lib/demo";
-import FindingsEvidence from "../components/FindingsEvidence.astro";
-import ExportAndDelete from "../components/ExportAndDelete.astro";
-import HeroCheckIn from "../components/HeroCheckIn.astro";
-import TakeTurns from "../components/TakeTurns.astro";
+import RecordBetween from "../components/RecordBetween.astro";
+import OneTap from "../components/OneTap.astro";
 import RecordJourney from "../components/RecordJourney.astro";
-import WhatsTheCatch from "../components/WhatsTheCatch.astro";
+import ShowMe from "../components/ShowMe.astro";
+import WontTell from "../components/WontTell.astro";
 
-// The words are in src/content/home/home.md (edited in Tina). Layout and icons
-// stay here, so an edit can't break the design.
+// Six sections since 2026-12-19, each showing one thing Aisha needs to know,
+// in the order she asks it:
+//   1. the record between appointments (is this for someone like me, and what is it)
+//   2. track only what you experience (what does it ask of me)
+//   3. from your phone to your doctor's desk (how it becomes something to hand over)
+//   4. when someone says "show me" (what a finding looks like)
+//   5. what symetric won't tell you, and the price (what's the catch)
+//   6. your experience is evidence (who built it, the last questions)
+// The plan, and what was cut from the old fourteen sections, is in
+// docs/sitemap-plan.md.
 //
-// Colour on this page means one thing: a measurement. Only the three findings
-// around the demo and the ribbons carry one. Everything else is the neutral
-// --brand, and no section has a small label above its heading.
+// The words are in src/content/home/home.md (edited in Tina). Layout stays
+// here, so an edit can't break the design. Every figure comes from the sample
+// data (src/data/*.json, written by scripts/ from symetric-native's sample
+// report); if the sample is rebuilt, rerun scripts/aisha-evidence.mjs, which
+// stops if home.md quotes a figure the data no longer gives.
 //
-// The three findings around the demo are real: each is in the sample report
-// (public/symetric-sample-report.pdf, built by symetric-native's
-// scripts/sample-report from Aisha's data). If the report is rebuilt and a
-// figure moves, change it in home.md too, and rerun scripts/ninety-days.mjs
-// (the ribbons' data) and scripts/aisha-evidence.mjs (the days each finding
-// rests on, the sample export and the deleted week). The second stops if
-// home.md quotes a figure the data no longer gives.
+// Colour on this page means one thing: a measurement.
 const entry = await getEntry("home", "home");
 if (!entry) throw new Error("src/content/home/home.md is missing");
 const c = entry.data;
 
-// The founder's words lead their section: the opening quotation, if the text
-// starts with one, is set apart from the sentence after it.
 const founderMatch = c.founder.text.match(/^\s*(“[^”]+”)\s*(.*)$/s);
 const founderQuote = founderMatch?.[1] ?? null;
 const founderRest = founderMatch?.[2]?.trim() || null;
-
 ---
 
 <BaseLayout title={c.seoTitle} description={c.seoDescription} structuredData>
   <div class="shell">
 
-    <!-- ============ HERO: the visitor's own check-in, and the report ============ -->
+    <!-- ============ 1. THE RECORD BETWEEN APPOINTMENTS ============ -->
     <section class="hero" aria-labelledby="hero-h">
       <h1 id="hero-h">{c.hero.heading}</h1>
       <p class="lede" set:html={inline(c.hero.lede)} />
       <div class="cta-row">
-        <!-- The report is the primary action. The demo button is the one
-             control that starts the live demo: on a wide screen the script
-             below opens it inside the phone in the demo section; on a narrow
-             one, or without JS, the link goes to /demo, which keeps the
-             visitor on this site with a way back and a next step. -->
-        <a class="btn btn-primary" href="#report">{c.hero.reportLabel}</a>
-        <a class="btn btn-ghost" href="/demo" data-demo-start data-demo-app={DEMO_URL}>{c.hero.tryLabel}</a>
+        <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf">{c.hero.reportLabel}</a>
+        <a class="btn btn-ghost" href="/demo">{c.hero.tryLabel}</a>
       </div>
       <div class="trust">
-        {c.hero.trust.map((t) => <span><i class="dot"></i>{t}</span>)}
+        {c.hero.trust.map((t) => <span><i class="dot"></i><span set:html={inline(t)} /></span>)}
       </div>
-
-      <!-- The visitor's own check-in, landing on page 6 of the report. -->
-      <HeroCheckIn {...c.tryIt} />
+      <RecordBetween {...c.record} />
     </section>
 
-  </div>
+    <!-- ============ 2. TRACK ONLY WHAT YOU EXPERIENCE ============ -->
+    <OneTap {...c.oneTap} />
 
-  <!-- ============ WHO IT'S FOR ============ -->
-  <!-- Recognition, straight after the check-in: who it's for, said plainly.
-       The four "first weeks" cards that sat here were replaced by the record
-       journey below on 2026-12-19; their words are still in home.md
-       (who.weeks), so the CMS schema didn't have to change. -->
-  <section class="band who" aria-labelledby="who-h">
-    <div class="shell">
-      <h2 id="who-h">{c.who.heading}</h2>
-      <p class="muted who-text" set:html={inline(c.who.text)} />
-      <p style="margin-top:28px"><a href="/first-six-weeks">{c.who.linkText}</a></p>
-    </div>
-  </section>
-
-  <div class="shell">
-
-    <!-- ============ SYMPTOMS DON'T TAKE TURNS ============ -->
-    <!-- Straight after "bodies that don't fit one label": a typical mood
-         diary's one score, against mind on one line and body on the next. -->
-    <TakeTurns {...c.turns} />
-
-    <!-- ============ FOLLOW YOUR RECORD: ninety days, on the visitor's list ============ -->
-    <!-- Draws whatever was picked in the hero check-in, and the saved check-in
-         is day 1. Replaced the ribbons story (RibbonsStory) and the four
-         first-weeks cards on 2026-12-19; the ribbons' words stay in home.md. -->
+    <!-- ============ 3. FROM YOUR PHONE TO YOUR DOCTOR'S DESK ============ -->
     <RecordJourney {...c.journey} insights={c.insights} />
 
-    <!-- ============ WHAT'S THE CATCH, then the install ============ -->
-    <!-- Money, effort and data in one card, straight after the journey, with
-         the install (or "Coming soon" and the waitlist) under it. It holds
-         #get, so "Price" in the menu and "Get the app" land here. Replaced the
-         separate Price section on 2026-12-19; price.text and price.included
-         are still in home.md. -->
-    <WhatsTheCatch {...c.catch} price={c.price} />
+    <!-- ============ 4. WHEN SOMEONE SAYS "SHOW ME" ============ -->
+    <ShowMe {...c.showMe} insights={c.insights} />
 
-    <!-- The at-a-glance facts grid was cut on 2026-12-02: every line repeated
-         the hero bullets, the data cards or the price card. "No AI reads your
-         entries" moved into the hero bullets. Its words are still in home.md
-         (facts) so the CMS schema didn't have to change. -->
+    <!-- ============ 5. WHAT SYMETRIC WON'T TELL YOU, AND THE PRICE ============ -->
+    <WontTell {...c.wontTell} price={c.price} />
 
-    <!-- ============ WHAT IT FOUND, and what each finding rests on ============ -->
-    <FindingsEvidence {...c.evidence} insights={c.insights} />
-
-    <!-- ============ SAMPLE REPORT ============ -->
-    <section class="panel" id="report" aria-labelledby="report-h" style="margin-top:96px">
-      <div class="split">
-        <div>
-          <h2 id="report-h" style="margin-top:0">{c.report.heading}</h2>
-          <p class="muted" style="margin-top:16px;font-size:18px" set:html={inline(c.report.text)} />
-          <div class="cta-row">
-            <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf">{c.report.buttonLabel}</a>
-          </div>
-          <p class="fine" style="margin-top:14px" set:html={inline(c.report.fine)} />
-        </div>
-        <!-- The page that prints and the same report on a phone, side by side,
-             each said for what it is. -->
-        <div class="report-pair">
-          <figure class="report-page">
-            <img src="/report/basic-page-01.webp" alt="Page 1 of the sample report: the patterns found in 90 days of sample data, each marked Clear, Likely or Early, two questions to discuss, and what changed in the period." width="960" height="1359" loading="lazy" />
-            <figcaption>Page 1 of 5 (sample data)</figcaption>
-          </figure>
-          <figure class="report-page report-phone">
-            <img src="/report/mobile-report.webp" alt="The same report in the app on a phone: how many check-ins were done, then the clearest findings, each marked Clear." width="780" height="1688" loading="lazy" />
-            <figcaption>On your phone</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PREPARE ============ -->
-    <!-- The tab that turns the record into an appointment: questions before,
-         a report scoped to this visit, and what got covered afterwards. -->
-    <section class="sec" id="prepare" aria-labelledby="prepare-h">
-      <!-- Before, during, after: a sequence, so it reads as one numbered run
-           beside the heading, not three equal cards under it. -->
-      <div class="prep">
-        <div>
-          <h2 id="prepare-h" style="margin-top:0">{c.prepare.heading}</h2>
-          <p class="muted" style="margin-top:16px;font-size:18px" set:html={inline(c.prepare.text)} />
-          <p style="margin-top:22px;font-weight:600"><a href="/report">{c.prepare.linkText}</a></p>
-        </div>
-        <ol class="prep-steps">
-          {c.prepare.steps.map((s) => (
-            <li><h3>{s.title}</h3><p set:html={inline(s.text)} /></li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-  </div>
-
-  <div class="shell">
-
-    <!-- ============ THE DEMO: the whole app, in the browser ============ -->
-    <section class="sec demo-sec" id="demo" aria-labelledby="demo-h">
-      <h2 id="demo-h" style="margin-top:0">{c.demo.heading}</h2>
-      <p class="muted" style="margin-top:14px;font-size:18px;max-width:36em" set:html={inline(c.demo.text)} />
-      <div class="cta-row"><a class="btn btn-primary" href="/demo" data-demo-start-alt>{c.demo.buttonLabel}</a></div>
-      <div class="stage">
-        <!-- A still of a real check-in in the web demo. The recorded check-in
-             that used to play here was retired on 2026-12-16: the hero's own
-             check-in shows the same thing with the visitor's hands, and an
-             autoplaying loop was motion nobody asked for. -->
-        <div class="phone">
-          <img class="phone-screen" src="/hero/check-in.jpg" width="624" height="1350" loading="lazy" alt="A mind check-in in the symetric app, on sample data: five sliders for mood, energy, anxiety, concentration and sensory overwhelm." />
-        </div>
-      </div>
-      <p class="stage-note" data-stage-note>{c.demo.note}</p>
-      <!-- Replaces the note above once the live demo is in the phone (the
-           note describes the recording, which is gone by then). /demo has
-           what this in-place version doesn't: Reset, a short guide, and what
-           to do next. -->
-      <p class="stage-note" data-live-note hidden><span data-live-state></span><a href="/demo">Open the full demo page</a>, with Reset, a short guide and what to do next.</p>
-    </section>
-
-    <!-- ============ YOUR DATA ============ -->
-    <section class="panel" id="data" aria-labelledby="data-h" style="margin-top:96px">
-      <h2 id="data-h" style="max-width:18em;margin-top:0">{c.data.heading}</h2>
-      <!-- Plain facts, no icon cards. It leads with what a privacy page
-           usually buries: who can open her entries. -->
-      <dl class="facts-list">
-        {c.data.cards.map((d) => (
-          <div><dt>{d.title}</dt><dd set:html={inline(d.text)} /></div>
-        ))}
-      </dl>
-      <!-- Shown, not claimed: her export and a deleted week, in place. -->
-      <ExportAndDelete exportHeading={c.data.exportHeading} exportText={c.data.exportText} deleteHeading={c.data.deleteHeading} deleteText={c.data.deleteText} />
-      <p style="margin-top:22px;font-weight:600"><a href="/your-data">{c.data.linkText}</a></p>
-    </section>
-
-    <!-- ============ FAQ ============ -->
-    <section class="sec" id="faq" aria-labelledby="faq-h">
-      <div class="faq">
-        <h2 id="faq-h" style="margin-top:0">{c.faq.heading}</h2>
-        <div class="faq-list">
-          {c.faq.items.map((f) => (
-            <details><summary>{f.q}</summary><p set:html={inline(f.a)} /></details>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ WHO BUILT IT ============ -->
-    <section class="sec" aria-labelledby="founder-h">
-      <!-- The quote leads, in ink and larger than the heading's follow-up;
-           what follows it is the small print. If home.md's text stops
-           starting with a quotation, it falls back to one paragraph. -->
-      <div class="founder">
-        <h2 id="founder-h" style="margin-top:0">{c.founder.heading}</h2>
+    <!-- ============ 6. YOUR EXPERIENCE IS EVIDENCE ============ -->
+    <section class="sec close6" aria-labelledby="founder-h">
+      <div>
+        <h2 id="founder-h">{c.founder.heading}</h2>
         {founderQuote ? (
           <>
             <blockquote class="founder-quote" set:html={inline(founderQuote)} />
@@ -220,113 +78,34 @@ const founderRest = founderMatch?.[2]?.trim() || null;
         )}
         <p style="margin-top:18px;font-weight:600"><a href="/about">{c.founder.linkText}</a></p>
       </div>
-    </section>
-
-    <!-- ============ CLOSE AND WAITLIST ============ -->
-    <section class="closing" aria-labelledby="close-h">
-      <h2 id="close-h" style="margin-top:0">{c.closing.heading}</h2>
-      <!-- One fill: the sample report is the primary everywhere (design
-           system, Data as the picture). The waitlist button is an edge, so
-           this screen has one filled button, not three. -->
-      <div class="cta-row">
-        <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf">{c.closing.demoLabel}</a>
-        <a class="btn btn-ghost" href="#get">{c.closing.getLabel}</a>
+      <div class="faq6">
+        <p class="faq6-h">{c.faq.heading}</p>
+        {c.faq.items.map((f) => (
+          <details><summary>{f.q}</summary><p set:html={inline(f.a)} /></details>
+        ))}
+        <a class="faq6-all" href="/help">{c.faq.allLabel}</a>
       </div>
-      <p class="waitlist-label">{c.closing.waitlistLabel}</p>
-      <!-- Posts to the app backend's site-forms function (symetric-native repo, supabase/functions/site-forms),
-           which stores the address and redirects to /thanks/waitlist. The
-           sending and offline states are BaseLayout's form script. -->
-      <form class="waitlist-form" method="post" action="https://ovfnewvetuimfqitswdk.supabase.co/functions/v1/site-forms">
-        <input type="hidden" name="form" value="waitlist" />
-        <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
-        <label for="waitlist-email" class="sr-only">Email address</label>
-        <input type="email" id="waitlist-email" name="email" placeholder="you@example.com" autocomplete="email" required />
-        <button type="submit" class="btn btn-ghost">{c.closing.waitlistButton}</button>
-      </form>
     </section>
 
   </div>
 </BaseLayout>
 
-<script>
-  // The app is laid out for a 390pt-wide phone. Rendered at that width and
-  // scaled down to the frame, it looks like the poster it replaces; the frame
-  // keeps the poster's size, so nothing on the page moves.
-  const APP_WIDTH = 390;
-  const start = document.querySelector<HTMLAnchorElement>("[data-demo-start]");
-  const phone = document.querySelector<HTMLElement>(".phone");
-  const poster = phone?.querySelector<HTMLElement>(".phone-screen");
-
-  // Comfort mode or reduced motion: jump, don't glide, to the demo.
-  const comfort = () => document.documentElement.getAttribute("data-theme") === "comfort";
-  const still = () => comfort() || matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // The demo section's own button does the same as the hero's.
-  const sectionTry = document.querySelector<HTMLAnchorElement>("[data-demo-start-alt]");
-  sectionTry?.addEventListener("click", (e) => {
-    if (!start || window.innerWidth < 600) return;
-    e.preventDefault();
-    start.click();
-  });
-
-  // The header's "Try the demo" does the same as the hero's on this page.
-  const navTry = document.querySelector<HTMLAnchorElement>(".nav-cta");
-  if (start && navTry) {
-    navTry.href = start.href;
-    navTry.addEventListener("click", (e) => {
-      e.preventDefault();
-      start.click();
-    });
+<style>
+  /* Each reassurance opens to where it's shown: quiet links, underlined so
+     they read as links without shouting over the buttons above. */
+  .trust :global(a) { color: inherit; text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: 3px; }
+  .trust :global(a:hover) { color: var(--ink); text-decoration-color: currentColor; }
+  .close6 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 56px; align-items: start; padding-bottom: 48px; }
+  .close6 h2 { margin-top: 0; max-width: 12em; }
+  .faq6-h { font-size: 14px; color: var(--ink-2); margin-bottom: 4px; }
+  .faq6 details { border-top: 1px solid var(--rule); }
+  .faq6 summary { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
+  .faq6 summary::-webkit-details-marker { display: none; }
+  .faq6 summary::after { content: "+"; color: var(--ink-2); font-weight: 500; }
+  .faq6 details[open] summary::after { content: "\2212"; }
+  .faq6 details p { padding-bottom: 16px; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+  .faq6-all { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--rule); font-size: 17px; font-weight: 600; }
+  @media (max-width: 900px) {
+    .close6 { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   }
-
-  start?.addEventListener("click", (e) => {
-    if (!phone || !poster || window.innerWidth < 600) return;
-    e.preventDefault();
-    const liveNote = document.querySelector<HTMLElement>("[data-live-note]");
-    const liveState = document.querySelector<HTMLElement>("[data-live-state]");
-    const sayLive = (t: string) => { if (liveState) liveState.textContent = t ? `${t} ` : ""; };
-    if (phone.classList.contains("is-live")) {
-      phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
-      return;
-    }
-    // Offline: don't swap the still for a blank frame. Say so, and leave the
-    // button to try again once the connection is back.
-    if (navigator.onLine === false) {
-      document.querySelector<HTMLElement>("[data-stage-note]")?.setAttribute("hidden", "");
-      liveNote?.removeAttribute("hidden");
-      sayLive("You’re offline, so the demo can’t load yet. Press the button again once you’re connected.");
-      phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
-      return;
-    }
-    sayLive("");
-    const frame = document.createElement("iframe");
-    frame.className = "phone-app";
-    frame.title = "symetric demo";
-    frame.src = `${start.dataset.demoApp}/`;
-    const fit = () => {
-      const scale = poster.clientWidth / APP_WIDTH;
-      frame.style.width = `${APP_WIDTH}px`;
-      frame.style.height = `${poster.clientHeight / scale}px`;
-      frame.style.transform = `scale(${scale})`;
-    };
-    fit();
-    new ResizeObserver(fit).observe(poster);
-    phone.append(frame);
-    phone.classList.add("is-live");
-    document.querySelector<HTMLElement>("[data-stage-note]")?.setAttribute("hidden", "");
-    document.querySelector<HTMLElement>("[data-live-note]")?.removeAttribute("hidden");
-    // The button is above the phone, so bring the whole phone into view.
-    phone.scrollIntoView({ block: "center", behavior: still() ? "auto" : "smooth" });
-    // Until the app paints, the frame is clear, so the still stays in the
-    // phone instead of a blank screen; a slow load says so rather than
-    // leaving the phone looking broken.
-    frame.style.background = "transparent";
-    const slow = window.setTimeout(() => sayLive("Still loading. The demo is about 3 MB, so a slow connection can take a little while."), 12000);
-    frame.addEventListener("load", () => {
-      window.clearTimeout(slow);
-      sayLive("");
-      frame.style.background = "";
-      frame.focus();
-    }, { once: true });
-  });
-</script>
+</style>

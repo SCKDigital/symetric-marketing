@@ -3,14 +3,14 @@
 // to page 1 of the report.
 //
 // Steps on one side; on the other, one chart that stays put and draws in as
-// the visitor scrolls: day 1, week 1, week 3 (typical appears), week 6 (the
-// Wednesday pattern), all 90 days (the gaps outlined), then page 1 of the
-// report. Its lanes are whatever the visitor picked in the hero check-in, and
-// a saved check-in there becomes day 1. Nothing is sent or stored.
+// the visitor scrolls. Four steps since 2026-12-19: week 1 (the visitor's own
+// check-in is day 1), week 3 (typical appears), week 6 (the Wednesday
+// pattern), then page 1 of the report. Its lanes are whatever is on the list
+// in the check-in section above (OneTap.astro). Nothing is sent or stored.
 //
-// The link to the hero is read-only: this reads the hero's chips
-// (aria-pressed) and sliders when they're clicked, so HeroCheckIn needs no
-// change. If HeroCheckIn's markup changes, check this still follows it.
+// The link to that section is read-only: this reads its chips (aria-pressed)
+// and answers when they're clicked. OneTap's header lists the attributes this
+// depends on; if its markup changes, check this still follows it.
 //
 // Without JavaScript: the finished picture for the sample's five mind
 // measures, with every step readable. Reduced motion or Comfort mode: each
@@ -30,7 +30,7 @@ interface Props {
   heading: string;
   lede: string;
   steps: Step[];
-  captions: { day1Saved: string; day1Unsaved: string; untracked: string; week1: string; week3: string; week6: string; week6Added: string; all: string; noScript: string };
+  captions: { day1Saved: string; day1Unsaved: string; untracked: string; week1: string; week3: string; week6: string; week6Added: string; noScript: string };
   reportTitle: string;
   reportMine: string;
   reportAll: string;
@@ -76,12 +76,12 @@ const findings = p.insights
 const c = p.captions;
 const json = JSON.stringify({
   rows: rowsAll, days: DAYS, firstDate: sp.dates[0], defaultKeys, findings, sensoryKey: "sensory_sensitivity",
-  when: [...p.steps.slice(0, 4).map((s) => s.when), `${DAYS} days`, p.reportTitle],
-  captions: [c.day1Saved, c.day1Unsaved, c.untracked, c.week1, c.week3, c.week6, c.week6Added, fill(c.all)],
+  when: [...p.steps.slice(0, 3).map((s) => s.when), p.reportTitle],
+  captions: [c.day1Saved, c.day1Unsaved, c.untracked, c.week1, c.week3, c.week6, c.week6Added],
   reportMine: p.reportMine, reportAll: p.reportAll, noData: p.noData, fromSample: p.fromSample,
 });
 ---
-<section class="sec jr" id="journey" aria-labelledby="jr-h" data-journey data-step="4">
+<section class="sec jr" id="journey" aria-labelledby="jr-h" data-journey data-step="1">
   <h2 id="jr-h">{p.heading}</h2>
   <p class="muted jr-lede" set:html={inline(p.lede)} />
 
@@ -121,7 +121,7 @@ const json = JSON.stringify({
           <ol data-jr-findings></ol>
           <p class="fine" data-jr-report-note></p>
           <p class="jr-gp" set:html={inline(p.reportGp)} />
-          <a class="btn btn-ghost jr-full" href="#report">{p.reportFull}</a>
+          <a class="btn btn-ghost jr-full" href="/symetric-sample-report-basic.pdf">{p.reportFull}</a>
           <p class="jr-ccn">Correlation is not causation.</p>
         </div>
       </figure>
@@ -142,7 +142,7 @@ const json = JSON.stringify({
       findings: { label: string; html: string; needs: string[]; conf: string; evidence: string }[];
       when: string[]; captions: string[]; reportMine: string; reportAll: string; noData: string; fromSample: string;
     };
-    const [capSaved, capUnsaved, capUntracked, capWeek1, capWeek3, capWeek6, capWeek6Added, capAll] = data.captions;
+    const [capSaved, capUnsaved, capUntracked, capWeek1, capWeek3, capWeek6, capWeek6Added] = data.captions;
     const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
     const chart = $("[data-jr-chart]");
     const plot = $("[data-jr-plot]");
@@ -156,13 +156,13 @@ const json = JSON.stringify({
     const steps = [...root.querySelectorAll<HTMLElement>("[data-step-i]")];
 
     // Where each step has drawn to, in days.
-    const CUT = [1, 7, 21, 42, data.days, data.days];
+    const CUT = [7, 21, 42, data.days];
     const ZOOM = 14;
     const axis = [...root.querySelectorAll<HTMLElement>("[data-jr-axis]")];
     const AXIS = axis.map((a) => a.textContent ?? "");
     const AXIS_ZOOM = ["Day 1", "Day 5", "Day 10", "Day 14"];
-    // Day 1 is one day of 90, a sliver; so day 1 shows the first two weeks,
-    // and the visitor's own check-in is a column you can see.
+    // A week is a sliver of 90 days; so week 1 shows the first two weeks,
+    // and the visitor's own check-in (day 1) is a column you can see.
     function applyZoom() {
       const svg = plot.querySelector<SVGSVGElement>("svg");
       if (svg) svg.setAttribute("viewBox", `0 0 ${(step === 0 ? ZOOM : data.days) * DAY} ${svg.viewBox.baseVal.height}`);
@@ -202,7 +202,7 @@ const json = JSON.stringify({
 
     const draw = () => {
       const picked = pickedKeys();
-      addedSensory = step === 3 && !picked.includes(data.sensoryKey);
+      addedSensory = step === 2 && !picked.includes(data.sensoryKey);
       const want = addedSensory ? [...picked, data.sensoryKey] : picked;
       const rows = data.rows.filter((r) => want.includes(r.key));
       const next = rows.map((r) => r.key).join() + JSON.stringify(entry);
@@ -232,11 +232,9 @@ const json = JSON.stringify({
       const untracked = data.rows.filter((r) => pickedKeys().includes(r.key) && !r.values.length).map((r) => r.label.toLowerCase());
       const noData = untracked.length ? ` ${capUntracked.replace("{list}", untracked.join(" or "))}` : "";
       switch (step) {
-        case 0: return (entry ? capSaved : capUnsaved) + noData;
-        case 1: return capWeek1;
-        case 2: return capWeek3;
-        case 3: return addedSensory ? capWeek6Added : capWeek6;
-        case 4: return capAll;
+        case 0: return `${capWeek1} ${entry ? capSaved : capUnsaved}${noData}`;
+        case 1: return capWeek3;
+        case 2: return addedSensory ? capWeek6Added : capWeek6;
         default: return "";
       }
     };
@@ -287,8 +285,8 @@ const json = JSON.stringify({
       setClip();
       when.textContent = data.when[i];
       cap.textContent = caption();
-      report.hidden = i !== 5;
-      if (i === 5) renderReport();
+      report.hidden = i !== 3;
+      if (i === 3) renderReport();
       // The new step can change the stage's height; check again once it's laid out.
       requestAnimationFrame(onScroll);
     }
@@ -306,7 +304,7 @@ const json = JSON.stringify({
         sig = "";
         draw();
         cap.textContent = caption();
-        if (step === 5) renderReport();
+        if (step === 3) renderReport();
       }
     });
 
@@ -360,9 +358,8 @@ const json = JSON.stringify({
   .jr-plot :global(.jr-gapl rect) { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
   .jr-plot :global(.jr-you rect) { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
   .jr-plot :global(.jr-typ), .jr-plot :global(.jr-wed), .jr-plot :global(.jr-gapl) { opacity: 0; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1); }
-  .jr[data-step="2"] .jr-plot :global(.jr-typ), .jr[data-step="3"] .jr-plot :global(.jr-typ), .jr[data-step="4"] .jr-plot :global(.jr-typ) { opacity: .9; }
-  .jr[data-step="3"] .jr-plot :global(.jr-wed) { opacity: .78; }
-  .jr[data-step="4"] .jr-plot :global(.jr-gapl) { opacity: 1; }
+  .jr[data-step="1"] .jr-plot :global(.jr-typ), .jr[data-step="2"] .jr-plot :global(.jr-typ) { opacity: .9; }
+  .jr[data-step="2"] .jr-plot :global(.jr-wed) { opacity: .78; }
 
   .jr-axis { display: flex; justify-content: space-between; margin-left: 162px; font-size: 13px; color: var(--ink-2); }
   .jr-stage figcaption { min-height: 3em; }
@@ -370,7 +367,7 @@ const json = JSON.stringify({
   /* Day 90: page 1 of the report takes the chart's place. */
   .jr-report { display: flex; flex-direction: column; gap: 14px; }
   .jr-report[hidden] { display: none; }
-  .jr[data-step="5"] .jr-stage > .jr-head, .jr[data-step="5"] .jr-chart, .jr[data-step="5"] .jr-axis, .jr[data-step="5"] .jr-stage figcaption { display: none; }
+  .jr[data-step="3"] .jr-stage > .jr-head, .jr[data-step="3"] .jr-chart, .jr[data-step="3"] .jr-axis, .jr[data-step="3"] .jr-stage figcaption { display: none; }
   .jr-report ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .jr-report :global(li) { background: var(--card); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
   .jr-report :global(li small) { font-size: 13px; color: var(--ink-2); }
@@ -395,9 +392,6 @@ const json = JSON.stringify({
     .jr-axis { margin-left: 140px; font-size: 12px; }
     .jr.is-live .jr-step, .jr.is-live .jr-step:first-child { min-height: 60vh; justify-content: flex-start; }
     .jr.is-live .jr-steps { padding-bottom: 30vh; }
-    /* Three steps on a phone: day 1, week 6, day 90. Week 1, week 3 and the
-       gaps are said in week 6's and day 90's pictures anyway. */
-    .jr.is-live .jr-step[data-step-i="1"], .jr.is-live .jr-step[data-step-i="2"], .jr.is-live .jr-step[data-step-i="4"] { display: none; }
     .jr-report :global(li p) { font-size: 15px; }
   }
 

@@ -1,0 +1,223 @@
+---
+// "When someone says show me": one finding at headline size, on report paper.
+//
+// The three findings are the `insights` block of home.md, each with its
+// headline, and every figure under them comes from src/data/evidence.json
+// (written by scripts/aisha-evidence.mjs, which stops if a finding no longer
+// reproduces what the app's detector stored). The confidence word and the
+// evidence line are the app's own.
+//
+// The charts are drawn the way the sample report draws: white paper, the
+// report's typeface, ink and shades of it, "Correlation is not causation"
+// underneath. Shape, not colour, tells the two series apart.
+//
+// The chips swap which finding is shown. Without JavaScript all three are
+// shown, one after another.
+import ev from "../data/evidence.json";
+import { inline } from "../lib/inline";
+
+interface Insight { label: string; headline?: string; text: string; evidence?: string }
+interface Props {
+  eyebrow: string;
+  alsoLabel: string;
+  fromReport: string;
+  reportLabel: string;
+  insights: Insight[];
+}
+const p = Astro.props;
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
+const day = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const f = (n: number) => n.toFixed(1);
+
+// Plot area, in the SVG's own units.
+const W = 560, H = 230, L = 34, R = 552, T = 16, B = 190;
+const y = (v: number) => B - (v / 10) * (B - T);
+
+// ── Widespread pain and anxiety ──
+const pa = ev.painAnxiety;
+const paX = (i: number) => L + (i * (R - L)) / (pa.days.length - 1);
+const paLine = (k: "anxiety" | "pain") => pa.days.map((d, i) => `${i ? "L" : "M"}${f(paX(i))},${f(y(d[k]))}`).join(" ");
+
+// ── Dizziness, first thing and evening ──
+const dz = ev.dizziness;
+const dzX = (i: number) => L + 4 + (i * (R - L - 8)) / (dz.days.length - 1);
+
+// ── After a poor night ──
+const sl = ev.sleep;
+const sleepBars = sl.summary.flatMap((s, gi) => {
+  const name = s.domain === "concentration" ? "Concentration" : "Energy";
+  const x0 = L + 40 + gi * 250;
+  return [
+    { x: x0, v: s.afterPoor, label: "After a poor night", dark: true, name, n: s.poor },
+    { x: x0 + 92, v: s.afterGood, label: "After a good night", dark: false, name, n: s.good },
+  ];
+});
+
+const findings = [
+  p.insights.find((i) => i.evidence === "pain-anxiety"),
+  p.insights.find((i) => i.evidence === "dizziness"),
+  p.insights.find((i) => i.evidence === "sleep"),
+].filter((i): i is Insight => i != null);
+
+const meta: Record<string, { evidence: string; confidence: string; range: string }> = {
+  "pain-anxiety": { evidence: pa.app.evidence, confidence: pa.app.confidenceFull, range: `${day(pa.from)} to ${day(pa.to)}` },
+  dizziness: { evidence: dz.app.evidence, confidence: dz.app.confidenceFull, range: `${day(dz.days[0].date)} to ${day(dz.days[dz.days.length - 1].date)}` },
+  sleep: { evidence: sl.app[0].evidence, confidence: sl.app[0].confidenceFull, range: `${day(sl.from)} to ${day(sl.to)}` },
+};
+---
+<section class="sec sm" id="findings" aria-labelledby="sm-h" data-sm>
+  <p class="sm-eyebrow" id="sm-h">{p.eyebrow}</p>
+
+  {findings.map((fd, i) => (
+    <div class="sm-item" data-sm-item={fd.evidence} id={`finding-${fd.evidence}`}>
+      <div class="sm-words">
+        <h2 class="sm-head">{fd.headline ?? fd.label}</h2>
+        <p class="sm-text" set:html={inline(fd.text)} />
+        <p class="sm-meta">{meta[fd.evidence!].evidence}. <b>{meta[fd.evidence!].confidence}</b>. {p.fromReport}</p>
+        {findings.length > 1 && (
+          <div class="sm-chips" data-sm-chips>
+            <span class="fine">{p.alsoLabel.replace("{i}", String(i + 1)).replace("{n}", String(findings.length))}</span>
+            {findings.filter((o) => o !== fd).map((o) => (
+              <a class="sm-chip" href={`#finding-${o.evidence}`} data-sm-go={o.evidence}>{o.label}</a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <figure class="sm-paper">
+        <div class="sm-paper-head"><span><b>symetric</b>  Sample report</span><span>{fd.label}, {meta[fd.evidence!].range}</span></div>
+
+        {fd.evidence === "pain-anxiety" && (
+          <>
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Anxiety and widespread pain on the ${pa.days.length} days with both, ${day(pa.from)} to ${day(pa.to)}: ${pa.days.map((d) => `${day(d.date)} anxiety ${r1(d.anxiety)}, pain ${d.pain}`).join("; ")}.`}>
+              <line x1={L} y1={T} x2={L} y2={B} class="ax" /><line x1={L} y1={B} x2={R} y2={B} class="ax" />
+              <line x1={L} y1={y(5)} x2={R} y2={y(5)} class="grid" />
+              <text x={L - 8} y={B + 4} class="tick" text-anchor="end">0</text>
+              <text x={L - 8} y={y(5) + 4} class="tick" text-anchor="end">5</text>
+              <text x={L - 8} y={T + 4} class="tick" text-anchor="end">10</text>
+              <path d={paLine("anxiety")} class="ln" />
+              <path d={paLine("pain")} class="ln ln-2" />
+              {pa.days.map((d, k) => <circle cx={f(paX(k))} cy={f(y(d.anxiety))} r="3.6" class="dot" />)}
+              {pa.days.map((d, k) => <rect x={f(paX(k) - 3.5)} y={f(y(d.pain) - 3.5)} width="7" height="7" class="sq" />)}
+              <text x={L} y={H - 16} class="tick">{day(pa.from)}</text>
+              <text x={R} y={H - 16} class="tick" text-anchor="end">{day(pa.to)}</text>
+            </svg>
+            <p class="sm-key"><span><i class="k-dot"></i>Anxiety, the day’s average</span><span><i class="k-sq"></i>Widespread pain, that evening</span><span>0 to 10</span></p>
+          </>
+        )}
+
+        {fd.evidence === "dizziness" && (
+          <>
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Dizziness on the ${dz.total} days with both readings. First thing was higher than the evening on ${dz.held} of them.`}>
+              <line x1={L} y1={T} x2={L} y2={B} class="ax" /><line x1={L} y1={B} x2={R} y2={B} class="ax" />
+              <line x1={L} y1={y(5)} x2={R} y2={y(5)} class="grid" />
+              <text x={L - 8} y={B + 4} class="tick" text-anchor="end">0</text>
+              <text x={L - 8} y={y(5) + 4} class="tick" text-anchor="end">5</text>
+              <text x={L - 8} y={T + 4} class="tick" text-anchor="end">10</text>
+              {dz.days.map((d, k) => <line x1={f(dzX(k))} x2={f(dzX(k))} y1={f(y(d.morning))} y2={f(y(d.evening))} class={d.held ? "stick" : "stick odd"} />)}
+              {dz.days.map((d, k) => <circle cx={f(dzX(k))} cy={f(y(d.morning))} r="3.2" class="dot" />)}
+              {dz.days.map((d, k) => <circle cx={f(dzX(k))} cy={f(y(d.evening))} r="3" class="ring" />)}
+              <text x={L} y={H - 16} class="tick">{day(dz.days[0].date)}</text>
+              <text x={R} y={H - 16} class="tick" text-anchor="end">{day(dz.days[dz.days.length - 1].date)}</text>
+            </svg>
+            <p class="sm-key"><span><i class="k-dot"></i>First thing</span><span><i class="k-ring"></i>Evening</span><span>Dizziness, 0 to 10</span></p>
+          </>
+        )}
+
+        {fd.evidence === "sleep" && (
+          <>
+            <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={sl.summary.map((s) => `${s.domain === "concentration" ? "Concentration" : "Energy"} averaged ${s.afterPoor} after a poor night and ${s.afterGood} after a good one.`).join(" ")}>
+              <line x1={L} y1={T} x2={L} y2={B} class="ax" /><line x1={L} y1={B} x2={R} y2={B} class="ax" />
+              <text x={L - 8} y={B + 4} class="tick" text-anchor="end">0</text>
+              <text x={L - 8} y={T + 4} class="tick" text-anchor="end">10</text>
+              {sleepBars.map((b) => (
+                <g>
+                  <rect x={b.x} y={f(y(b.v))} width="76" height={f(B - y(b.v))} class={b.dark ? "bar" : "bar bar-2"} />
+                  <text x={b.x + 38} y={f(y(b.v) - 6)} class="val" text-anchor="middle">{b.v}</text>
+                  <text x={b.x + 38} y={B + 16} class="tick" text-anchor="middle">{b.dark ? "Poor night" : "Good night"}</text>
+                </g>
+              ))}
+              {sl.summary.map((s, gi) => <text x={L + 40 + gi * 250 + 84} y={H - 6} class="tick strong" text-anchor="middle">{s.domain === "concentration" ? "Concentration" : "Energy"}, next day</text>)}
+            </svg>
+            <p class="sm-key"><span>Average the next day, 1 to 10. {sl.summary[0].poor} poor and {sl.summary[0].good} good nights.</span></p>
+          </>
+        )}
+
+        <p class="sm-ccn">{meta[fd.evidence!].evidence}. Correlation is not causation.</p>
+      </figure>
+    </div>
+  ))}
+
+  <p class="sm-more"><a class="btn btn-ghost" href="/symetric-sample-report-basic.pdf">{p.reportLabel}</a></p>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-sm]");
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>("[data-sm-item]")];
+    const show = (key: string, focus = false) => {
+      items.forEach((it) => { it.hidden = it.dataset.smItem !== key; });
+      if (focus) root.querySelector<HTMLElement>(`[data-sm-item="${key}"] .sm-head`)?.focus();
+    };
+    root.querySelectorAll<HTMLAnchorElement>("[data-sm-go]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      show(a.dataset.smGo!, true);
+    }));
+    root.querySelectorAll<HTMLElement>(".sm-head").forEach((h) => h.setAttribute("tabindex", "-1"));
+    if (items[0]) show(items[0].dataset.smItem!);
+  }
+</script>
+
+<style>
+  .sm-eyebrow { font-size: 17px; font-weight: 600; color: var(--ink-2); }
+  .sm-item { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+  .sm-item[hidden] { display: none; }
+  .sm-item + .sm-item { margin-top: 64px; }
+  .sm-words { display: flex; flex-direction: column; gap: 20px; }
+  .sm-head { margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: .94; letter-spacing: -.04em; outline: none; }
+  .sm-text { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.4; font-weight: 600; color: var(--ink); }
+  .sm-text :global(.hl) { color: inherit; }
+  .sm-meta { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  .sm-meta b { color: var(--ink); font-weight: 600; }
+  .sm-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .sm-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill, 9999px); box-shadow: inset 0 0 0 1.5px var(--dot); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
+  .sm-chip:hover { background: var(--card); }
+
+  /* Report paper, in every theme: the report is always printed on white. */
+  .sm-paper { margin: 0; background: #FAFCFA; color: #0A2125; border-radius: var(--r-card, 30px); padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; font-family: Roboto, "Noto Sans", Helvetica, Arial, sans-serif; }
+  .sm-paper-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; border-bottom: 1px solid #D2DDD9; padding-bottom: 10px; font-size: 12px; color: #3E5A5D; }
+  .sm-paper-head b { color: #0A2125; letter-spacing: .02em; }
+  .sm-paper svg { display: block; width: 100%; height: auto; }
+  .sm-paper .ax { stroke: #B9C7C4; stroke-width: 1; }
+  .sm-paper .grid { stroke: #D2DDD9; stroke-width: 1; stroke-dasharray: 2 4; }
+  .sm-paper .tick { font-size: 12px; fill: #3E5A5D; }
+  .sm-paper .tick.strong { fill: #0A2125; font-weight: 700; }
+  .sm-paper .val { font-size: 13px; fill: #0A2125; font-weight: 700; }
+  .sm-paper .ln { fill: none; stroke: #0A2125; stroke-width: 2; stroke-linejoin: round; }
+  .sm-paper .ln-2 { stroke: #557A80; stroke-dasharray: 5 3; }
+  .sm-paper .dot { fill: #0A2125; }
+  .sm-paper .sq { fill: #557A80; }
+  .sm-paper .ring { fill: #FAFCFA; stroke: #557A80; stroke-width: 1.8; }
+  .sm-paper .stick { stroke: #9FB3B0; stroke-width: 1.5; }
+  .sm-paper .stick.odd { stroke: #0A2125; stroke-width: 2; }
+  .sm-paper .bar { fill: #0A2125; fill-opacity: .82; }
+  .sm-paper .bar-2 { fill-opacity: .3; }
+  .sm-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #3E5A5D; }
+  .sm-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .k-dot, .k-ring, .k-sq { display: inline-block; width: 9px; height: 9px; box-sizing: border-box; }
+  .k-dot { border-radius: 50%; background: #0A2125; }
+  .k-ring { border-radius: 50%; border: 1.8px solid #557A80; }
+  .k-sq { background: #557A80; }
+  .sm-ccn { font-size: 11px; line-height: 15px; color: #3E5A5D; border-top: 1px solid #D2DDD9; padding-top: 8px; }
+  .sm-more { margin-top: 32px; }
+
+  @media (max-width: 900px) {
+    .sm-item { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .sm-paper { padding: 18px 16px; border-radius: var(--r-tile, 22px); }
+    /* The chart shrinks to the screen; its small print mustn't shrink with it. */
+    .sm-paper .tick, .sm-paper .val { font-size: 19px; }
+    .sm-key { font-size: 13px; }
+  }
+</style>

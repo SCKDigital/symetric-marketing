@@ -1,0 +1,139 @@
+---
+// "The record between appointments": the first picture on the page.
+//
+// One line for what a GP sees (two visits, nothing between them), and under
+// it the sample's ninety days as the app draws them: one ribbon per measure,
+// thicker when higher, a dashed outline for typical, a shaded column on a day
+// with no check-in. Five mind measures and two body ones, so the first thing
+// a visitor sees is mind and body on one record.
+//
+// The ribbons are drawn by src/lib/journey-chart.ts from evidence.json, the
+// same code and data as the record journey further down. The two appointment
+// days are an example, not data.
+//
+// Motion: the GP line is there from the start; the ribbons draw in once, left
+// to right, when the figure comes into view. Without JavaScript, with reduced
+// motion or in Comfort mode, the finished picture is simply there.
+import ev from "../data/evidence.json";
+import { buildChart, colourOf, type JourneyRow } from "../lib/journey-chart";
+
+interface Props {
+  gpLabel: string;
+  visit: string;
+  followUp: string;
+  nothing: string;
+  keptLabel: string;
+  caption: string;
+  tag: string;
+}
+const p = Astro.props;
+
+const sp = ev.sparklines;
+const KEYS = ["mood", "energy", "anxiety", "concentration", "sensory_sensitivity", "orthostatic", "pain_widespread"];
+const rows: JourneyRow[] = KEYS.map((k) => sp.rows.find((r) => r.key === k))
+  .filter((r) => r != null && r.tracked)
+  .map((r) => ({ key: r!.key, label: r!.label, area: r!.area as "mind" | "body", baseline: r!.baseline, values: r!.values }));
+const DAYS = sp.dates.length;
+
+// Example appointment days, as a share of the width.
+const VISITS = [17, 70].map((d) => `${(((d + 0.5) / DAYS) * 100).toFixed(2)}%`);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
+const day = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+const missed = rows[0].values.filter((v) => v == null).length;
+const summary = `${DAYS} days of sample check-ins, ${day(sp.dates[0])} to ${day(sp.dates[DAYS - 1])}, as ${rows.length} ribbons: ${rows.map((r) => r.label).join(", ")}. Each is thicker when the score is higher. ${missed} days have no check-in and are left as gaps. Two example appointments are marked, with nothing recorded by the GP between them.`;
+---
+<figure class="rb" data-rb style={`--lanes:${rows.length}`}>
+  <div class="rb-row">
+    <span class="rb-side">{p.gpLabel}</span>
+    <div class="rb-gp" aria-hidden="true">
+      <i class="rb-dot" style={`left:${VISITS[0]}`}></i>
+      <i class="rb-dot" style={`left:${VISITS[1]}`}></i>
+      <span class="rb-visit" style={`left:${VISITS[0]}`}>{p.visit}</span>
+      <span class="rb-visit" style={`left:${VISITS[1]}`}>{p.followUp}</span>
+      <span class="rb-nothing">{p.nothing}</span>
+    </div>
+  </div>
+
+  <div class="rb-row rb-main">
+    <ul class="rb-labels" aria-hidden="true">
+      {rows.map((r) => <li><i style={`background:${colourOf(r)}`}></i>{r.label}</li>)}
+    </ul>
+    <div class="rb-plot" role="img" aria-label={summary}>
+      <Fragment set:html={buildChart(rows, { days: DAYS, firstDate: sp.dates[0] })} />
+      <i class="rb-mark" style={`left:${VISITS[0]}`}></i>
+      <i class="rb-mark" style={`left:${VISITS[1]}`}></i>
+    </div>
+  </div>
+
+  <div class="rb-row rb-foot" aria-hidden="true">
+    <span class="rb-side">{p.keptLabel}</span>
+    <div class="rb-axis"><span>{day(sp.dates[0])}</span><span>{day(sp.dates[DAYS - 1])}</span></div>
+  </div>
+
+  <figcaption class="rb-cap"><span class="fine">{p.caption}</span><span class="rb-tag">{p.tag}</span></figcaption>
+</figure>
+
+<script>
+  // Draw the ribbons in once, when the figure is on screen.
+  const fig = document.querySelector<HTMLElement>("[data-rb]");
+  const still = () => document.documentElement.getAttribute("data-theme") === "comfort" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (fig && !still() && "IntersectionObserver" in window) {
+    fig.classList.add("is-waiting");
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      // One frame with the ribbons hidden, so the reveal has somewhere to start.
+      requestAnimationFrame(() => requestAnimationFrame(() => fig.classList.add("is-drawn")));
+    }, { threshold: 0.35 });
+    io.observe(fig);
+  }
+</script>
+
+<style>
+  .rb { margin: 44px 0 0; background: var(--band); border-radius: var(--r-card, 30px); padding: 28px; text-align: left; display: flex; flex-direction: column; gap: 12px; --lane: 44px; }
+  .rb-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .rb-side { font-size: 13px; color: var(--ink-2); }
+
+  /* What the GP sees: a dotted line, two visits, and nothing between. */
+  .rb-gp { position: relative; height: 52px; }
+  .rb-gp::before { content: ""; position: absolute; left: 0; right: 0; top: 25px; border-top: 2px dotted var(--dot); }
+  .rb-dot { position: absolute; top: 18px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--ink); }
+  .rb-visit { position: absolute; top: 0; margin-left: 14px; font-size: 13px; line-height: 18px; color: var(--ink); white-space: nowrap; background: var(--band); padding: 0 6px; }
+  .rb-nothing { position: absolute; top: 32px; left: 50%; transform: translateX(-50%); font-size: 13px; line-height: 18px; color: var(--ink-2); white-space: nowrap; background: var(--band); padding: 0 8px; }
+
+  .rb-main { align-items: start; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .rb-labels { list-style: none; margin: 0; padding: 0; }
+  .rb-labels li { height: var(--lane); display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rb-labels i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+
+  .rb-plot { position: relative; }
+  .rb-plot :global(.jr-svg) { display: block; width: 100%; height: calc(var(--lane) * var(--lanes)); }
+  .rb-plot :global(.jr-gap) { fill: var(--card); }
+  .rb-plot :global(.jr-typ path) { fill: none; stroke: var(--ink); stroke-opacity: .55; stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+  .rb-plot :global(.jr-wed), .rb-plot :global(.jr-gapl), .rb-plot :global(.jr-you) { display: none; }
+  .rb-mark { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed var(--ink-2); }
+
+  /* The reveal. Only when the script has opted in. */
+  .rb.is-waiting .rb-plot :global(.jr-drawn) { clip-path: inset(0 100% 0 0); }
+  .rb.is-waiting .rb-plot :global(.jr-typ) { opacity: 0; }
+  .rb.is-drawn .rb-plot :global(.jr-drawn) { clip-path: inset(0 0 0 0); transition: clip-path 1600ms cubic-bezier(.22, 1, .36, 1); }
+  .rb.is-drawn .rb-plot :global(.jr-typ) { opacity: 1; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1) 1400ms; }
+
+  .rb-axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); }
+  .rb-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+  .rb-tag { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--dot); border-radius: 9999px; padding: 4px 10px; white-space: nowrap; }
+
+  @media (max-width: 700px) {
+    .rb { padding: 18px 16px; border-radius: var(--r-tile, 22px); --lane: 30px; }
+    .rb-row { grid-template-columns: 122px minmax(0, 1fr); gap: 8px; }
+    .rb-labels li { font-size: 12px; gap: 5px; }
+    .rb-side, .rb-nothing { font-size: 12px; }
+    /* Too narrow to name each visit: the two dots and the gap say it. */
+    .rb-visit { display: none; }
+    .rb-gp { height: 44px; }
+    .rb-gp::before { top: 12px; }
+    .rb-dot { top: 5px; }
+    .rb-nothing { top: 22px; }
+  }
+</style>
