@@ -50,7 +50,7 @@ A lot of people using symetric have one diagnosis, a couple of suspected ones, a
 <div class="plain">
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>It describes, it never labels.</b> You'll see things like "anxiety and gut moved together" or "dizziness is worst in the mornings". You'll never see "this looks like POTS" or "this looks like ADHD". That conversation belongs with your clinician.</span>
+    <span class="txt"><b>It describes, it never labels.</b> You'll see things like "anxiety and widespread pain moved together" or "dizziness is worst in the mornings". You'll never see "this looks like POTS" or "this looks like ADHD". That conversation belongs with your clinician.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>

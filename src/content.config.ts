@@ -29,7 +29,7 @@ const home = defineCollection({
       trust: z.array(z.string()),
     }),
     // evidence names the block of src/data/evidence.json a finding opens to.
-    insights: z.array(z.object({ label: z.string(), text: z.string(), colour: domain, evidence: z.enum(["gut-anxiety", "dizziness", "sleep"]).optional() })),
+    insights: z.array(z.object({ label: z.string(), text: z.string(), colour: domain, evidence: z.enum(["pain-anxiety", "dizziness", "sleep"]).optional() })),
     evidence: z.object({ heading: z.string(), text: z.string(), numbersLabel: z.string(), note: z.string() }),
     demo: z.object({ heading: z.string(), text: z.string(), buttonLabel: z.string(), note: z.string() }),
     // The visitor's own check-in in the hero, landing on page 6 of the report.

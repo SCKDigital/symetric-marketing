@@ -8,7 +8,7 @@ Symptoms that come and go are hard to describe in an appointment, especially on 
 
 ## What fits
 
-- **Dizziness, rated every evening.** Lightheaded, heart racing, greying out on standing: one rating for the day, alongside fatigue, brain fog, gut and breathing if you track them.
+- **Dizziness, rated every evening.** Lightheaded, heart racing, greying out on standing: one rating for the day, alongside fatigue, brain fog, digestion and breathing if you track them.
 - **Mornings and evenings, compared.** Switch on the short morning check-in and the record can show whether your dizziness tends to be worse first thing than by evening.
 - **The events themselves.** Nearly fainted, or did. Palpitations. A crash began. Tick what happened that day and it’s on the record against that date.
 - **Your mind on the same days.** Mood, anxiety, concentration and energy sit on the same timeline. When two things tend to rise and fall together, the report says so.

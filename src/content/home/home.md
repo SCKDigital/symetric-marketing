@@ -45,9 +45,9 @@ tryIt:
   youLabel: You
 insights:
   - label: What moves with what
-    text: Your **gut** and your ==anxiety== tend to rise and fall together.
+    text: Your **widespread pain** and your ==anxiety== tend to rise and fall together.
     colour: anxiety
-    evidence: gut-anxiety
+    evidence: pain-anxiety
   - label: Time of day
     text: 'Your **dizziness** tends to be higher first thing than by evening: true on 58 of 59 days.'
     colour: body
@@ -87,7 +87,7 @@ report:
   heading: The report your clinician actually gets.
   text: '**See it before you install it.** Built by the app from 90 days of sample check-ins, in both versions you can choose: a five-page summary, or the full report with every entry. The app also shows it on your phone, laid out for a small screen, so you can read it before you print or send it. Every pattern in them was found the way the app finds yours.'
   buttonLabel: Open the sample report
-  fine: 'A 5-page PDF, or the [18-page full report](/symetric-sample-report.pdf). No email, no sign-up. [For clinicians](/for-clinicians)'
+  fine: 'A 5-page PDF, or the [19-page full report](/symetric-sample-report.pdf). No email, no sign-up. [For clinicians](/for-clinicians)'
 prepare:
   heading: Make the appointment count.
   text: 'If you only get fifteen minutes every few weeks, they have to go on the right things. **The Prepare tab gets you ready for the next one**: the date, what you want to ask, and a report that covers the time since you were last seen.'

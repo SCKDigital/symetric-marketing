@@ -33,8 +33,8 @@ const fmt = (n: number | null) => (n === null ? "–" : String(r1(n)));
 // Scores run 0 to 10 for body symptoms and 1 to 10 for mind ones: one 0–10 scale for both.
 const yPct = (v: number) => pct(1 - v / 10);
 
-// ── Gut and anxiety, day by day ──
-const ga = ev.gutAnxiety;
+// ── Widespread pain and anxiety, day by day ──
+const ga = ev.painAnxiety;
 const gaSpan = daysBetween(ga.from, ga.to);
 const gaX = (iso: string) => daysBetween(ga.from, iso) / gaSpan;
 // Lines join consecutive days only; a day without both is a break.
@@ -48,7 +48,7 @@ for (const d of ga.days) {
 const line = (pts: [number, number][]) => pts.map(([x, y], i) => `${i ? "L" : "M"}${r1(x * 1000)},${r1((1 - y / 10) * 1000)}`).join(" ");
 const gaPaths = {
   anxiety: gaRuns.filter((r) => r.length > 1).map((r) => line(r.map((d) => [gaX(d.date), d.anxiety]))),
-  gut: gaRuns.filter((r) => r.length > 1).map((r) => line(r.map((d) => [gaX(d.date), d.gut]))),
+  pain: gaRuns.filter((r) => r.length > 1).map((r) => line(r.map((d) => [gaX(d.date), d.pain]))),
 };
 
 // ── Dizziness, first thing and evening ──
@@ -176,29 +176,29 @@ const sleepApp = sl.app[0];
       </details>
     )}
 
-    {byKey["gut-anxiety"] && (
+    {byKey["pain-anxiety"] && (
       <details class="ev-item">
         <summary>
-          <span class="ev-label"><i class="ev-dot" style="background:var(--anxiety)"></i><i class="ev-dot" style="background:var(--body)"></i>{byKey["gut-anxiety"].label}</span>
-          <span class="ev-text" set:html={inline(byKey["gut-anxiety"].text)} />
+          <span class="ev-label"><i class="ev-dot" style="background:var(--anxiety)"></i><i class="ev-dot" style="background:var(--body)"></i>{byKey["pain-anxiety"].label}</span>
+          <span class="ev-text" set:html={inline(byKey["pain-anxiety"].text)} />
           <span class="ev-meta">{ga.app.evidence}, {day(ga.from)} to {day(ga.to)} (<b>{ga.app.confidence}</b>)</span>
           <span class="ev-open">Show the {ga.days.length} days</span>
         </summary>
         <div class="ev-body">
           <div class="ev-key" aria-hidden="true">
             <span><i class="mk mk-fill" style="--c:var(--anxiety)"></i>Anxiety, the day's average</span>
-            <span><i class="mk mk-square" style="--c:var(--body)"></i>Gut</span>
+            <span><i class="mk mk-square" style="--c:var(--body)"></i>Widespread pain</span>
             <span>0 to 10</span>
           </div>
-          <div class="plot" role="img" aria-label={`Anxiety and gut on the ${ga.days.length} days between ${day(ga.from)} and ${day(ga.to)} with both: ${ga.days.map((d) => `${day(d.date)} anxiety ${r1(d.anxiety)}, gut ${d.gut}`).join("; ")}.`}>
+          <div class="plot" role="img" aria-label={`Anxiety and widespread pain on the ${ga.days.length} days between ${day(ga.from)} and ${day(ga.to)} with both: ${ga.days.map((d) => `${day(d.date)} anxiety ${r1(d.anxiety)}, widespread pain ${d.pain}`).join("; ")}.`}>
             <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
               {gaPaths.anxiety.map((d) => <path d={d} class="trace" style="stroke:var(--anxiety)" />)}
-              {gaPaths.gut.map((d) => <path d={d} class="trace" style="stroke:var(--body)" />)}
+              {gaPaths.pain.map((d) => <path d={d} class="trace" style="stroke:var(--body)" />)}
             </svg>
             {ga.days.map((d) => (
               <>
                 <i class="mk mk-fill" style={`--c:var(--anxiety);left:${pct(gaX(d.date))};top:${yPct(d.anxiety)}`}></i>
-                <i class="mk mk-square" style={`--c:var(--body);left:${pct(gaX(d.date))};top:${yPct(d.gut)}`}></i>
+                <i class="mk mk-square" style={`--c:var(--body);left:${pct(gaX(d.date))};top:${yPct(d.pain)}`}></i>
               </>
             ))}
           </div>
@@ -208,9 +208,9 @@ const sleepApp = sl.app[0];
             <summary>{numbersLabel}</summary>
             <div class="table-wrap">
               <table>
-                <thead><tr><th scope="col">Day</th><th scope="col">Anxiety (day's average)</th><th scope="col">Gut</th></tr></thead>
+                <thead><tr><th scope="col">Day</th><th scope="col">Anxiety (day's average)</th><th scope="col">Widespread pain</th></tr></thead>
                 <tbody>
-                  {ga.days.map((d) => <tr><td>{day(d.date)}</td><td>{r1(d.anxiety)}</td><td>{d.gut}</td></tr>)}
+                  {ga.days.map((d) => <tr><td>{day(d.date)}</td><td>{r1(d.anxiety)}</td><td>{d.pain}</td></tr>)}
                 </tbody>
               </table>
             </div>

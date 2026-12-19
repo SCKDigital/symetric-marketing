@@ -23,7 +23,12 @@ import { BODY_DOMAINS, BODY_MAP_REGIONS, BREATHLESSNESS_CHARACTER_TAGS, CHECKIN_
 import { BACK_LAYOUT, CENTER_X, FRONT_LAYOUT, HEX_R, VIEW_H, VIEW_W, hexPoints, lateralX, silhouetteSvgMarkup } from '@/lib/body/body-map-geometry';
 import { computeBodySiteFrequency } from '@/lib/report/body-summary';
 import { rollingBodyBaseline } from '@/lib/detection/body-baseline';
-import { computeDomainTrends, periodTrendArrow } from '@/lib/report/period-trend';
+import { computeDomainTrends, periodTrendMoved, type PeriodTrend } from '@/lib/report/period-trend';
+
+// The app dropped its own arrow helper (unused there since the report moved to
+// number lines). Same rule, from the app's "moved enough to count" test.
+const periodTrendArrow = (t: PeriodTrend | undefined): string =>
+  !t ? '–' : !periodTrendMoved(t) ? '→' : t.recent > t.earlier ? '↑' : '↓';
 // The site's copy of the row rule, which the homepage runs in the browser.
 import { rowMeta, trendRow } from '../../src/lib/report-row';
 import {
@@ -138,37 +143,37 @@ const sleep = {
   nights,
 };
 
-// ── 3. Gut and anxiety ───────────────────────────────────────────────────────
+// ── 3. widespread pain and anxiety ───────────────────────────────────────────────────────
 // body-mind-connections.ts: daily means of each side over the 30 days before
 // it ran, days with both, then the app's computeRawConnection.
-const gutStored = (tables.domain_connections as Row[])
-  .filter(r => [r.domain_a, r.domain_b].sort().join() === 'anxiety,gut')
+const painStored = (tables.domain_connections as Row[])
+  .filter(r => [r.domain_a, r.domain_b].sort().join() === 'anxiety,pain_widespread')
   .sort((a, b) => b.window_end.localeCompare(a.window_end))[0];
-if (!gutStored?.moves_together) fail('gut and anxiety no longer move together in the latest window');
-const gutTo = gutStored.window_end as string;
-const gutFrom = addDays(gutTo, -30);
-if (gutFrom !== gutStored.window_start) fail('gut window start disagrees with the detector');
+if (!painStored?.moves_together) fail('widespread pain and anxiety no longer move together in the latest window');
+const painTo = painStored.window_end as string;
+const painFrom = addDays(painTo, -30);
+if (painFrom !== painStored.window_start) fail('pain window start disagrees with the detector');
 const anxietyByDay = new Map<string, number[]>();
 for (const c of rows('check_ins')) {
   if (c.status !== 'completed' || typeof c.anxiety !== 'number') continue;
-  if (c.scheduled_at < `${gutFrom}T00:00:00` || c.scheduled_at > `${gutTo}T23:59:59`) continue;
+  if (c.scheduled_at < `${painFrom}T00:00:00` || c.scheduled_at > `${painTo}T23:59:59`) continue;
   const date = dateToString(new Date(c.scheduled_at));
   if (!anxietyByDay.has(date)) anxietyByDay.set(date, []);
   anxietyByDay.get(date)!.push(c.anxiety);
 }
-const gutDays: { date: string; anxiety: number; gut: number }[] = [];
+const painDays: { date: string; anxiety: number; pain: number }[] = [];
 for (const b of rows('body_checkins')) {
-  if (b.entry_date < gutFrom || b.entry_date > gutTo) continue;
-  const gut = dailyBodyValue(b, 'gut');
+  if (b.entry_date < painFrom || b.entry_date > painTo) continue;
+  const pain = dailyBodyValue(b, 'pain_widespread');
   const anx = anxietyByDay.get(b.entry_date);
-  if (gut !== null && anx) gutDays.push({ date: b.entry_date, anxiety: Math.round(mean(anx) * 100) / 100, gut });
+  if (pain !== null && anx) painDays.push({ date: b.entry_date, anxiety: Math.round(mean(anx) * 100) / 100, pain });
 }
-gutDays.sort((a, b) => a.date.localeCompare(b.date));
-const conn = computeRawConnection(gutDays.map(d => d.gut), gutDays.map(d => d.anxiety));
-if (gutDays.length !== gutStored.sample_size) fail(`gut and anxiety: ${gutDays.length} days, the detector used ${gutStored.sample_size}`);
-if (conn.direction !== 'together' || !same(Math.abs(conn._r), gutStored.strength, 1e-4)) fail('gut and anxiety: the connection does not reproduce');
+painDays.sort((a, b) => a.date.localeCompare(b.date));
+const conn = computeRawConnection(painDays.map(d => d.pain), painDays.map(d => d.anxiety));
+if (painDays.length !== painStored.sample_size) fail(`widespread pain and anxiety: ${painDays.length} days, the detector used ${painStored.sample_size}`);
+if (conn.direction !== 'together' || !same(Math.abs(conn._r), painStored.strength, 1e-4)) fail('widespread pain and anxiety: the connection does not reproduce');
 // The strength itself stays internal, as it does in the app.
-const gutAnxiety = { from: gutFrom, to: gutTo, app: asShown(bodyMindConnectionFindings([gutStored as never])[0]), days: gutDays };
+const painAnxiety = { from: painFrom, to: painTo, app: asShown(bodyMindConnectionFindings([painStored as never])[0]), days: painDays };
 
 // ── 4. The export, by the app's own code ─────────────────────────────────────
 mkdirSync(exportDir, { recursive: true });
@@ -335,11 +340,11 @@ const bodyCheckIn = {
 console.log(`  body map: ${bodyCheckIn.map.front.hexes.length} front and ${bodyCheckIn.map.back.hexes.length} back sites; Aisha's sites: ${siteFrequency.map(s => `${s.label} ${s.dayCount}d`).join(', ')}`);
 const sparklines = { from: reportFrom, to: reportTo, reportDate: nowIso.slice(0, 10), anchorFirst, anchorLast, dates: periodDates, rows: sparkRows, sliders, bodyCheckIn };
 
-writeFileSync(outPath, JSON.stringify({ builtFor: nowIso.slice(0, 10), dizziness, sleep, gutAnxiety, export: { files }, deleteWeek, sparklines }, null, 1) + '\n');
+writeFileSync(outPath, JSON.stringify({ builtFor: nowIso.slice(0, 10), dizziness, sleep, painAnxiety, export: { files }, deleteWeek, sparklines }, null, 1) + '\n');
 for (const r of sparkRows) console.log(`  report row: ${r.area} ${r.label} ${r.tracked ? `${r.arrow}  ${r.meta}` : '(not tracked)'}`);
 console.log(`dizziness worse in the morning on ${dizziness.held} of ${dizziness.total} days`);
 console.log(`after a poor night (${sleepFrom} to ${sleepTo}): ${sleepSummary.map(s => `${s.domain} ${s.difference} lower, ${s.poor} poor / ${s.good} good`).join('; ')}`);
-console.log(`gut and anxiety: ${gutDays.length} days, ${gutFrom} to ${gutTo}`);
-for (const f of [dizziness.app, ...sleep.app, gutAnxiety.app]) console.log(`  app says: ${f.sentence} [${f.confidence}; ${f.evidence}]`);
+console.log(`widespread pain and anxiety: ${painDays.length} days, ${painFrom} to ${painTo}`);
+for (const f of [dizziness.app, ...sleep.app, painAnxiety.app]) console.log(`  app says: ${f.sentence} [${f.confidence}; ${f.evidence}]`);
 console.log(`export: ${files.map(f => `${f.name} (${f.bytes} B)`).join(', ')}`);
 console.log(`deleting ${DEL_FROM} to ${DEL_TO}: ${JSON.stringify(deleteWeek.removed)}`);

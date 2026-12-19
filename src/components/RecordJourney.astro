@@ -65,7 +65,7 @@ const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? Strin
 const SOURCE: Record<string, { needs: string[]; app: { confidence: string; evidence: string } }> = {
   dizziness: { needs: ["orthostatic"], app: ev.dizziness.app },
   sleep: { needs: ["concentration", "energy"], app: ev.sleep.app[0] },
-  "gut-anxiety": { needs: ["gut", "anxiety"], app: ev.gutAnxiety.app },
+  "pain-anxiety": { needs: ["pain_widespread", "anxiety"], app: ev.painAnxiety.app },
 };
 const RANK: Record<string, number> = { Clear: 0, Likely: 1, Early: 2 };
 const findings = p.insights

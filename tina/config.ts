@@ -111,7 +111,7 @@ export default defineConfig({
                 label: "What it opens to",
                 description: "The days this finding rests on, from src/data/evidence.json.",
                 options: [
-                  { value: "gut-anxiety", label: "Gut and anxiety, day by day" },
+                  { value: "pain-anxiety", label: "Widespread pain and anxiety, day by day" },
                   { value: "dizziness", label: "Dizziness, first thing and evening" },
                   { value: "sleep", label: "The days after poor and good nights" },
                 ],

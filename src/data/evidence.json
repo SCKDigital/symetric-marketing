@@ -354,14 +354,14 @@
     "held": true
    },
    {
-    "date": "2026-11-12",
+    "date": "2026-11-11",
     "morning": 7,
     "evening": 4,
     "held": true
    },
    {
-    "date": "2026-11-13",
-    "morning": 7,
+    "date": "2026-11-12",
+    "morning": 6,
     "evening": 4,
     "held": true
    }
@@ -512,11 +512,11 @@
    }
   ]
  },
- "gutAnxiety": {
+ "painAnxiety": {
   "from": "2026-09-24",
   "to": "2026-10-24",
   "app": {
-   "sentence": "Your Anxiety and Gut tend to move together.",
+   "sentence": "Your Anxiety and Widespread pain tend to move together.",
    "evidence": "19 days compared",
    "confidence": "Likely",
    "confidenceFull": "Likely: worth watching another few weeks"
@@ -525,97 +525,97 @@
    {
     "date": "2026-09-24",
     "anxiety": 7.5,
-    "gut": 5
+    "pain": 4
    },
    {
     "date": "2026-09-25",
     "anxiety": 8,
-    "gut": 6
+    "pain": 6
    },
    {
     "date": "2026-09-26",
     "anxiety": 4,
-    "gut": 5
+    "pain": 4
    },
    {
     "date": "2026-09-27",
     "anxiety": 7,
-    "gut": 5
+    "pain": 5
    },
    {
     "date": "2026-09-28",
     "anxiety": 4,
-    "gut": 5
+    "pain": 3
    },
    {
     "date": "2026-09-29",
     "anxiety": 4,
-    "gut": 4
+    "pain": 5
    },
    {
     "date": "2026-09-30",
     "anxiety": 6.67,
-    "gut": 5
+    "pain": 4
    },
    {
     "date": "2026-10-01",
     "anxiety": 7.5,
-    "gut": 3
+    "pain": 4
    },
    {
     "date": "2026-10-04",
     "anxiety": 5,
-    "gut": 3
+    "pain": 4
    },
    {
     "date": "2026-10-05",
     "anxiety": 3.5,
-    "gut": 2
+    "pain": 2
    },
    {
     "date": "2026-10-07",
     "anxiety": 3.33,
-    "gut": 2
+    "pain": 2
    },
    {
     "date": "2026-10-10",
     "anxiety": 4,
-    "gut": 3
+    "pain": 2
    },
    {
     "date": "2026-10-13",
     "anxiety": 3.5,
-    "gut": 1
+    "pain": 4
    },
    {
     "date": "2026-10-14",
     "anxiety": 4,
-    "gut": 2
+    "pain": 4
    },
    {
     "date": "2026-10-19",
     "anxiety": 4,
-    "gut": 2
+    "pain": 3
    },
    {
     "date": "2026-10-20",
     "anxiety": 3.5,
-    "gut": 2
+    "pain": 2
    },
    {
     "date": "2026-10-21",
     "anxiety": 3.5,
-    "gut": 2
+    "pain": 3
    },
    {
     "date": "2026-10-22",
     "anxiety": 4,
-    "gut": 4
+    "pain": 3
    },
    {
     "date": "2026-10-24",
     "anxiety": 4,
-    "gut": 2
+    "pain": 1
    }
   ]
  },
@@ -647,19 +647,19 @@
    },
    {
     "name": "symetric_body_check_ins_2026-11-14.csv",
-    "bytes": 16437,
+    "bytes": 16148,
     "rows": 76,
-    "preview": "id,created_at,updated_at,entry_date,entered_retroactively,pain_diffuse,edit_count,logged_at,note,fatigue,pain_mechanical,pain_widespread,joint_instability,breathlessness,orthostatic,gut,brain_fog,exhaustion,morning_fatigue,morning_pain_mechanical,morning_orthostatic,morning_logged_at,pain_character,breathlessness_character,pain_sites\n\"body-0\",\"2026-08-16T20:30:00\",\"2026-11-14T12:53:33\",\"2026-08-16\",\"false\",\"false\",\"0\",\"2026-08-16T20:30:00\",\"\",\"6\",\"5\",\"3\",\"7\",\"2\",\"4\",\"4\",\"6\",\"6\",\"7\",\"6\",\"7\",\"2026-08-16T08:15:00\",\"aching\",\"\",\"shoulder (L, front)\"\n\"body-1\",\"2026-08-17T20:30:00\",\"2026-11-14T12:53:33\",\"2026-08-17\",\"false\",\"false\",\"0\",\"2026-08-17T20:30:00\",\"\",\"7\",\"5\",\"4\",\"5\",\"3\",\"3\",\"5\",\"4\",\"4\",\"6\",\"6\",\"6\",\"2026-08-17T08:15:00\",\"aching\",\"\",\"knee (R, front)\"\n\"body-2\",\"2026-08-18T20:30:00\",\"2026-11-14T12:53:33\",\"2026-08-18\",\"false\",\"false\",\"0\",\"2026-08-18T20:30:00\",\"\",\"6\",\"5\",\"5\",\"4\",\"2\",\"4\",\"4\",\"4\",\"7\",\"8\",\"6\",\"6\",\"2026-08-18T08:15:00\",\"aching\",\"\",\"shoulder (L, front)\""
+    "preview": "id,created_at,updated_at,entry_date,entered_retroactively,pain_diffuse,edit_count,logged_at,note,fatigue,pain_mechanical,pain_widespread,joint_instability,breathlessness,orthostatic,brain_fog,exhaustion,morning_fatigue,morning_pain_mechanical,morning_orthostatic,morning_logged_at,pain_character,breathlessness_character,pain_sites\n\"body-0\",\"2026-08-16T20:30:00\",\"2026-11-14T12:53:00\",\"2026-08-16\",\"false\",\"false\",\"0\",\"2026-08-16T20:30:00\",\"\",\"6\",\"5\",\"4\",\"7\",\"2\",\"4\",\"6\",\"6\",\"7\",\"6\",\"7\",\"2026-08-16T08:15:00\",\"aching\",\"\",\"shoulder (L, front)\"\n\"body-1\",\"2026-08-17T20:30:00\",\"2026-11-14T12:53:00\",\"2026-08-17\",\"false\",\"false\",\"0\",\"2026-08-17T20:30:00\",\"\",\"7\",\"5\",\"6\",\"5\",\"3\",\"3\",\"4\",\"4\",\"6\",\"6\",\"6\",\"2026-08-17T08:15:00\",\"aching\",\"\",\"knee (R, front)\"\n\"body-2\",\"2026-08-18T20:30:00\",\"2026-11-14T12:53:00\",\"2026-08-18\",\"false\",\"false\",\"0\",\"2026-08-18T20:30:00\",\"\",\"6\",\"5\",\"6\",\"4\",\"2\",\"4\",\"4\",\"7\",\"8\",\"6\",\"6\",\"2026-08-18T08:15:00\",\"aching\",\"\",\"shoulder (L, front)\""
    },
    {
     "name": "symetric_body_events_2026-11-14.csv",
     "bytes": 974,
     "rows": 8,
-    "preview": "id,created_at,updated_at,event_date,event_type,entered_retroactively,character,sites\n\"event-8-subluxation\",\"2026-08-24T20:40:00\",\"2026-11-14T12:53:33\",\"2026-08-24\",\"subluxation\",\"false\",\"\",\"knee (R)\"\n\"event-16-palpitations\",\"2026-09-01T20:40:00\",\"2026-11-14T12:53:33\",\"2026-09-01\",\"palpitations\",\"false\",\"\",\"\"\n\"event-22-presyncope\",\"2026-09-07T20:40:00\",\"2026-11-14T12:53:33\",\"2026-09-07\",\"presyncope\",\"false\",\"\",\"\""
+    "preview": "id,created_at,updated_at,event_date,event_type,entered_retroactively,character,sites\n\"event-8-subluxation\",\"2026-08-24T20:40:00\",\"2026-11-14T12:53:00\",\"2026-08-24\",\"subluxation\",\"false\",\"\",\"knee (R)\"\n\"event-16-palpitations\",\"2026-09-01T20:40:00\",\"2026-11-14T12:53:00\",\"2026-09-01\",\"palpitations\",\"false\",\"\",\"\"\n\"event-22-presyncope\",\"2026-09-07T20:40:00\",\"2026-11-14T12:53:00\",\"2026-09-07\",\"presyncope\",\"false\",\"\",\"\""
    },
    {
     "name": "symetric_export_2026-11-14.json",
-    "bytes": 136572,
+    "bytes": 135376,
     "rows": null,
     "preview": "{\n  \"exported_at\": \"2026-11-14T01:00:00.000Z\",\n  \"date_range\": {\n    \"from\": \"2026-08-16\",\n    \"to\": \"2026-11-14\"\n  },\n  \"baselines\": {\n    \"anxiety\": 4,\n    \"concentration\": 6,\n    \"energy\": 5,\n    \"mood\": 7,\n    \"sensory_sensitivity\": 3\n  },\n  \"check_ins\": [\n    {\n      \"date\": \"2026-08-16\",\n      \"time\": \"08:54\",\n      \"status\": \"completed\","
    }
@@ -1422,9 +1422,9 @@
      4,
      4.5,
      5.5,
-     5,
-     5,
-     6.5
+     5.5,
+     6,
+     6
     ],
     "meta": "base 4.5, first 30d 5.0 → last 30d 4.8, 76/90 days",
     "arrow": "→"
@@ -1523,7 +1523,7 @@
      4.5,
      3,
      3,
-     3,
+     4,
      3.5,
      3
     ],
@@ -1535,101 +1535,101 @@
     "label": "Widespread pain",
     "area": "body",
     "tracked": true,
-    "baseline": 4,
+    "baseline": 2.5,
     "values": [
-     3,
      4,
-     5,
-     5,
+     6,
+     6,
+     6,
      5,
      6,
      4,
-     4,
-     3,
-     3,
-     4,
-     4,
-     null,
-     4,
-     3,
-     4,
-     4,
-     3,
-     4,
-     3,
-     3,
-     3,
-     3,
-     null,
-     3,
-     3,
-     null,
-     5,
-     3,
-     5,
-     5,
-     5,
      5,
      4,
-     3,
-     3,
-     3,
-     null,
      4,
-     3,
-     3,
-     3,
-     3,
-     2,
-     4,
-     3,
-     3,
-     null,
-     3,
-     4,
-     3,
-     3,
-     3,
-     null,
-     3,
-     3,
-     null,
-     null,
      5,
      5,
      null,
-     null,
-     null,
-     null,
-     4,
+     5,
      3,
+     4,
      4,
      4,
      3,
      2,
-     4,
-     4,
-     4,
-     4,
+     3,
+     2,
+     2,
+     null,
+     1,
+     1,
      null,
      3,
      3,
      3,
+     5,
+     3,
+     4,
+     3,
+     4,
+     5,
+     5,
+     null,
+     6,
+     4,
+     6,
+     4,
+     5,
+     3,
+     5,
+     4,
+     4,
+     null,
      3,
      4,
      2,
+     2,
+     2,
+     null,
+     2,
+     2,
+     null,
+     null,
      4,
      4,
      null,
+     null,
+     null,
+     null,
+     3,
+     2,
+     3,
+     3,
+     2,
+     1,
+     3,
+     3,
+     3,
+     3,
+     null,
+     2,
+     2,
+     2,
+     1,
+     3,
+     1,
+     2,
      4,
+     null,
+     3,
+     4,
+     2,
      5,
      4,
-     5,
-     5,
-     5
+     4
     ],
-    "meta": "base 4.0, first 30d 4.0 → last 30d 4.0, 76/90 days",
-    "arrow": "→"
+    "meta": "base 2.5, first 30d 4.0 → last 30d 3.0, 76/90 days",
+    "arrow": "↓"
    },
    {
     "key": "joint_instability",
@@ -1726,8 +1726,8 @@
      3,
      3,
      3,
-     4,
-     3
+     3,
+     2
     ],
     "meta": "base 3.0, first 30d 5.0 → last 30d 4.0, 76/90 days",
     "arrow": "↓"
@@ -1827,8 +1827,8 @@
      3,
      3,
      2,
-     2,
-     2
+     1,
+     1
     ],
     "meta": "base 2.0, first 30d 2.0 → last 30d 2.0, 76/90 days",
     "arrow": "→"
@@ -1927,9 +1927,9 @@
      4.5,
      5,
      5.5,
-     4,
      5.5,
-     5.5
+     5,
+     4
     ],
     "meta": "base 5.0, first 30d 4.5 → last 30d 5.0, 76/90 days",
     "arrow": "↑"
@@ -1938,102 +1938,11 @@
     "key": "gut",
     "label": "Gut",
     "area": "body",
-    "tracked": true,
-    "baseline": 2,
-    "values": [
-     4,
-     5,
-     4,
-     5,
-     5,
-     5,
-     3,
-     4,
-     4,
-     5,
-     4,
-     4,
-     null,
-     3,
-     3,
-     4,
-     4,
-     4,
-     2,
-     1,
-     2,
-     2,
-     1,
-     null,
-     2,
-     1,
-     null,
-     1,
-     2,
-     1,
-     3,
-     2,
-     2,
-     2,
-     5,
-     5,
-     5,
-     null,
-     5,
-     5,
-     6,
-     5,
-     5,
-     5,
-     4,
-     5,
-     3,
-     null,
-     2,
-     3,
-     2,
-     3,
-     2,
-     null,
-     1,
-     3,
-     null,
-     null,
-     1,
-     2,
-     null,
-     null,
-     null,
-     null,
-     2,
-     2,
-     2,
-     4,
-     2,
-     2,
-     2,
-     1,
-     2,
-     2,
-     null,
-     2,
-     3,
-     3,
-     2,
-     2,
-     3,
-     1,
-     3,
-     null,
-     2,
-     2,
-     1,
-     2,
-     1,
-     2
-    ],
-    "meta": "base 2.0, first 30d 4.0 → last 30d 2.0, 76/90 days",
-    "arrow": "↓"
+    "tracked": false,
+    "baseline": null,
+    "values": [],
+    "meta": null,
+    "arrow": null
    },
    {
     "key": "brain_fog",
@@ -2131,7 +2040,7 @@
      3,
      3,
      3,
-     4
+     5
     ],
     "meta": "base 3.5, first 30d 4.0 → last 30d 4.0, 76/90 days",
     "arrow": "→"
@@ -2231,8 +2140,8 @@
      5,
      6,
      4,
-     6,
-     5
+     5,
+     4
     ],
     "meta": "base 5.0, first 30d 5.0 → last 30d 5.0, 76/90 days",
     "arrow": "→"
@@ -2337,8 +2246,8 @@
      "key": "orthostatic",
      "label": "Dizziness",
      "hint": "Lightheaded or greying out when you stand up, or your heart racing.",
-     "low": "Fine",
-     "high": "Rough"
+     "low": "None",
+     "high": "Severe"
     },
     {
      "key": "gut",
@@ -2358,7 +2267,7 @@
      "key": "exhaustion",
      "label": "End of day exhaustion",
      "hint": "Right now, this evening, at the end of it.",
-     "low": "Fine",
+     "low": "None",
      "high": "Wrung out"
     }
    ],
