@@ -76,6 +76,8 @@ const home = defineCollection({
         week6Added: z.string(),
         noScript: z.string(),
       }),
+      // Week 5: the line above the app's finding card.
+      findingLabel: z.string(),
       reportTitle: z.string(),
       reportMine: z.string(),
       reportAll: z.string(),

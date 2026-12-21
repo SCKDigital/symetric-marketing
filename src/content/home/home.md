@@ -73,7 +73,7 @@ journey:
       get: 'Patterns, each with its count and how sure it is.'
     - when: Day 90
       title: You hand your doctor the report
-      text: 'The clearest findings come first, each with how sure it is. Every page says correlation is not causation.'
+      text: 'The clearest findings come first, each with how sure it is. Every page says correlation is not causation. You don’t have to wait for day 90: you can make a report any time. The first patterns usually show up after about a month, and each one gets surer as the days add up.'
       do: Hand it over.
       get: 'A page your GP can read in two minutes, with the full report behind it.'
   captions:
@@ -82,9 +82,10 @@ journey:
     untracked: 'The sample doesn’t track {list}, so it stays empty here: your check-ins would be its first days.'
     week1: 'Seven days in. Each lane is one measure: the thicker the ribbon, the higher the score.'
     week3: 'The dashed outline on each lane is typical, worked out from the check-ins so far.'
-    week6: 'Sensory overwhelm, weeks 1 to 5: Wednesdays stay bright, the other days are dimmed.'
-    week6Added: 'Sensory overwhelm isn’t on your list, so it’s added from the sample for this step. Wednesdays stay bright; the other days are dimmed.'
+    week6: 'Five weeks in date order. The Wednesdays are in there, but they’re hard to pick out by eye.'
+    week6Added: 'Sensory overwhelm isn’t on your list, so it’s shown from the sample for this step. Five weeks in date order: the Wednesdays are hard to pick out by eye.'
     noScript: 'The sample’s five mind measures over {days} days. Thicker means higher; a darker column is a day with no check-in.'
+  findingLabel: What the app shows
   reportTitle: Page 1 of your report
   reportMine: 'Findings from the sample, for the measures on your list.'
   reportAll: 'None of the sample’s findings are on your list, so here are all three. Your own report shows yours.'

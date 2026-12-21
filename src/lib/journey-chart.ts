@@ -10,8 +10,6 @@
 // What each part is for, so the steps can show and hide it by class:
 //   .jr-drawn  the ribbons and their gaps, revealed left to right by clip-path
 //   .jr-typ    each lane's typical level, as a dashed outline
-//   .jr-wed    a veil over every day but Wednesday before the first pattern,
-//              on the Sensory overwhelm lane only
 //   .jr-gapl   an outline round each day with no check-in
 //   .jr-you    the visitor's own check-in, outlined, as day 1
 
@@ -54,7 +52,7 @@ function lanePaths(values: (number | null)[], mid: number): string {
   return out.join("");
 }
 
-/** Wednesday day indices in the days before the sample's first pattern (first-pattern.json; it starts on a Sunday, 16 Aug 2026). */
+/** Wednesday day indices in the days before the sample's first pattern (first-pattern.json; it starts on a Sunday, 16 Aug 2026). The journey labels them under the lane. */
 export function wednesdays(firstDate: string, days = firstPattern.days): Set<number> {
   const start = new Date(`${firstDate}T00:00:00Z`).getUTCDay();
   const set = new Set<number>();
@@ -65,10 +63,8 @@ export function wednesdays(firstDate: string, days = firstPattern.days): Set<num
 export function buildChart(rows: JourneyRow[], opts: { days: number; firstDate: string; entry?: Record<string, number> | null }): string {
   const W = opts.days * DAY;
   const H = rows.length * LANE;
-  const wed = wednesdays(opts.firstDate);
   const drawn: string[] = [];
   const typ: string[] = [];
-  const veil: string[] = [];
   const gapl: string[] = [];
   const you: string[] = [];
 
@@ -86,9 +82,6 @@ export function buildChart(rows: JourneyRow[], opts: { days: number; firstDate: 
         const h = half(r.baseline);
         typ.push(`<path d="M0,${f(mid - h)}H${W}M0,${f(mid + h)}H${W}"/>`);
       }
-      if (r.key === "sensory_sensitivity") {
-        for (let d = 0; d < 42; d++) if (!wed.has(d)) veil.push(`<rect x="${d * DAY}" y="${y0}" width="${DAY}" height="${LANE}"/>`);
-      }
     }
     const v = opts.entry?.[r.key];
     if (v != null) {
@@ -99,7 +92,6 @@ export function buildChart(rows: JourneyRow[], opts: { days: number; firstDate: 
 
   return `<svg class="jr-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`
     + `<g class="jr-drawn">${drawn.join("")}</g>`
-    + `<g class="jr-wed">${veil.join("")}</g>`
     + `<g class="jr-typ">${typ.join("")}</g>`
     + `<g class="jr-gapl">${gapl.join("")}</g>`
     + `<g class="jr-you">${you.join("")}</g>`

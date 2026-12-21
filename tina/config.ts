@@ -174,6 +174,7 @@ export default defineConfig({
               str("week6Added", "Week 5, when Sensory overwhelm isn't picked"),
               str("noScript", "Without JavaScript", {}, "{days} is filled in."),
             ]),
+            str("findingLabel", "Week 5: line above the app's finding card"),
             str("reportTitle", "Day 90: report heading"),
             str("reportMine", "Report note, findings on their list"),
             str("reportAll", "Report note, none on their list"),

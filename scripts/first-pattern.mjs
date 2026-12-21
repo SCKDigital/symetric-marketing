@@ -33,6 +33,10 @@ const MIN_SPAN_DAYS = 28;
 const MIN_CHECKINS_PER_DOW = 3;
 const MIN_DIFFERENCE = 1.5;
 const MIN_WEEKS = 4;
+const SOLID_DIFFERENCE = 2.5;
+const SOLID_WEEKS = 6;
+// The app's confidence words (CONFIDENCE_COPY in src/lib/pattern-findings.ts).
+const GRADE_WORD = { solid: "Clear", partial: "Likely" };
 const DOW_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 const { builtFor, tables } = JSON.parse(readFileSync(resolve(app, "src/lib/demo/aisha-tables.json"), "utf8"));
@@ -126,6 +130,9 @@ const data = {
     weekCount: best.weekCount,
     consistentWeeks: best.consistentWeeks,
     dayCount: best.dayCount,
+    // How sure the app says it is: the detector's quality() rule.
+    grade: best.difference >= SOLID_DIFFERENCE && best.weekCount >= SOLID_WEEKS ? "solid" : "partial",
+    confidence: GRADE_WORD[best.difference >= SOLID_DIFFERENCE && best.weekCount >= SOLID_WEEKS ? "solid" : "partial"],
   },
   dots: answered.map((c) => [
     Math.round((dayOf(c.scheduled_date) + timeOfDay(c.scheduled_at)) * 100) / 100,

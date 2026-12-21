@@ -8,6 +8,12 @@
 // pattern, the first week the app would report it from the sample's days), then page 1 of the report. Its lanes are whatever is on the list
 // in the check-in section above (OneTap.astro). Nothing is sent or stored.
 //
+// Week 5 shows two things the app really shows, and nothing else: the
+// Sensory overwhelm lane for the first five weeks, in date order, with the
+// Wednesdays named under it; and the app's own day-of-week finding card
+// (symetric-native: DayOfWeekPatternCard, FindingCard and CompareBars). If
+// that card changes in the app, change .jr-fc here to match.
+//
 // The link to that section is read-only: this reads its chips (aria-pressed)
 // and answers when they're clicked. OneTap's header lists the attributes this
 // depends on; if its markup changes, check this still follows it.
@@ -23,7 +29,7 @@
 import ev from "../data/evidence.json";
 import firstPattern from "../data/first-pattern.json";
 import { inline } from "../lib/inline";
-import { buildChart, colourOf, type JourneyRow } from "../lib/journey-chart";
+import { buildChart, colourOf, wednesdays, type JourneyRow } from "../lib/journey-chart";
 
 interface Step { when: string; title: string; text: string; do: string; get: string }
 interface Props {
@@ -31,6 +37,7 @@ interface Props {
   lede: string;
   steps: Step[];
   captions: { day1Saved: string; day1Unsaved: string; untracked: string; week1: string; week3: string; week6: string; week6Added: string; noScript: string };
+  findingLabel: string;
   reportTitle: string;
   reportMine: string;
   reportAll: string;
@@ -55,6 +62,14 @@ const defaultKeys = rowsAll.filter((r) => r.area === "mind" && r.values.length).
 const defaultRows = rowsAll.filter((r) => defaultKeys.includes(r.key));
 const missed = defaultRows[0].values.filter((v) => v == null).length;
 const pat = firstPattern.pattern;
+// Where each Wednesday of the first five weeks sits along the lane, as a share of its width.
+const wedMarks = [...wednesdays(sp.dates[0])].sort((a, b) => a - b).map((d) => ((d + 0.5) / firstPattern.days) * 100);
+// The finding as the app words it (DayOfWeekPatternCard and dayOfWeekFindings in symetric-native).
+const higher = pat.standoutAvg > pat.comparisonAvg ? "higher" : "lower";
+const fcSentence = `${firstPattern.label} is ${higher} on ${pat.dayName}s`;
+const fcEvidence = `Observed in ${pat.consistentWeeks} of ${pat.weekCount} weeks`;
+const fcDots = pat.grade === "solid" ? 3 : 2;
+const pctOf = (v: number) => Math.min(100, Math.max(2, v * 10));
 
 const vars: Record<string, string | number> = {
   days: DAYS, missed, dayName: pat.dayName, consistent: pat.consistentWeeks, weeks: pat.weekCount, standout: pat.standoutAvg, comparison: pat.comparisonAvg,
@@ -114,7 +129,23 @@ const json = JSON.stringify({
           <div class="jr-plot" data-jr-plot set:html={buildChart(defaultRows, { days: DAYS, firstDate: sp.dates[0] })} />
         </div>
         <div class="jr-axis" aria-hidden="true"><span data-jr-axis>Day 1</span><span data-jr-axis>Day 30</span><span data-jr-axis>Day 60</span><span data-jr-axis>Day 90</span></div>
+        <div class="jr-weds" aria-hidden="true">{wedMarks.map((x) => <span style={`left:${x.toFixed(2)}%`}>{pat.dayName.slice(0, 3)}</span>)}</div>
         <figcaption id="jr-cap" class="fine" data-jr-cap>{fill(c.noScript)}</figcaption>
+
+        <div class="jr-finding">
+          <span class="jr-finding-label">{p.findingLabel}</span>
+          <div class="jr-app">
+            <div class="jr-fc">
+              <p class="jr-fc-s"><i></i><span>{fcSentence}</span></p>
+              <div class="jr-bars" role="img" aria-label={`${pat.dayName}s average ${pat.standoutAvg.toFixed(1)}, other days average ${pat.comparisonAvg.toFixed(1)}`}>
+                <div class="jr-bar is-standout"><span>{pat.dayName}s</span><i><b style={`width:${pctOf(pat.standoutAvg)}%`}></b></i><em>{pat.standoutAvg.toFixed(1)}</em></div>
+                <div class="jr-bar"><span>Other days</span><i><b style={`width:${pctOf(pat.comparisonAvg)}%`}></b></i><em>{pat.comparisonAvg.toFixed(1)}</em></div>
+              </div>
+              <span class="jr-fc-e">{fcEvidence}</span>
+              <span class="jr-conf"><span aria-hidden="true">{[1, 2, 3].map((n) => <i class={n <= fcDots ? "is-on" : ""}></i>)}</span>{pat.confidence}</span>
+            </div>
+          </div>
+        </div>
 
         <div class="jr-report" data-jr-report hidden>
           <div class="jr-head"><b>{p.reportTitle}</b><span class="jr-tag">Sample data</span></div>
@@ -138,7 +169,7 @@ const json = JSON.stringify({
   const raw = document.getElementById("jr-data")?.textContent;
   if (root && raw) {
     const data = JSON.parse(raw) as {
-      rows: JourneyRow[]; days: number; firstDate: string; defaultKeys: string[]; sensoryKey: string;
+      rows: JourneyRow[]; days: number; patternDays: number; firstDate: string; defaultKeys: string[]; sensoryKey: string;
       findings: { label: string; html: string; needs: string[]; conf: string; evidence: string }[];
       when: string[]; captions: string[]; reportMine: string; reportAll: string; noData: string; fromSample: string;
     };
@@ -162,10 +193,11 @@ const json = JSON.stringify({
     const AXIS = axis.map((a) => a.textContent ?? "");
     const AXIS_ZOOM = ["Day 1", "Day 5", "Day 10", "Day 14"];
     // A week is a sliver of 90 days; so week 1 shows the first two weeks,
-    // and the visitor's own check-in (day 1) is a column you can see.
+    // and the visitor's own check-in (day 1) is a column you can see. Week 5
+    // shows just its five weeks, so each Wednesday is wide enough to name.
     function applyZoom() {
       const svg = plot.querySelector<SVGSVGElement>("svg");
-      if (svg) svg.setAttribute("viewBox", `0 0 ${(step === 0 ? ZOOM : data.days) * DAY} ${svg.viewBox.baseVal.height}`);
+      if (svg) svg.setAttribute("viewBox", `0 0 ${(step === 0 ? ZOOM : step === 2 ? data.patternDays : data.days) * DAY} ${svg.viewBox.baseVal.height}`);
       axis.forEach((a, k) => { a.textContent = (step === 0 ? AXIS_ZOOM : AXIS)[k]; });
     }
 
@@ -203,7 +235,8 @@ const json = JSON.stringify({
     const draw = () => {
       const picked = pickedKeys();
       addedSensory = step === 2 && !picked.includes(data.sensoryKey);
-      const want = addedSensory ? [...picked, data.sensoryKey] : picked;
+      // Week 5 is about one measure: its lane alone, whatever is on the list.
+      const want = step === 2 ? [data.sensoryKey] : picked;
       const rows = data.rows.filter((r) => want.includes(r.key));
       const next = rows.map((r) => r.key).join() + JSON.stringify(entry);
       if (next === sig) return;
@@ -353,16 +386,44 @@ const json = JSON.stringify({
   .jr-plot :global(.jr-svg) { display: block; width: 100%; height: calc(var(--lane) * var(--lanes)); }
   .jr-plot :global(.jr-gap) { fill: var(--card); }
   .jr-plot :global(.jr-drawn) { transition: clip-path 900ms cubic-bezier(.22, 1, .36, 1); }
-  .jr-plot :global(.jr-wed rect) { fill: var(--band); }
   .jr-plot :global(.jr-typ path) { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
   .jr-plot :global(.jr-gapl rect) { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
   .jr-plot :global(.jr-you rect) { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
-  .jr-plot :global(.jr-typ), .jr-plot :global(.jr-wed), .jr-plot :global(.jr-gapl) { opacity: 0; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1); }
-  .jr[data-step="1"] .jr-plot :global(.jr-typ), .jr[data-step="2"] .jr-plot :global(.jr-typ) { opacity: .9; }
-  .jr[data-step="2"] .jr-plot :global(.jr-wed) { opacity: .78; }
+  .jr-plot :global(.jr-typ), .jr-plot :global(.jr-gapl) { opacity: 0; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1); }
+  .jr[data-step="1"] .jr-plot :global(.jr-typ) { opacity: .9; }
 
   .jr-axis { display: flex; justify-content: space-between; margin-left: 162px; font-size: 13px; color: var(--ink-2); }
   .jr-stage figcaption { min-height: 3em; }
+
+  /* Week 5: one lane, full width and taller, its label above it, the
+     Wednesdays named underneath, then the app's own finding card. */
+  .jr-weds, .jr-finding { display: none; }
+  .jr.is-live[data-step="2"] .jr-chart { --lane: 72px; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .jr.is-live[data-step="2"] .jr-labels :global(li) { height: auto; }
+  .jr.is-live[data-step="2"] .jr-axis { display: none; }
+  .jr.is-live[data-step="2"] .jr-stage figcaption { min-height: 0; }
+  .jr.is-live[data-step="2"] .jr-weds { display: block; position: relative; height: 18px; margin-top: -8px; }
+  .jr-weds span { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; line-height: 18px; color: var(--ink-2); }
+  .jr.is-live[data-step="2"] .jr-finding { display: flex; flex-direction: column; gap: 8px; }
+  .jr-finding-label { font-size: 13px; color: var(--ink); }
+  /* The app's screen colour behind the card, so the card reads as the app's. */
+  .jr-app { background: var(--paper); border-radius: 22px; padding: 16px; }
+  .jr-fc { background: var(--band); border: 1px solid var(--rule); border-radius: 22px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .jr-fc-s { display: flex; align-items: flex-start; gap: 8px; font-size: 17px; line-height: 22px; font-weight: 600; color: var(--ink); }
+  .jr-fc-s i { width: 9px; height: 9px; border-radius: 4.5px; background: var(--sensory); flex: none; margin-top: 7px; }
+  .jr-bars { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 2px; }
+  .jr-bar { display: flex; align-items: center; gap: 10px; }
+  .jr-bar span { width: 92px; flex: none; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+  .jr-bar i { flex: 1; height: 10px; border-radius: 5px; background: var(--card); overflow: hidden; }
+  .jr-bar b { display: block; height: 10px; border-radius: 5px; background: var(--dot); }
+  .jr-bar em { width: 30px; flex: none; text-align: right; font-style: normal; font-size: 15px; line-height: 20px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .jr-bar.is-standout span, .jr-bar.is-standout em { color: var(--ink); font-weight: 600; }
+  .jr-bar.is-standout b { background: var(--sensory); }
+  .jr-fc-e, .jr-conf { font-size: 13px; line-height: 18px; color: var(--ink-2); }
+  .jr-conf { display: flex; align-items: center; gap: 6px; }
+  .jr-conf > span { display: flex; gap: 3px; }
+  .jr-conf i { width: 7px; height: 7px; box-sizing: border-box; border-radius: 3.5px; border: 1px solid var(--ink-2); }
+  .jr-conf i.is-on { background: var(--ink-2); }
 
   /* Day 90: page 1 of the report takes the chart's place. */
   .jr-report { display: flex; flex-direction: column; gap: 14px; }
@@ -387,6 +448,10 @@ const json = JSON.stringify({
     /* A steady height, so the line that picks the step doesn't move. */
     .jr-chart { --lane: clamp(11px, calc(190px / var(--lanes)), 38px); grid-template-columns: 132px minmax(0, 1fr); gap: 8px; }
     .jr-stage figcaption { min-height: 6em; }
+    .jr.is-live[data-step="2"] .jr-chart { --lane: 52px; }
+    .jr-app { padding: 10px; border-radius: 18px; }
+    .jr-fc { padding: 12px 14px; border-radius: 18px; gap: 6px; }
+    .jr-fc-s { font-size: 15px; }
     .jr-labels :global(li) { font-size: 12px; }
     .jr-labels :global(small) { display: none; }
     .jr-axis { margin-left: 140px; font-size: 12px; }
