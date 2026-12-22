@@ -777,3 +777,16 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
   .read-page { padding-left: 38px; }
   .read-mark { left: 0; }
 }
+
+/* "Who can see what" on /your-data: one row per party, the party in ink. On a
+   phone each row stacks, name over answer, so nothing scrolls sideways. */
+.who-sees table { margin-top: 16px; font-size: 16px; }
+.who-sees thead th { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.who-sees tbody th { width: 34%; padding-right: 20px; color: var(--ink); font-weight: 700; }
+.who-sees td { color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 600px) {
+  .who-sees thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .who-sees tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .who-sees tbody th, .who-sees td { display: block; width: auto; padding: 0; border: 0; }
+  .who-sees td { margin-top: 4px; }
+}
