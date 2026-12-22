@@ -2,13 +2,25 @@
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 // Ordered by what Aisha asks before she'd install anything: what her
 // clinician gets, whether they'll take it seriously, what it asks of her,
-// where her data goes, and what it costs. For your GP (one page) replaced The
-// first six weeks on 2026-12-19: the homepage journey now tells the first
-// weeks, and "will my GP take it seriously?" had no answer in the menu. The
-// full method, For clinicians, stays in the footer.
+// where her data goes, and what it costs.
+//
+// "Who it's for" (2026-12-22) is the one menu that opens. The first question a
+// visitor has, "is this for someone like me?", was only answered in the
+// footer. It holds the footer column's six links, and For your GP moved into
+// it so the row stays at six. It opens on click or tap, never on hover; on a
+// phone it is a labelled group that is already open inside the menu.
+const whoFor = [
+  { href: "/for-adhd", label: "ADHD" },
+  { href: "/for-pots", label: "POTS" },
+  { href: "/for-me-cfs", label: "ME/CFS and long COVID" },
+  { href: "/for-anxiety", label: "Anxiety, and other things too" },
+  { href: "/for-your-gp", label: "Your GP" },
+  { href: "/for-clinicians", label: "Clinicians" },
+];
+const inWhoFor = whoFor.some((l) => l.href === currentPath);
 const links = [
   { href: "/report", label: "Sample report" },
-  { href: "/for-your-gp", label: "For your GP" },
+  { group: "Who it's for", items: whoFor },
   { href: "/what-it-tracks", label: "What it tracks" },
   { href: "/your-data", label: "Your data" },
   { href: "/#get", label: "Price" },
@@ -32,9 +44,24 @@ const links = [
         <span></span>
       </label>
       <div class="navlinks">
-        {links.map((l) => (
-          <a href={l.href} aria-current={currentPath === l.href ? "page" : undefined}>{l.label}</a>
-        ))}
+        {links.map((l) =>
+          "group" in l ? (
+            <div class="nav-group">
+              <button type="button" class:list={["nav-group-btn", { current: inWhoFor }]} aria-expanded="false" aria-controls="nav-who">
+                {l.group}
+                <span class="nav-caret" aria-hidden="true"></span>
+              </button>
+              <span class="nav-group-label" id="nav-who-label">{l.group}</span>
+              <div class="nav-group-panel" id="nav-who" role="group" aria-labelledby="nav-who-label">
+                {l.items.map((i) => (
+                  <a href={i.href} aria-current={currentPath === i.href ? "page" : undefined}>{i.label}</a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a href={l.href} aria-current={currentPath === l.href ? "page" : undefined}>{l.label}</a>
+          )
+        )}
         <!-- Comfort mode, as in the app: warmer colours, larger text, and on
              this site no motion. The last item in the links on wide screens;
              the last menu row on a phone. -->
@@ -53,6 +80,88 @@ const links = [
   @media (min-width: 901px) {
     .navlinks { grid-column: 2; grid-row: 1; }
     .nav-cta { grid-column: 3; grid-row: 1; }
+  }
+  /* Just above the phone layout the row is tight: closer links, one line each. */
+  @media (min-width: 901px) and (max-width: 1000px) {
+    .navlinks { gap: 18px; font-size: 14px; white-space: nowrap; }
+  }
+  /* Who it's for. Wide screens: a button that opens a small panel under it.
+     Without the script the panel opens while focus is inside the group. */
+  .nav-group { position: relative; }
+  .nav-group-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font: inherit;
+    cursor: pointer;
+  }
+  .nav-group-btn:hover, .nav-group-btn.current, .nav-group-btn[aria-expanded="true"] { color: var(--ink); }
+  .nav-caret {
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .nav-group-btn[aria-expanded="true"] .nav-caret { margin-top: 3px; transform: rotate(-135deg); }
+  .nav-group-label { display: none; }
+  .nav-group-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 14px);
+    left: -18px;
+    z-index: 300;
+    min-width: 270px;
+    padding: 8px;
+    border-radius: var(--r-tile);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .nav-group.open .nav-group-panel,
+  .nav-group:not(.js):focus-within .nav-group-panel { display: grid; }
+  .nav-group-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .nav-group-panel a:hover, .nav-group-panel a[aria-current="page"] { background: var(--band); }
+  /* Phones: no second tap. The group sits open inside the menu under its
+     label, and its links are indented rows like the others. */
+  @media (max-width: 900px) {
+    .nav-group-btn { display: none; }
+    .nav-group-label {
+      display: block;
+      padding: 14px 2px 6px;
+      border-top: 1px solid var(--rule);
+      color: var(--ink-2);
+      font-size: 14px;
+    }
+    .nav-group-panel {
+      display: grid;
+      position: static;
+      min-width: 0;
+      padding: 0 0 6px 14px;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+    .nav-group-panel a {
+      padding: 0 2px;
+      border-top: 0;
+      border-radius: 0;
+      white-space: normal;
+    }
+    .nav-group-panel a:hover, .nav-group-panel a[aria-current="page"] { background: none; }
+    .nav-group-panel a[aria-current="page"] { font-weight: 700; }
   }
   /* Comfort mode's larger type leaves no room on a small phone for the name
      beside the button; the mark stays, and the name is still read out. */
@@ -84,4 +193,30 @@ const links = [
     sync();
     window.dispatchEvent(new CustomEvent("symetric:theme", { detail: next }));
   });
+
+  // Who it's for: opens and closes on click, closes on Escape, on a click
+  // anywhere else, and when focus leaves it.
+  const group = document.querySelector<HTMLElement>(".nav-group");
+  const btn = group?.querySelector<HTMLButtonElement>(".nav-group-btn");
+  if (group && btn) {
+    group.classList.add("js");
+    const set = (open: boolean) => {
+      group.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    btn.addEventListener("click", () => set(!group.classList.contains("open")));
+    document.addEventListener("click", (e) => {
+      if (!group.contains(e.target as Node)) set(false);
+    });
+    group.addEventListener("focusout", (e) => {
+      const to = (e as FocusEvent).relatedTarget as Node | null;
+      if (to && !group.contains(to)) set(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && group.classList.contains("open")) {
+        set(false);
+        btn.focus();
+      }
+    });
+  }
 </script>
