@@ -325,9 +325,11 @@ const json = JSON.stringify({
 
   .jr-steps { list-style: none; margin: 0; padding: 0; }
   .jr-step { padding: 28px 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-  .jr.is-live .jr-step { min-height: 72vh; justify-content: center; opacity: .45; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1); }
+  /* Each step needs scroll room for the pinned chart to change, but capped
+     in px so a tall or zoomed-out window doesn't open 1,000 px gaps. */
+  .jr.is-live .jr-step { min-height: min(72vh, 600px); justify-content: center; opacity: .45; transition: opacity 280ms cubic-bezier(.22, 1, .36, 1); }
   .jr.is-live .jr-step.is-on { opacity: 1; }
-  .jr.is-live .jr-step:first-child { min-height: 52vh; justify-content: flex-start; }
+  .jr.is-live .jr-step:first-child { min-height: min(52vh, 440px); justify-content: flex-start; }
   /* Scannable at a glance (2026-12-22): a small "when", then the step's point
      as one figure at display size, the same type as the "It's not just you"
      figures but without their card, then one line saying what it counts.
