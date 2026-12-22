@@ -64,6 +64,42 @@ export default defineConfig({
             description: "Small label shown above the title on the page (optional).",
           },
           {
+            // Who-it's-for pages only (src/content.config.ts has the same
+            // shape). Leave empty on every other page. Not required, because
+            // most pages have none.
+            type: "object",
+            name: "condition",
+            label: "Condition page (who-it's-for pages only)",
+            description: "Fills the shared condition-page layout. The body holds only “What fits”.",
+            fields: [
+              opt("intro", "Opening paragraph", { component: "textarea" }, MARKS),
+              opt("fact", "One line from the research (optional)", { component: "textarea" }, MARKS),
+              {
+                type: "object",
+                name: "picture",
+                label: "Picture from the sample report",
+                description: "Cut by scripts/who-pictures.py. Must be a real report page.",
+                fields: [
+                  opt("src", "Image path"),
+                  { type: "number", name: "page", label: "Report page number" },
+                  opt("alt", "Alt text", { component: "textarea" }),
+                  opt("caption", "Caption", { component: "textarea" }, MARKS),
+                ],
+              },
+              opt("soon", "When you'll see something", { component: "textarea" }, MARKS),
+              opt("appointment", "At the appointment", { component: "textarea" }, MARKS),
+              opt("limits", "What it won't do", { component: "textarea" }, MARKS),
+              {
+                type: "object",
+                name: "related",
+                label: "Also see",
+                list: true,
+                ui: { itemProps: (i: any) => ({ label: i?.label }) },
+                fields: [opt("label", "Link text"), opt("href", "Link")],
+              },
+            ],
+          },
+          {
             type: "rich-text",
             name: "body",
             label: "Body",
@@ -335,6 +371,11 @@ export default defineConfig({
 // one line.
 function str(name: string, label: string, ui: Record<string, unknown> = {}, description?: string): any {
   return { type: "string", name, label, required: true, description, ui };
+}
+
+// Like str, but not required: for the condition group, which most pages leave empty.
+function opt(name: string, label: string, ui: Record<string, unknown> = {}, description?: string): any {
+  return { type: "string", name, label, description, ui };
 }
 
 function group(name: string, label: string, fields: any[]): any {

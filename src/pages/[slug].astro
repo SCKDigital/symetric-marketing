@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ConditionPage from "../components/ConditionPage.astro";
 
 export async function getStaticPaths() {
   const pages = await getCollection("pages");
@@ -27,6 +28,11 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
 ---
 
 <BaseLayout title={`symetric: ${page.data.title}`} description={page.data.description}>
+  {page.data.condition ? (
+    <ConditionPage title={page.data.title} subline={subline} c={page.data.condition}>
+      <Content />
+    </ConditionPage>
+  ) : (
   <div class="shell">
     <section class="page-head">
       <h1>{page.data.title}</h1>
@@ -36,4 +42,5 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
       <Content />
     </div>
   </div>
+  )}
 </BaseLayout>

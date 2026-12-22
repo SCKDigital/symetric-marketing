@@ -7,6 +7,21 @@ const pages = defineCollection({
     title: z.string(),
     description: z.string(),
     label: z.string().optional(),
+    // Who-it's-for pages only. When present, [slug].astro lays the page out
+    // as a condition page (ConditionPage.astro): the body holds "What fits",
+    // everything else comes from here so every condition page keeps the same
+    // order. Text fields take **bold** and [links](/url).
+    condition: z
+      .object({
+        intro: z.string(),
+        fact: z.string().optional(),
+        picture: z.object({ src: z.string(), page: z.number(), alt: z.string(), caption: z.string() }),
+        soon: z.string(),
+        appointment: z.string(),
+        limits: z.string(),
+        related: z.array(z.object({ label: z.string(), href: z.string() })),
+      })
+      .optional(),
   }),
 });
 
