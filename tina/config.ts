@@ -191,11 +191,17 @@ export default defineConfig({
           ]),
           group("wontTell", "5. What symetric won't tell you, and the price", [
             str("heading", "Heading"),
-            cards("tiles", "Six tiles"),
+            cards("tiles", "Five tiles"),
             str("priceText", "Line under the price", { component: "textarea" }, `${MARKS} {later} is replaced by the later price from the Price block.`),
             str("soonHeading", "Before the app is in the stores: heading"),
             str("soonText", "Before the app is in the stores: text"),
             str("soonButton", "Before the app is in the stores: button"),
+          ]),
+          group("yourData", "Your record stays yours (where the data lives)", [
+            str("heading", "Heading"),
+            str("text", "Text", { component: "textarea" }, MARKS),
+            str("buttonLabel", "Button to /your-data"),
+            str("linkLabel", "Link to /privacy"),
           ]),
           group("price", "Price", [
             str("heading", "Heading"),

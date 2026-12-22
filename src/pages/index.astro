@@ -74,6 +74,18 @@ const founderRest = founderMatch?.[2]?.trim() || null;
     <!-- ============ 5. WHAT SYMETRIC WON'T TELL YOU, AND THE PRICE ============ -->
     <WontTell {...c.wontTell} price={c.price} />
 
+    <!-- ============ YOUR RECORD STAYS YOURS (links to /your-data) ============ -->
+    <section class="sec yd" aria-labelledby="yd-h">
+      <h2 id="yd-h">{c.yourData.heading}</h2>
+      <div class="yd-body">
+        <p class="muted" set:html={inline(c.yourData.text)} />
+        <div class="yd-actions">
+          <a class="btn btn-ghost" href="/your-data">{c.yourData.buttonLabel}</a>
+          <a class="yd-link" href="/privacy">{c.yourData.linkLabel}</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 6. YOUR EXPERIENCE IS EVIDENCE ============ -->
     <section class="sec close6" aria-labelledby="founder-h">
       <div>
@@ -105,6 +117,19 @@ const founderRest = founderMatch?.[2]?.trim() || null;
      they read as links without shouting over the buttons above. */
   .trust :global(a) { color: inherit; text-decoration: underline; text-decoration-color: var(--dot); text-underline-offset: 3px; }
   .trust :global(a:hover) { color: var(--ink); text-decoration-color: currentColor; }
+  /* Your record stays yours: one band on the surface step, heading beside
+     the words. Words only, no picture: none shows where data lives. */
+  .yd { margin-top: 96px; padding: 56px; background: var(--band); border-radius: var(--r-card); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+  .yd h2 { margin-top: 0; }
+  .yd-body { display: flex; flex-direction: column; gap: 24px; }
+  .yd-body p { font-size: 18px; line-height: 1.55; }
+  .yd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .yd-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; text-underline-offset: 3px; }
+  @media (max-width: 900px) {
+    .yd { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 20px; margin-top: 64px; }
+    .yd-body p { font-size: 17px; }
+    .yd-actions { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
   .close6 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 56px; align-items: start; padding-bottom: 48px; }
   .close6 h2 { margin-top: 0; max-width: 12em; }
   .faq6-h { font-size: 14px; color: var(--ink-2); margin-bottom: 4px; }

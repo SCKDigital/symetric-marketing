@@ -1,5 +1,5 @@
 ---
-// "What symetric won't tell you": six things it leaves out on purpose, and the
+// "What symetric won't tell you": five things it leaves out on purpose, and the
 // price beside them. Replaced "What's the catch?" and the Your data cards on
 // 2026-12-19: the honest limits are the trust case, so they sit with the money.
 //
@@ -63,6 +63,8 @@ const priceLine = inline(p.priceText.replace("{later}", p.price.later ?? ""));
   .wt-grid { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 24px; align-items: stretch; }
   .wt-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .wt-tiles li { background: var(--band); border-radius: var(--r-tile, 22px); padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  /* An odd last tile takes the whole row, so five tiles leave no hole. */
+  .wt-tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .wt-tiles h3 { font-size: 20px; line-height: 1.3; }
   .wt-tiles p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 

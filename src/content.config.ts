@@ -91,12 +91,15 @@ const home = defineCollection({
     // The price line takes {later} from the price block.
     wontTell: z.object({
       heading: z.string(),
-      tiles: z.array(titled).length(6),
+      tiles: z.array(titled).length(5),
       priceText: z.string(),
       soonHeading: z.string(),
       soonText: z.string(),
       soonButton: z.string(),
     }),
+    // Your record stays yours: where the data lives, in one band, with
+    // /your-data and /privacy beside it. Replaced the sixth won't-tell tile.
+    yourData: z.object({ heading: z.string(), text: z.string(), buttonLabel: z.string(), linkLabel: z.string() }),
     price: z.object({
       heading: z.string(),
       text: z.string(),

@@ -115,12 +115,15 @@ wontTell:
       text: 'No streaks to break. A bad fortnight still counts.'
     - title: Whether you’re fine.
       text: 'A level at your typical is typical for you, never “good”.'
-    - title: Anything to an advertiser.
-      text: 'Your entries sit in your own encrypted account in Sydney. Never sold, no ads, and no AI reads them. Export or delete them any time. [Where they go](/your-data)'
   priceText: 'You pay once and that’s it. No subscription, no ads, nothing held back. [Full refund](/guarantee) if it’s no use to you. The one condition: check in at least twice a day on any 28 of your first 60 days, and a one-tap check-in on a bad day counts. It’s {later} for new buyers. Once you’ve bought, there’s nothing more to pay.'
   soonHeading: 'Coming soon to the App Store and Google Play, in Australia only for now.'
   soonText: 'Leave your email and you’ll hear once, the day it’s out. Nothing else.'
   soonButton: Tell me when
+yourData:
+  heading: Your record stays yours.
+  text: 'Your entries sit in your own encrypted account in Sydney, under Australian law. **Never sold, no ads, and no AI reads them.** Export or delete everything, any time.'
+  buttonLabel: Where your data goes
+  linkLabel: Read the privacy policy
 price:
   heading: One-off payment. No subscription, no ads.
   text: 'AU$9.99 is the launch price, for anyone who buys by 31 March 2027. From 1 April 2027 it''s AU$19.99 for new buyers. If you buy at launch, you keep that price. Australia only for now. The guarantee: check in at least twice a day on any 28 of your first 60 days. A one-tap check-in on a bad day counts. If it’s no use to you, [get a full refund](/guarantee), no questions asked.'
