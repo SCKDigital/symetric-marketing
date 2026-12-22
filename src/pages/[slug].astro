@@ -32,7 +32,7 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
       <h1>{page.data.title}</h1>
       {subline && <p class="page-subline">{subline}</p>}
     </section>
-    <div class="prose sec-tight" style="padding-top:32px">
+    <div class:list={["prose", "sec-tight", { "prose-wide": page.id === "report" }]} style="padding-top:32px">
       <Content />
     </div>
   </div>

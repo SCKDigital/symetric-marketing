@@ -691,10 +691,61 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .plain-tiles span { font-size: 15px; }
 .plain-tiles .btn { align-self: flex-start; margin-top: auto; }
 
-/* The rest of the basic report, read in place (/report). */
-.report-rest { margin-top: 6px; }
-.report-rest summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.report-rest img { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: var(--r-paper); filter: var(--page-dim); }
+/* /report, rebuilt 2026-12-22 for a doctor reading first: the page is wider
+   than other prose pages so a report page and its notes sit side by side.
+   Plain paragraphs and headings keep the reading width. */
+.prose-wide { max-width: 1120px; }
+.prose-wide > p, .prose-wide > h2, .prose-wide > .report-open { max-width: 760px; }
+.prose-wide > h2 { margin-top: 64px; }
+.rp-lede { margin: 0; font-size: 20px; line-height: 1.45; color: var(--ink); }
+.rp-facts { gap: 12px; }
+.rp-facts > div { background: var(--band); border-radius: var(--r-tile); padding: 20px; }
+.rp-where { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+
+/* The basic report, page by page. Five radio buttons choose the page, so it
+   works without a script and with the arrow keys; the labels are the tabs. */
+.rp { margin-top: 20px; }
+.rp-in { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.rp-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.rp-tabs label, .rp-step label { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1.5px var(--dot); color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; }
+#rp1:checked ~ .rp-tabs label[for="rp1"], #rp2:checked ~ .rp-tabs label[for="rp2"], #rp3:checked ~ .rp-tabs label[for="rp3"], #rp4:checked ~ .rp-tabs label[for="rp4"], #rp5:checked ~ .rp-tabs label[for="rp5"] { background: var(--fill); color: var(--on-fill); box-shadow: none; }
+#rp1:focus-visible ~ .rp-tabs label[for="rp1"], #rp2:focus-visible ~ .rp-tabs label[for="rp2"], #rp3:focus-visible ~ .rp-tabs label[for="rp3"], #rp4:focus-visible ~ .rp-tabs label[for="rp4"], #rp5:focus-visible ~ .rp-tabs label[for="rp5"] { outline: 3px solid var(--brand); outline-offset: 2px; }
+.rp-panel { display: none; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 20px; }
+#rp1:checked ~ .rp-p1, #rp2:checked ~ .rp-p2, #rp3:checked ~ .rp-p3, #rp4:checked ~ .rp-p4, #rp5:checked ~ .rp-p5 { display: grid; }
+.rp-panel .read-page { margin-top: 0; }
+.rp-notes h3 { margin: 2px 0 0; font-size: 22px; line-height: 1.25; }
+.rp-notes .read-list { margin-top: 16px; }
+.rp-step { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+@media (max-width: 900px) { .rp-panel { grid-template-columns: minmax(0, 1fr); } }
+
+/* Two versions, and the comprehensive report's sections in order. */
+.rp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 20px; }
+.rp-two > div { background: var(--band); border-radius: var(--r-tile); padding: 24px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.rp-two p { margin: 0; font-size: 16px; }
+.rp-two-h b { font-size: 20px; margin-right: 6px; }
+.rp-two a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.rp-order { background: var(--band); border-radius: var(--r-tile); padding: 20px 24px 8px; margin-top: 12px; }
+.rp-order-h { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.prose .rp-order ol { margin: 0; padding-left: 0; list-style: none; counter-reset: rp; }
+.prose .rp-order li { counter-increment: rp; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 4px 20px; margin: 0; padding: 12px 0; border-top: 1px solid var(--rule); }
+.rp-order li b::before { content: counter(rp) ". "; }
+.rp-order li span { font-size: 15.5px; }
+@media (max-width: 700px) { .prose .rp-order li { grid-template-columns: minmax(0, 1fr); } }
+
+/* The part of /report that speaks to the person tracking. */
+.rp-yours { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; margin-top: 72px; }
+.rp-yours-text { display: flex; flex-direction: column; gap: 16px; }
+.rp-yours h2, .rp-yours p { margin: 0; }
+.rp-yours .report-phone { margin: 0 auto; max-width: 300px; }
+.rp-dl { margin: 0; }
+.rp-dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.rp-dl dt { font-weight: 700; color: var(--ink); }
+.rp-dl dd { margin: 0; font-size: 16px; }
+.rp-yours .cta-row { margin-top: 4px; }
+.rp-close { margin-top: 72px; margin-bottom: 0; align-items: flex-start; }
+.rp-close p { margin: 0; max-width: 40em; }
+@media (max-width: 800px) { .rp-yours { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .rp-dl > div { grid-template-columns: minmax(0, 1fr); } }
 
 /* "In brief" at the top of /for-clinicians, and a line quoted from the report. */
 .in-brief { background: var(--band); border-radius: var(--r-card); padding: 28px; display: flex; flex-direction: column; gap: 18px; margin-bottom: 36px; }
