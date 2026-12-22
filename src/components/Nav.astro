@@ -10,20 +10,22 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 // or tap, never on hover; on a phone it is a labelled group that is already
 // open inside the menu.
 //
-// Two audiences, kept apart (2026-12-22). The first list is for the person
-// tracking, widest door first: no diagnosis at all, then "it's probably
-// anxiety" (the homepage's own opening), then the named conditions. The second
-// is for whoever is handed the report, under its own label, and each link says
-// what it is: under "Who it's for", "Your GP" and "Clinicians" read as two
-// professions the app was for, when one is a one-page note and the other the
-// full method.
+// Two audiences, kept apart (2026-12-22), each under its own label. "For you"
+// is for the person tracking, widest door first: no diagnosis at all, then
+// "it's probably anxiety" (the homepage's own opening), then the named
+// conditions, mind before body. "For your doctor" is for whoever is handed the
+// report, and each link says what it is: under "Who it's for", "Your GP" and
+// "Clinicians" read as two professions the app was for, when one is a one-page
+// note and the other the full method.
 const whoFor = [
   { href: "/for-no-diagnosis", label: "No diagnosis yet" },
   { href: "/for-anxiety", label: "Anxiety, and other things too" },
+  { href: "/for-mood", label: "Mood disorders" },
+  { href: "/for-adhd", label: "ADHD" },
+  { href: "/for-autism", label: "Autism" },
   { href: "/for-pots", label: "POTS" },
   { href: "/for-hypermobility", label: "Hypermobility and EDS" },
   { href: "/for-me-cfs", label: "ME/CFS and long COVID" },
-  { href: "/for-adhd", label: "ADHD" },
 ];
 const forDoctor = [
   { href: "/for-your-gp", label: "A one-page note for your GP" },
@@ -65,6 +67,7 @@ const links = [
               </button>
               <span class="nav-group-label" id="nav-who-label">{l.group}</span>
               <div class="nav-group-panel" id="nav-who" role="group" aria-labelledby="nav-who-label">
+                <span class="nav-sub-label nav-sub-first">For you</span>
                 {l.items.map((i) => (
                   <a href={i.href} aria-current={currentPath === i.href ? "page" : undefined}>{i.label}</a>
                 ))}
@@ -158,6 +161,10 @@ const links = [
     color: var(--ink-2);
     font-size: 14px;
   }
+  .nav-sub-label.nav-sub-first { margin-top: 0; padding-top: 8px; border-top: 0; }
+  /* Ten rows and two labels: on a short screen the panel scrolls instead of
+     running off the bottom. */
+  @media (min-width: 901px) { .nav-group-panel { max-height: calc(100vh - 96px); overflow-y: auto; } }
   /* Phones: no second tap. The group sits open inside the menu under its
      label, and its links are indented rows like the others. */
   @media (max-width: 900px) {
@@ -187,6 +194,7 @@ const links = [
     .nav-group-panel a:hover, .nav-group-panel a[aria-current="page"] { background: none; }
     .nav-group-panel a[aria-current="page"] { font-weight: 700; }
     .nav-sub-label { margin-top: 4px; padding: 10px 2px 2px; border-top: 0; }
+    .nav-sub-label.nav-sub-first { margin-top: 0; padding-top: 4px; }
   }
   /* Comfort mode's larger type leaves no room on a small phone for the name
      beside the button; the mark stays, and the name is still read out. */
