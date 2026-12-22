@@ -124,6 +124,8 @@ const tracks = defineCollection({
     heading: z.string(),
     lede: z.string(),
     tiers: z.array(z.object({ name: z.string(), status: z.string(), on: z.boolean() })),
+    // What a day of it asks, under the always-on/optional card.
+    effort: z.string(),
     core: z.object({
       eyebrow: z.string(),
       heading: z.string(),
@@ -131,6 +133,13 @@ const tracks = defineCollection({
       mindText: z.string(),
       sleepTitle: z.string(),
       sleepText: z.string(),
+      // The eight mind measures, each with the app's own description (in code),
+      // how every measure is scored, and one sample finding per card.
+      mindListHeading: z.string(),
+      scoring: z.string(),
+      mindReport: z.string(),
+      sleepReport: z.string(),
+      eventsReport: z.string(),
       // Fitting check-ins around a working day, and events on the timeline.
       dayTitle: z.string(),
       dayText: z.string(),
@@ -152,7 +161,10 @@ const tracks = defineCollection({
       mapText: z.string(),
       painWords: z.array(z.string()),
       note: z.string(),
+      bodyReport: z.string(),
     }),
+    // What it doesn't track, beside how the reminders work.
+    limits: z.object({ heading: z.string(), items: z.array(z.string()) }),
     cycle: z.object({ eyebrow: z.string(), heading: z.string(), text: z.string(), callout: z.array(z.string()) }),
     closing: z.object({ heading: z.string(), tryLabel: z.string(), reportLabel: z.string() }),
   }),

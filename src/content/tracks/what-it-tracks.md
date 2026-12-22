@@ -1,6 +1,6 @@
 ---
 seoTitle: "symetric: What it tracks"
-seoDescription: "Mind and sleep, every day. Body and cycle if you want them. Exactly what symetric asks you, and what it deliberately doesn't do."
+seoDescription: "Mind and sleep, every day. Body and cycle if you want them. Exactly what symetric asks you, how each answer is scored, what it shows, and what it doesn't track."
 eyebrow: What it tracks
 heading: Mind and sleep every day. Body and cycle if they’re part of it.
 lede: Start with how your head is and how you slept. Add your body or your cycle when you want the fuller picture. Nothing here asks you to name a condition.
@@ -17,14 +17,20 @@ tiers:
   - name: Cycle
     status: Optional
     on: false
+effort: '**About twenty seconds a check-in.** Three a day by default, or two or four. Sleep once a day, and body once each evening if you add it.'
 core:
   eyebrow: The core
   heading: Mind and sleep. Always on.
   mindTitle: Mind
-  mindText: Short check-ins through the day, three by default, inside hours you set. **Because by 9pm, you’ve forgotten what 11am felt like.** Pick 2 of the 8 or all of them, and change them whenever you like.
+  mindText: Short check-ins through the day, three by default, inside hours you set. **Because by 9pm, you’ve forgotten what 11am felt like.** Pick 2 of the 8 below or all of them, and change them whenever you like.
   sleepTitle: Sleep
   sleepText: "Once a day: how you slept, and how many hours if you want to add that. It sits apart from the 8. **Skip it on the days you need to. Nothing breaks.**"
-  dayTitle: Around a working day
+  mindListHeading: The eight mind measures
+  scoring: '**How it’s scored.** Mind measures are rated 1 to 10, and body measures 0 to 10. Sleep is one of five, from very poor to very well. For anxiety, irritability, sensory overwhelm and every body measure, higher means a harder day. For mood, energy, concentration, motivation and social battery, higher means a better one. Everything is compared with your own typical level, never with anyone else’s.'
+  mindReport: 'Anxiety stayed above baseline for 7 days.'
+  sleepReport: 'After a poor night, concentration ran 2.9 points lower the next day, and energy 2.2 lower.'
+  eventsReport: 'Anxiety decreased by 2.7 points in the 21 days after a dose change (12 logged days before, 20 after).'
+  dayTitle: How reminders work
   dayText: "In a meeting when one’s due? Snooze it for five minutes, or move it to later. Missed it entirely? It waits on Today as “from earlier today”. Something happen between check-ins? Add one whenever you like. **Do not disturb has its own hours**, and reminders only ever say a check-in is ready."
   eventsTitle: What was going on
   eventsText: "Add a dose change, a new therapist or a house move as a dated event. It sits on the same timeline as your check-ins, so **when something shifts, you and your doctor can see what else was happening that week**. Notes you write show up next to the patterns they belong to."
@@ -90,6 +96,16 @@ body:
     - throbbing
     - stiff
   note: Body tracking is newer than the mind side. Everything here works today, and we’re still refining it.
+  bodyReport: 'Dizziness tends to be higher first thing than by evening, holding true on 58 of 59 days. And widespread pain and anxiety tend to rise and fall together.'
+limits:
+  heading: What it doesn’t track
+  items:
+    - Heart rate or blood pressure
+    - Steps, or anything from a watch or wearable
+    - Apple Health or Google Fit
+    - Your location
+    - Your period, beyond the date it starts
+    - Anything you didn’t tell it
 cycle:
   eyebrow: Optional, for context
   heading: Day 1. Nothing more.

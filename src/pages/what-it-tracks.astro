@@ -11,17 +11,18 @@ if (!entry) throw new Error("src/content/tracks/what-it-tracks.md is missing");
 const c = entry.data;
 
 // Each mind domain shown in its own colour, the only place on the site where
-// a colour sits next to the name it stands for. These are the app's names,
-// not copy, so they stay in code.
+// a colour sits next to the name it stands for. The names and descriptions are
+// the app's own (symetric-native src/lib/settings-domains.ts, ALL_DOMAINS, as
+// Settings shows them), not copy, so they stay in code.
 const mindDomains = [
-  { name: "Mood", c: "var(--mood)" },
-  { name: "Energy", c: "var(--energy)" },
-  { name: "Anxiety", c: "var(--anxiety)" },
-  { name: "Concentration", c: "var(--concentration)" },
-  { name: "Irritability", c: "var(--irritability)" },
-  { name: "Social battery", c: "var(--social)" },
-  { name: "Sensory overwhelm", c: "var(--sensory)" },
-  { name: "Motivation", c: "var(--motivation)" },
+  { name: "Mood", c: "var(--mood)", detail: "How low or good your mood is." },
+  { name: "Energy", c: "var(--energy)", detail: "How depleted or energised you feel, in body and mind." },
+  { name: "Anxiety", c: "var(--anxiety)", detail: "Tension, worry, or a sense of unease." },
+  { name: "Concentration", c: "var(--concentration)", detail: "Your ability to focus and follow through on tasks." },
+  { name: "Irritability", c: "var(--irritability)", detail: "How easily things bother you, and how on edge you feel." },
+  { name: "Social battery", c: "var(--social)", detail: "How much energy you have left for other people." },
+  { name: "Sensory overwhelm", c: "var(--sensory)", detail: "How much sounds, lights, textures, or other sensory input is affecting you." },
+  { name: "Motivation", c: "var(--motivation)", detail: "Drive and initiative to start or complete things." },
 ];
 ---
 
@@ -33,6 +34,7 @@ const mindDomains = [
           <p class="eyebrow">{c.eyebrow}</p>
           <h1>{c.heading}</h1>
           <p class="lede" set:html={inline(c.lede)} />
+          <p class="effort" set:html={inline(c.effort)} />
         </div>
         <div class="card" style="padding:6px 24px" aria-label="What symetric can track, and whether each is always on or optional">
           {c.tiers.map((t) => (
@@ -56,35 +58,39 @@ const mindDomains = [
          measurement, so they have none. -->
     <section class="sec" aria-labelledby="core-h">
       <h2 id="core-h" style="margin-top:0">{c.core.heading}</h2>
+      <p class="muted" style="font-size:18px;line-height:1.5;max-width:38em;margin-top:16px" set:html={inline(c.core.quiet)} />
       <div class="grid-2" style="margin-top:32px">
         <div class="card">
           <h3>{c.core.mindTitle}</h3>
           <p set:html={inline(c.core.mindText)} />
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">
-            {mindDomains.map((d) => (
-              <span class="chip" style="display:inline-flex;align-items:center;gap:7px"><i style={`width:8px;height:8px;border-radius:50%;background:${d.c}`}></i>{d.name}</span>
-            ))}
-          </div>
+          <p class="in-report"><b>In the sample report</b>{c.core.mindReport}</p>
         </div>
         <div class="card acc-sleep">
           <h3><i class="mark" aria-hidden="true"></i>{c.core.sleepTitle}</h3>
           <p set:html={inline(c.core.sleepText)} />
+          <p class="in-report"><b>In the sample report</b>{c.core.sleepReport}</p>
         </div>
       </div>
-      <!-- How check-ins bend around a day, and the dated events every pattern
-           is read against. Both apply to mind and body alike. -->
-      <div class="grid-2" style="margin-top:16px">
-        <div class="card">
-          <h3>{c.core.dayTitle}</h3>
-          <p set:html={inline(c.core.dayText)} />
-        </div>
-        <div class="card">
-          <h3>{c.core.eventsTitle}</h3>
-          <p set:html={inline(c.core.eventsText)} />
-          <div class="chips">{c.core.events.map((e) => <span class="chip">{e}</span>)}</div>
-        </div>
+
+      <h3 class="sub">{c.core.mindListHeading}</h3>
+      <ul class="areas">
+        {mindDomains.map((d) => (
+          <li>
+            <b><i class="dot-m" style={`background:${d.c}`} aria-hidden="true"></i>{d.name}</b>
+            <span>{d.detail}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="scoring" set:html={inline(c.core.scoring)} />
+
+      <!-- The dated events every pattern is read against; they apply to mind
+           and body alike. -->
+      <div class="card" style="margin-top:32px">
+        <h3>{c.core.eventsTitle}</h3>
+        <p set:html={inline(c.core.eventsText)} />
+        <div class="chips">{c.core.events.map((e) => <span class="chip">{e}</span>)}</div>
+        <p class="in-report"><b>In the sample report</b>{c.core.eventsReport}</p>
       </div>
-      <p class="muted" style="font-size:20px;line-height:1.5;max-width:34em;margin-top:40px" set:html={inline(c.core.quiet)} />
     </section>
 
     <!-- ============ BODY ============ -->
@@ -92,19 +98,8 @@ const mindDomains = [
       <h2 id="body-h" style="margin-top:0">{c.body.heading}</h2>
       <p class="muted" style="margin-top:16px;max-width:40em;font-size:18px" set:html={inline(c.body.intro)} />
 
-      <!-- When it asks: evening, morning, in the moment -->
-      <div class="grid-3 swipe" style="margin-top:36px">
-        {c.body.rhythm.map((r) => (
-          <div class="card">
-            <small class="when">{r.when}</small>
-            <h3>{r.title}</h3>
-            <p set:html={inline(r.text)} />
-          </div>
-        ))}
-      </div>
-
-      <!-- What you can rate -->
-      <h3 class="sub">{c.body.domainsHeading}</h3>
+      <!-- What you can rate, first; then when it's asked. -->
+      <h3 class="sub" style="margin-top:36px">{c.body.domainsHeading}</h3>
       <ul class="areas">
         {c.body.domains.map((d) => (
           <li>
@@ -113,6 +108,16 @@ const mindDomains = [
           </li>
         ))}
       </ul>
+
+      <div class="grid-3 swipe" style="margin-top:40px">
+        {c.body.rhythm.map((r) => (
+          <div class="card">
+            <small class="when">{r.when}</small>
+            <h3>{r.title}</h3>
+            <p set:html={inline(r.text)} />
+          </div>
+        ))}
+      </div>
 
       <!-- Events and the body map -->
       <div class="grid-2" style="margin-top:40px">
@@ -127,7 +132,22 @@ const mindDomains = [
         </div>
       </div>
 
-      <p class="fine" style="margin-top:24px" set:html={inline(c.body.note)} />
+      <p class="in-report" style="margin-top:24px"><b>In the sample report</b>{c.body.bodyReport}</p>
+      <p class="fine" style="margin-top:16px" set:html={inline(c.body.note)} />
+    </section>
+
+    <!-- ============ WHAT IT DOESN'T TRACK, AND REMINDERS ============ -->
+    <section class="sec" aria-labelledby="limits-h">
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="limits-h" class="h3-size">{c.limits.heading}</h2>
+          <ul class="limits">{c.limits.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div class="card">
+          <h2 class="h3-size">{c.core.dayTitle}</h2>
+          <p set:html={inline(c.core.dayText)} />
+        </div>
+      </div>
     </section>
 
     <!-- ============ CYCLE ============ -->
@@ -162,7 +182,20 @@ const mindDomains = [
   .areas b { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; font-weight: 700; color: var(--ink); }
   .areas .badge { font-size: 11px; padding: 3px 8px; }
   .areas span:not(.badge) { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-2); }
-  .grid-2 .card .chips { margin-top: 16px; }
+  .grid-2 .card .chips, .card .chips { margin-top: 16px; }
+  .effort { margin-top: 16px; font-size: 16px; color: var(--ink-2); max-width: 34em; }
+  .effort :global(b), .effort :global(strong) { color: var(--ink); }
+  .dot-m { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .scoring { margin-top: 24px; max-width: 46em; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .scoring :global(b), .scoring :global(strong) { color: var(--ink); }
+  /* One real finding per block, from the sample report: what this input turns
+     into. A quiet strip at the bottom of the card, never a data colour. */
+  .in-report { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .in-report b { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  .h3-size { margin-top: 0; font-size: 22px; line-height: 1.2; }
+  .h3-size + p { margin-top: 12px; }
+  .limits { margin: 14px 0 0; padding-left: 1.2em; color: var(--ink-2); }
+  .limits li + li { margin-top: 6px; }
 
   @media (max-width: 900px) { .areas { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 560px) { .areas { grid-template-columns: 1fr; } }
