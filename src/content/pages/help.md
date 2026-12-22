@@ -10,7 +10,7 @@ Can’t find it here? [Send a message](/support) or email [support@symetric.app]
 
 ### Which phones does it work on?
 
-iPhone and Android phones. There’s no iPad, tablet or web version. The [demo](/demo) runs in a browser so you can try it first, on sample data.
+iPhone and Android phones. There’s no iPad, tablet or web version. The [demo](/demo) runs in a browser so you can try it first, on the sample: 90 days of made-up check-ins.
 
 ### Is it available outside Australia?
 
@@ -46,7 +46,7 @@ Check in at least twice a day on any 28 of your first 60 days. If it’s no use 
 
 ### How long does a check-in take?
 
-About twenty seconds, two to four times a day, inside hours you set. Body check-ins, if you track your body, are once in the evening, with an optional short one in the morning.
+About twenty seconds, three times a day by default (you can choose two or four), inside hours you set. Body check-ins, if you track your body, are once in the evening, with an optional short one in the morning.
 
 ### What if I miss check-ins?
 
@@ -76,7 +76,7 @@ Usually it’s a phone setting. [Work through the list](/notifications).
 
 ### Will my GP actually read it?
 
-Page 1 takes about two minutes, and there’s [a one-page note for them](/for-your-gp) to print or send with it. You can [read a sample report](/report) before you install anything.
+Page 1 takes about two minutes, and there’s [a one-page note for them](/for-your-gp) to print or send with it. You can [read the sample report](/report) before you install anything.
 
 ### How long before the report says anything?
 

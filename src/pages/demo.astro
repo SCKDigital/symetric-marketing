@@ -18,15 +18,15 @@ import { DEMO_URL } from "../lib/demo";
 // Prepare with the appointment and Aisha's two questions. If the demo
 // changes what it opens on, change them here too.
 const title = "Try the demo: symetric";
-const description = "Try the symetric app in your browser, on 90 days of sample check-ins. Nothing you type leaves the page.";
+const description = "Try the symetric app in your browser, on the sample: 90 days of made-up check-ins. Nothing you type leaves the page.";
 ---
 
 <BaseLayout title={title} description={description}>
   <div class="shell">
     <section class="demo-page" aria-labelledby="demo-h">
       <div class="demo-intro">
-        <h1 id="demo-h">Try it on our sample data.</h1>
-        <p class="lede">This is the real app, running in your browser on 90 days of sample check-ins. The person in it isn’t real. Nothing you type leaves the page, and Reset starts it fresh.</p>
+        <h1 id="demo-h">Try it on the sample data.</h1>
+        <p class="lede">This is the real app, running in your browser on the sample: 90 days of made-up check-ins, not a real person’s. Nothing you type leaves the page, and Reset starts it fresh.</p>
         <p class="fine">The app is about 3 MB and only loads when you tap Try the app.</p>
       </div>
 
@@ -39,21 +39,21 @@ const description = "Try the symetric app in your browser, on 90 days of sample 
           <p data-demo-status-text>Loading the demo</p>
         </div>
         <iframe src={`${DEMO_URL}/demo`} title="The symetric app, running on sample data" loading="lazy" allow="clipboard-write"></iframe>
-        <p class="fine demo-fallback">Not loading? <a href={`${DEMO_URL}/demo`} target="_blank" rel="noopener">Open the demo in its own tab</a>, or <a href="/symetric-sample-report-basic.pdf">read the sample report</a> instead.</p>
+        <p class="fine demo-fallback">Not loading? <a href={`${DEMO_URL}/demo`} target="_blank" rel="noopener">Open the demo in its own tab</a>, or <a href="/report">read the sample report</a> instead.</p>
       </div>
 
       <div class="demo-guide">
         <h2>Three things to look at</h2>
         <ol class="demo-steps">
           <li><b>Log the check-in that’s due.</b> Move a slider or two and save. That’s all a check-in asks.</li>
-          <li><b>Open Insights.</b> It leads with morning dizziness, found in the sample check-ins.</li>
+          <li><b>Open Insights.</b> It leads with morning dizziness, found in the sample.</li>
           <li><b>Open Prepare.</b> The next appointment, and the two questions to ask.</li>
         </ol>
 
         <div class="demo-next">
           <h2>Then see what goes to the clinician.</h2>
           <div class="cta-row">
-            <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf">Read the sample report</a>
+            <a class="btn btn-primary" href="/report">Read the sample report</a>
             <a class="btn btn-ghost" href="/#get">Get the app</a>
           </div>
         </div>

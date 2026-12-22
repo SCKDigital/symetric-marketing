@@ -3,30 +3,30 @@ seoTitle: 'symetric: Your experience is evidence'
 seoDescription: 'A symptom tracker for people still waiting for answers. Track only what you experience, in mind and body, twenty seconds at a time, and hand your clinician a record they can read.'
 hero:
   heading: 'Hand your clinician the last three months, not the last three days.'
-  lede: 'For people still waiting for answers. You track only what you experience, in mind and body, and it becomes a record you can show.'
+  lede: 'symetric is an app for people still waiting for answers. You track only what you experience, in mind and body together, and it becomes a record you can show.'
   tryLabel: Try the demo
   reportLabel: Read the sample report
   trust:
     - '[No diagnosis needed to start](/help#do-i-need-a-diagnosis)'
     - '[Mind and body on one record](/what-it-tracks)'
     - '[Every finding shows its working](#findings)'
-    - '[AU$9.99 once, no subscription](#get)'
+    - '[Coming soon in Australia, AU$9.99 once](#get)'
 record:
   gpLabel: What your GP sees
   visit: 'GP, about 10 minutes'
   followUp: Follow-up
   nothing: Nothing recorded between visits
   keptLabel: What you kept
-  caption: 'Thicker means higher. The dashed outline is typical for the sample; a shaded column is a day with no check-in. The appointment days are an example.'
+  caption: 'Sample data: 90 days of made-up check-ins, not a real person’s. Thicker means higher. The dashed outline is each measure’s typical level; a shaded column is a day with no check-in. The two appointments are made up too.'
   tag: Sample data
 oneTap:
   heading: Track only what you experience.
-  lede: 'Nothing is preset and nothing needs a diagnosis. A check-in asks about your list, one question at a time, about twenty seconds. What you tap goes on the record as you said it.'
+  lede: 'Most trackers do mood or body symptoms. Yours don’t take turns, so here mind and body share one record. Nothing is preset and nothing needs a diagnosis. A check-in asks about your list, one question at a time, about twenty seconds. What you tap goes on the record as you said it.'
   listLabel: 'Your list. If you don’t experience it, it’s never asked.'
-  mindLabel: 'Mind (2 to 8), asked a few times a day'
-  bodyLabel: 'Body, if it’s part of it, asked in the evening'
-  minNote: 'At least two mind measures, as in the app.'
-  bodyNote: 'Body measures are their own check-in, once each evening. Change the list any time in Settings.'
+  mindLabel: 'Mind (2 to 8), asked three times a day unless you change it'
+  bodyLabel: 'Body (as many as you need, or none), asked once each evening'
+  minNote: 'The app asks for at least two mind measures. Body is up to you.'
+  bodyNote: 'Body measures are their own check-in, once each evening, and sleep is asked once a day. Change the list any time in Settings.'
   skipLabel: Skip this one
   countLabel: 'Question {i} of {n}'
   todayText: 'Today: {v}. Typical in the sample: {t}.'
@@ -35,7 +35,7 @@ oneTap:
   doneText: 'In the app it joins your own record. Here, it becomes day 1 of the record below.'
   againLabel: Start again
   privacy: Nothing you tap here leaves this page.
-  chartLabel: 'Tap a number. It lands at the end of ninety days of sample data.'
+  chartLabel: 'Tap a number. It lands at the end of the sample’s 90 days.'
 insights:
   - label: What moves with what
     headline: Pain and anxiety move together.
@@ -54,11 +54,11 @@ insights:
     evidence: sleep
 journey:
   heading: From your phone to your doctor’s desk.
-  lede: 'Ninety days of sample check-ins, drawn on the list you picked above. Scroll, and it fills in the way yours would.'
+  lede: 'The sample’s 90 days of check-ins, drawn on the list you picked above. Scroll, and it fills in the way yours would.'
   steps:
     - when: Week 1
-      title: 'Twenty seconds, a few times a day'
-      text: 'One question at a time. On a rough day, answer one and save, or let a check-in go. A missed day stays a gap, and nothing asks you to catch up.'
+      title: 'Twenty seconds, three times a day'
+      text: 'One question at a time. Three check-ins a day is the default, and you can choose two or four. On a rough day, answer one and save, or let a check-in go. A missed day stays a gap, and nothing asks you to catch up.'
       do: 'Answer what’s on your list.'
       get: 'Every check-in on the record, even the one-question ones.'
     - when: Week 3
@@ -70,10 +70,10 @@ journey:
       title: A pattern you couldn’t see
       text: 'In the sample, sensory overwhelm ran higher on {dayName}s in {consistent} of {weeks} weeks: {standout} on average, against {comparison} on other days. The app says what moved and how often. It doesn’t guess why.'
       do: Read one sentence.
-      get: 'Patterns, each with its count and how sure it is.'
+      get: 'Patterns, each with its count and how sure it is: Early, Likely or Clear.'
     - when: Day 90
       title: You hand your doctor the report
-      text: 'The clearest findings come first, each with how sure it is. Every page says correlation is not causation. You don’t have to wait for day 90: you can make a report any time. The first patterns usually show up after about a month, and each one gets surer as the days add up.'
+      text: 'The report is a PDF made on your phone, to print or send: a short version, or everything. The clearest findings come first, and every page says correlation is not causation. You don’t have to wait for day 90: you can make a report any time. The first patterns usually show up after about a month, and each one gets surer as the days add up.'
       do: Hand it over.
       get: 'A page your GP can read in two minutes, with the full report behind it.'
   captions:
@@ -92,12 +92,12 @@ journey:
   noData: no sample data
   fromSample: from the sample
   reportGp: 'Will your GP read it? Page 1 takes about two minutes, and here’s [a one-page note for them](/for-your-gp).'
-  reportFull: Read the full sample report
+  reportFull: Read the sample report
 showMe:
   eyebrow: 'When someone says “show me”'
   alsoLabel: '{i} of {n}. Also found:'
   fromReport: From the sample report.
-  reportLabel: Read the whole sample report
+  reportLabel: Read the sample report
 wontTell:
   heading: What symetric won’t tell you.
   tiles:
@@ -112,9 +112,9 @@ wontTell:
     - title: Whether you’re fine.
       text: 'A level at your typical is typical for you, never “good”.'
     - title: Anything to an advertiser.
-      text: 'Never sold, no ads, and no AI reads your entries. [Where they go](/your-data)'
+      text: 'Your entries sit in your own encrypted account in Sydney. Never sold, no ads, and no AI reads them. Export or delete them any time. [Where they go](/your-data)'
   priceText: 'Once. No subscription, no ads, nothing locked. It’s {later} for new buyers; buy before then and you keep this price. [28-day refund](/guarantee) if it’s no use to you.'
-  soonHeading: Coming soon to the App Store and Google Play.
+  soonHeading: 'Coming soon to the App Store and Google Play, in Australia only for now.'
   soonText: 'Leave your email and you’ll hear once, the day it’s out. Nothing else.'
   soonButton: Tell me when
 price:
@@ -125,7 +125,7 @@ price:
   later: 'AU$19.99 from 1 April 2027'
   terms: Every feature, from day one. No in-app purchases, nothing locked.
   included:
-    - 'Mind and sleep check-ins, plus fatigue, pain and dizziness if your body is part of it'
+    - 'Mind, sleep and body check-ins, for only the measures you choose'
     - 'Comfort mode for bad days: one calm colour, larger text, no countdown, reminders paused if you want, and a one-tap entry'
     - 'Insights from your own baseline, worked out on your phone'
     - 'The full report, as often as you need it'

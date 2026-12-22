@@ -41,7 +41,7 @@ const VISITS = [17, 70].map((d) => `${(((d + 0.5) / DAYS) * 100).toFixed(2)}%`);
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"];
 const day = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
 const missed = rows[0].values.filter((v) => v == null).length;
-const summary = `${DAYS} days of sample check-ins, ${day(sp.dates[0])} to ${day(sp.dates[DAYS - 1])}, as ${rows.length} ribbons: ${rows.map((r) => r.label).join(", ")}. Each is thicker when the score is higher. ${missed} days have no check-in and are left as gaps. Two example appointments are marked, with nothing recorded by the GP between them.`;
+const summary = `${DAYS} days of sample check-ins, ${day(sp.dates[0])} to ${day(sp.dates[DAYS - 1])}, as ${rows.length} ribbons: ${rows.map((r) => r.label).join(", ")}. Each is thicker when the score is higher. ${missed} days have no check-in and are left as gaps. Two made-up appointments are marked, with nothing recorded by the GP between them.`;
 ---
 <figure class="rb" data-rb style={`--lanes:${rows.length}`}>
   <div class="rb-row">

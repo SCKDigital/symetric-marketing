@@ -18,7 +18,7 @@ Once there's enough logged, symetric works out what normal actually looks like f
 
 ## Week 4: a pattern you couldn't see
 
-Four weeks of check-ins is when the first patterns can show up. Which day of the week is hardest. What a poor night does to the next day. Whether something is worse first thing or by evening. They arrive marked *Likely*, with how many days they rest on, and if there isn't enough yet, symetric says so rather than guessing. Miss a few days and it takes a little longer: our sample, which misses about one day in six, shows its first pattern in week 5.
+Four weeks of check-ins is when the first patterns can show up. Which day of the week is hardest. What a poor night does to the next day. Whether something is worse first thing or by evening. They arrive marked *Likely*, with how many days they rest on, and if there isn't enough yet, symetric says so rather than guessing. Miss a few days and it takes a little longer: the sample, which misses about one day in six, shows its first pattern in week 5.
 
 ## Week 6: patterns firm up
 
@@ -26,7 +26,7 @@ With six weeks behind it, a pattern that has kept holding can be marked *Clear*.
 
 ## By your next appointment: you have a record
 
-Something that makes the subjective a little more objective. [Read a real sample report](/report) to see exactly what that looks like on paper.
+Something that makes the subjective a little more objective. [Read the sample report](/report) to see exactly what that looks like on paper.
 
 ## The honest bit
 

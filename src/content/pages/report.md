@@ -6,7 +6,7 @@ label: "No email, no sign-up"
 
 You hand over a dated record instead of trying to remember. The appointment starts from what actually happened over three months, not from how you're feeling in the room that morning, and you don't have to be your own witness for it. Everything else symetric does, the check-ins, the domains you picked, the quiet weeks, exists to build towards that.
 
-We built this sample from three months of made-up data, not a real person's, so you can see exactly what the report looks like and decide if it's worth your time before you install anything. [Download the basic report](/symetric-sample-report-basic.pdf) or [the full one](/symetric-sample-report.pdf). No email address, no account, no sign-up.
+The sample is 90 days of made-up check-ins, not a real person's. We built it so you can see exactly what the report looks like and decide if it's worth your time before you install anything. [Download the basic report](/symetric-sample-report-basic.pdf) or [the comprehensive one](/symetric-sample-report.pdf). No email address, no account, no sign-up.
 
 ## Two versions, and your phone
 
