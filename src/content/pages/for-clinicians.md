@@ -33,6 +33,19 @@ Where we cite clinical evidence, we have drawn it from the populations who actua
 
 ---
 
+<ol class="page-toc">
+  <li><a href="#1-what-the-app-measures">1. What the app measures</a></li>
+  <li><a href="#2-why-frequent-check-ins-rather-than-one-retrospective-form">2. Why frequent check-ins</a></li>
+  <li><a href="#3-personal-baselines-not-population-norms">3. Personal baselines, not population norms</a></li>
+  <li><a href="#4-how-patterns-are-detected">4. How patterns are detected</a></li>
+  <li><a href="#5-connections-between-domains">5. Connections between domains</a></li>
+  <li><a href="#6-what-this-can-and-cannot-tell-you">6. What this can and cannot tell you</a></li>
+  <li><a href="#7-when-self-monitoring-is-a-bad-idea">7. When self-monitoring is a bad idea</a></li>
+  <li><a href="#8-where-the-computation-runs-and-how-data-is-handled">8. Where the computation runs</a></li>
+  <li><a href="#9-a-note-on-optional-cycle-logging">9. Optional cycle logging</a></li>
+  <li><a href="#references">References</a></li>
+</ol>
+
 ## 1. What the app measures
 
 Everything logged is self reported, on a schedule the patient sets rather than one the app imposes.
@@ -121,7 +134,23 @@ This section is stated as plainly in the product as it is here.
 
 ---
 
-## 7. Where the computation runs, and how data is handled
+## 7. When self-monitoring is a bad idea
+
+Asking someone to rate their symptoms several times a day is not a neutral act, and a clinician is entitled to ask whether it does harm. The evidence is reassuring on average, incomplete, and silent on some of the people who use this app.
+
+**On average, monitoring does not appear to move symptoms.** A meta-analysis of eight randomised trials (1,230 participants) of daily or weekly mood monitoring in depression and bipolar disorder, each against a control without monitoring, found that it neither significantly worsened nor improved mood [29]. Those protocols included clinician feedback, and none sampled several times a day. At that frequency the controlled evidence is short term. In a randomised trial of 184 bereaved adults, rating grief reactions five times a day for two weeks made no difference to grief, post-traumatic or depressive symptoms against a waitlist, and clinically reliable worsening of grief occurred in 2 of 66 who monitored and 3 of 89 who waited [30].
+
+**A minority report harm, and it is badly counted.** In a systematic review of 77 studies of mood monitoring in depression and bipolar disorder, only 15 reported adverse events at all. Where they did, pooled prevalence was 4% for increased burden or stress and 2% for worsening mood, and the authors could not separate an effect of monitoring from the expected course of a relapsing condition [31]. Qualitative studies describe what that minority experience: an unwelcome reminder of illness, rumination over low scores and preoccupation with the data, with evidence of temporary rather than persistent distress [32]. In interviews with 33 people living with long COVID, some found that tracking sharpened their attention to symptoms and raised anxiety, and stopped for that reason [33].
+
+**For health anxiety the concern is reasonable but untested.** We found no study of a symptom tracker in people with illness anxiety or somatic symptom disorder. The nearest evidence concerns checking behaviour rather than rating: a systematic review found few studies in illness anxiety, among them one experiment in a non-clinical sample in which a week of increased health-related safety behaviours raised health anxiety [34]. Whether a brief scheduled rating acts like checking has not been studied.
+
+**What is not known.** We found no controlled evidence on rating several times a day sustained over months, none on who is likely to be harmed, and none specific to ME/CFS, anxiety disorders or adult chronic pain. Caution in those groups is clinical judgement, not an established finding.
+
+**What the app does and does not do about it.** Check-ins can be cut to two a day, paused, or stopped, and nothing penalises a gap. The app does not screen for who should not use it, and it does not notice if monitoring is making someone worse. If a patient seems more preoccupied with symptoms since starting, that is a reason to suggest fewer check-ins, or none.
+
+---
+
+## 8. Where the computation runs, and how data is handled
 
 Pattern detection and the report itself run on the patient's device. The one exception is the personal baseline, which a scheduled database job recalculates weekly from the patient's own entries; nothing else is computed server side. No data is sent to a language model or to any third party for interpretation.
 
@@ -133,7 +162,7 @@ Check ins and sleep entries also record whether they were edited, how many times
 
 ---
 
-## 8. A note on optional cycle logging
+## 9. A note on optional cycle logging
 
 Day 1 cycle logging records only the date a period starts. The app counts days elapsed and resets on the next entry. It does not model phase and does not predict.
 
@@ -208,6 +237,18 @@ The reason for including it at all is that cycle timing is a genuine and under-r
 27. Alfawzan N, Christen M, Spitale G, Biller-Andorno N. Privacy, data sharing, and data security policies of women's mHealth apps: scoping review and content analysis. *JMIR mHealth and uHealth*. 2022;10(5):e33735. doi:10.2196/33735
 
 28. Goodship A, Preston R, Hicks JT, Getreu N, O'Neill H, Leeming H, et al. Digital health app data reveals an effect of ovarian hormones on long COVID and myalgic encephalomyelitis symptoms. *medRxiv* [preprint]. 2025. doi:10.1101/2025.01.24.25321092
+
+29. Astill Wright L, Shajan G, Purewal D, Stone J, Majid M, Guo B, et al. Mood monitoring, mood tracking, and ambulatory assessment interventions in depression and bipolar disorder: systematic review and meta-analysis of randomized controlled trials. *JMIR Mental Health*. 2026;13:e84020. doi:10.2196/84020
+
+30. Franzen M, Lenferink LIM. Exploring reactivity effects of self-monitoring prolonged grief reactions in daily life: a randomized waitlist-controlled trial using experience sampling methodology. *Internet Interventions*. 2025;42:100877. doi:10.1016/j.invent.2025.100877
+
+31. Astill Wright L, Monk-Cunliffe J, Guo B, Morriss R. Adverse events of mood monitoring and ambulatory assessment in depression and bipolar disorder: systematic review and meta-analysis. *JMIR Mental Health*. 2025;12:e79500. doi:10.2196/79500
+
+32. Astill Wright L, Majid M, Shajan G, Momoh G, Patil R, Rawsthorne M, et al. The user experience of ambulatory assessment and mood monitoring in depression: a systematic review & meta-synthesis. *npj Digital Medicine*. 2025;8:737. doi:10.1038/s41746-025-02118-8
+
+33. Algera E, Maukner AC, van Dorth J, Alblas MC, Sobel J, de Vries DH. 'I do take the number seriously, but I don't let my moods depend on it': negotiating self-tracking data with people living with long COVID in the Netherlands, Austria and Switzerland. *Sociology of Health & Illness*. 2025;47(8):e70102. doi:10.1111/1467-9566.70102
+
+34. Hofschröer V, Vivell MB, Vocks S, Hartmann AS. Short-term functions and long-term consequences of body checking as a transdiagnostic phenomenon across eating disorders, body dysmorphic disorder, and illness anxiety disorder: a systematic review. *Journal of Eating Disorders*. 2025;13:281. doi:10.1186/s40337-025-01462-0
 
 ---
 
