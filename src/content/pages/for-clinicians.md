@@ -8,7 +8,7 @@ label: "A reference for clinicians"
   <h2>In brief</h2>
   <div class="in-brief-grid">
     <div><b>What it is</b><span>A self-reported symptom diary. Short check-ins several times a day, each compared with the patient's own rolling median. It is not a medical device.</span></div>
-    <div><b>What the scores are</b><span>The patient's own ratings out of 10. They aren't a validated scale and don't replace one.</span></div>
+    <div><b>What the scores are</b><span>The patient's own ratings, from 0 to 10 for every mind and body measure. They aren't a validated scale and don't replace one.</span></div>
     <div><b>What it can show</b><span>Sustained shifts from baseline, time-of-day and day-of-week patterns, what follows a poor night, and how measures moved around a logged medication or therapy change.</span></div>
     <div><b>What it can't</b><span>Diagnose, explain cause, or alert anyone. Thin logging hides findings, so no findings does not mean no symptoms.</span></div>
   </div>

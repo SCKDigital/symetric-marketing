@@ -141,7 +141,7 @@ const meta: Record<string, { evidence: string; confidence: string; range: string
               ))}
               {sl.summary.map((s, gi) => <text x={L + 40 + gi * 250 + 84} y={H - 6} class="tick strong" text-anchor="middle">{s.domain === "concentration" ? "Concentration" : "Energy"}, next day</text>)}
             </svg>
-            <p class="sm-key"><span>Average the next day, 1 to 10. {sl.summary[0].poor} poor and {sl.summary[0].good} good nights.</span></p>
+            <p class="sm-key"><span>Average the next day, 0 to 10. {sl.summary[0].poor} poor and {sl.summary[0].good} good nights.</span></p>
           </>
         )}
 

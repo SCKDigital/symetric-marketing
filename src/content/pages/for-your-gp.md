@@ -8,7 +8,7 @@ Your patient has brought a report from symetric, a symptom tracker. This page ex
 
 ## What it is
 
-Self-reported check-ins, usually three times a day, about twenty seconds each. The patient chose what to track: between two and eight mind measures (such as mood, anxiety or sensory overwhelm), sleep, and optionally body measures (such as dizziness, joint pain or fatigue) once each evening, with an optional morning repeat. Mind measures are scored 1 to 10.
+Self-reported check-ins, usually three times a day, about twenty seconds each. The patient chose what to track: between two and eight mind measures (such as mood, anxiety or sensory overwhelm), sleep, and optionally body measures (such as dizziness, joint pain or fatigue) once each evening, with an optional morning repeat. Mind and body measures are all scored 0 to 10. Sleep quality is scored 1 to 5.
 
 Every measure is compared with the patient's own baseline: a rolling median of their recent scores, never a population norm. Nothing is compared with other people.
 
