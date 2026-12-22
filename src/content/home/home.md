@@ -87,8 +87,7 @@ journey:
     noScript: 'The sample’s five mind measures over {days} days. Thicker means higher; a darker column is a day with no check-in.'
   findingLabel: What the app shows
   reportTitle: Page 1 of your report
-  reportMine: 'Findings from the sample, for the measures on your list.'
-  reportAll: 'None of the sample’s findings are on your list, so here are all three. Your own report shows yours.'
+  reportMine: 'The first three findings on page 1 of the sample report, as it prints them. Yours would be about your own list.'
   noData: no sample data
   fromSample: from the sample
   reportGp: 'Will your GP read it? Page 1 takes about two minutes, and here’s [a one-page note for them](/for-your-gp).'

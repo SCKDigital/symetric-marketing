@@ -30,6 +30,10 @@ const { builtFor } = JSON.parse(readFileSync(tablesPath, "utf8"));
 // The same stand-ins the sample report uses, for modules that can't run under Node.
 const stubs = {
   "@/lib/supabase": join(app, "scripts/sample-report/fake-supabase.ts"),
+  // The report's code is loaded for its page-1 findings (loadReportSummary).
+  // Nothing is printed, but its imports still have to resolve under Node.
+  "@/lib/report/report-font-loader": join(app, "scripts/sample-report/node-font-loader.ts"),
+  "expo-print": 'export async function printToFileAsync() { throw new Error("aisha-evidence never prints"); }',
   "@react-native-async-storage/async-storage": "export default { getItem: async () => null, setItem: async () => {}, removeItem: async () => {} };",
   "@react-native-community/netinfo": "export default { addEventListener: cb => { cb({ isConnected: true, isInternetReachable: true }); return () => {}; }, fetch: async () => ({ isConnected: true, isInternetReachable: true }) };",
   "expo-crypto": 'import { randomUUID as r } from "node:crypto"; export const randomUUID = () => r();',

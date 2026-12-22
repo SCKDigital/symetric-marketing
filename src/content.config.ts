@@ -80,7 +80,6 @@ const home = defineCollection({
       findingLabel: z.string(),
       reportTitle: z.string(),
       reportMine: z.string(),
-      reportAll: z.string(),
       noData: z.string(),
       fromSample: z.string(),
       reportGp: z.string(),

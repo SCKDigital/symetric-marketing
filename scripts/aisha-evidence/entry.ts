@@ -24,6 +24,9 @@ import { BACK_LAYOUT, CENTER_X, FRONT_LAYOUT, HEX_R, VIEW_H, VIEW_W, hexPoints, 
 import { computeBodySiteFrequency } from '@/lib/report/body-summary';
 import { rollingBodyBaseline } from '@/lib/detection/body-baseline';
 import { computeDomainTrends, periodTrendMoved, type PeriodTrend } from '@/lib/report/period-trend';
+import { loadReportSummary } from '@/lib/report/generate-report';
+import { tierLabel } from '@/lib/report/report-findings';
+import { fetchClustersForDateRange } from '@/lib/cluster-detection';
 
 // The app dropped its own arrow helper (unused there since the report moved to
 // number lines). Same rule, from the app's "moved enough to count" test.
@@ -340,7 +343,26 @@ const bodyCheckIn = {
 console.log(`  body map: ${bodyCheckIn.map.front.hexes.length} front and ${bodyCheckIn.map.back.hexes.length} back sites; Aisha's sites: ${siteFrequency.map(s => `${s.label} ${s.dayCount}d`).join(', ')}`);
 const sparklines = { from: reportFrom, to: reportTo, reportDate: nowIso.slice(0, 10), anchorFirst, anchorLast, dates: periodDates, rows: sparkRows, sliders, bodyCheckIn };
 
-writeFileSync(outPath, JSON.stringify({ builtFor: nowIso.slice(0, 10), dizziness, sleep, painAnxiety, export: { files }, deleteWeek, sparklines }, null, 1) + '\n');
+// ── 8. Page 1 of the report, as the report itself builds it ─────────────────
+// The homepage's "Page 1 of your report" shows these, so it can't list
+// findings the sample PDF's first page doesn't. loadReportSummary is the
+// report's own data, stopped before layout, called the way the sample build
+// calls generateReport (symetric-native/scripts/sample-report/generate-aisha.ts).
+// "In brief" on page 1 is the first three (basic-report.ts and page1-html.ts).
+const reportSummary = await loadReportSummary({
+  userId: USER, userName: 'Aisha', dateFrom: reportFrom, dateTo: reportTo, rangeLabel: `Last ${periodDates.length} days`,
+  clusters: await fetchClustersForDateRange(USER, reportFrom, reportTo),
+  appointmentId: tables.appointments[0]?.id, bodyTrackingEnabled: true,
+  includeMind: true, includeBody: true, includeCycle: true, includeBodyDetail: true,
+} as never);
+const page1 = {
+  findings: reportSummary.findings.slice(0, 3).map(f => ({ sentence: f.sentence, basis: f.basis, confidence: tierLabel(f.tier) })),
+  questions: reportSummary.questions,
+};
+if (page1.findings.length < 3) fail(`the report's first page has ${page1.findings.length} findings, the homepage shows three`);
+for (const f of page1.findings) console.log(`  page 1: ${f.sentence} (${f.basis}) [${f.confidence}]`);
+
+writeFileSync(outPath, JSON.stringify({ builtFor: nowIso.slice(0, 10), dizziness, sleep, painAnxiety, export: { files }, deleteWeek, sparklines, page1 }, null, 1) + '\n');
 for (const r of sparkRows) console.log(`  report row: ${r.area} ${r.label} ${r.tracked ? `${r.arrow}  ${r.meta}` : '(not tracked)'}`);
 console.log(`dizziness worse in the morning on ${dizziness.held} of ${dizziness.total} days`);
 console.log(`after a poor night (${sleepFrom} to ${sleepTo}): ${sleepSummary.map(s => `${s.domain} ${s.difference} lower, ${s.poor} poor / ${s.good} good`).join('; ')}`);

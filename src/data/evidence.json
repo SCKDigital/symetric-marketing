@@ -2530,5 +2530,28 @@
    ],
    "bodyAnchorFirst": "2026-08-16"
   }
+ },
+ "page1": {
+  "findings": [
+   {
+    "sentence": "Anxiety stayed above baseline for 7 days",
+    "basis": "from 19 Sept, full data coverage",
+    "confidence": "Clear"
+   },
+   {
+    "sentence": "Anxiety decreased by 2.7 points in the 21 days after “Increased sertraline to 150mg”",
+    "basis": "12 logged days before, 20 after",
+    "confidence": "Clear"
+   },
+   {
+    "sentence": "Dizziness tends to be higher first thing than by evening, holding true on 58 of 59 days",
+    "basis": "58 of 59 days with both a morning and an evening reading",
+    "confidence": "Clear"
+   }
+  ],
+  "questions": [
+   "Could the anxiety and pain flare in the weeks after the assessment letter be linked to it?",
+   "Is the morning dizziness worth raising before the cardiology referral comes through?"
+  ]
  }
 }

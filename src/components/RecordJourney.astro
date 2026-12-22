@@ -22,9 +22,10 @@
 // measures, with every step readable. Reduced motion or Comfort mode: each
 // step jumps to its picture; nothing glides.
 //
-// Words: the `journey` block of home.md. The report's findings are the
-// `insights` block (the same sentences as the findings section), with each
-// one's evidence and confidence from evidence.json. The week 5 figures come
+// Words: the `journey` block of home.md. The Day 90 findings are the sample
+// report's own page 1 (evidence.json page1), not the `insights` block the
+// "show me" section uses: those findings are in the report, but page 1 doesn't
+// print them. The week 5 figures come
 // from first-pattern.json (scripts/first-pattern.mjs), so a sample rebuild can't leave them stale.
 import ev from "../data/evidence.json";
 import firstPattern from "../data/first-pattern.json";
@@ -40,12 +41,10 @@ interface Props {
   findingLabel: string;
   reportTitle: string;
   reportMine: string;
-  reportAll: string;
   noData: string;
   fromSample: string;
   reportGp: string;
   reportFull: string;
-  insights: { label: string; text: string; evidence?: string }[];
 }
 const p = Astro.props;
 
@@ -76,24 +75,18 @@ const vars: Record<string, string | number> = {
 };
 const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
-// Which picks bring each finding onto page 1, and what it rests on. Clearest first.
-const SOURCE: Record<string, { needs: string[]; app: { confidence: string; evidence: string } }> = {
-  dizziness: { needs: ["orthostatic"], app: ev.dizziness.app },
-  sleep: { needs: ["concentration", "energy"], app: ev.sleep.app[0] },
-  "pain-anxiety": { needs: ["pain_widespread", "anxiety"], app: ev.painAnxiety.app },
-};
-const RANK: Record<string, number> = { Clear: 0, Likely: 1, Early: 2 };
-const findings = p.insights
-  .filter((i) => i.evidence && SOURCE[i.evidence])
-  .map((i) => ({ label: i.label, html: inline(i.text), needs: SOURCE[i.evidence!].needs, conf: SOURCE[i.evidence!].app.confidence, evidence: SOURCE[i.evidence!].app.evidence }))
-  .sort((a, b) => (RANK[a.conf] ?? 9) - (RANK[b.conf] ?? 9));
+// Page 1 of the report: the first three findings exactly as the sample PDF's
+// first page lists them (evidence.json page1, written by the report's own code
+// in scripts/aisha-evidence). Not chosen here, and not filtered by the list.
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const page1 = ev.page1.findings;
 
 const c = p.captions;
 const json = JSON.stringify({
-  rows: rowsAll, days: DAYS, patternDays: firstPattern.days, firstDate: sp.dates[0], defaultKeys, findings, sensoryKey: "sensory_sensitivity",
+  rows: rowsAll, days: DAYS, patternDays: firstPattern.days, firstDate: sp.dates[0], defaultKeys, sensoryKey: "sensory_sensitivity",
   when: [...p.steps.slice(0, 3).map((s) => s.when), p.reportTitle],
   captions: [c.day1Saved, c.day1Unsaved, c.untracked, c.week1, c.week3, c.week6, c.week6Added],
-  reportMine: p.reportMine, reportAll: p.reportAll, noData: p.noData, fromSample: p.fromSample,
+  noData: p.noData, fromSample: p.fromSample,
 });
 ---
 <section class="sec jr" id="journey" aria-labelledby="jr-h" data-journey data-step="1">
@@ -149,8 +142,12 @@ const json = JSON.stringify({
 
         <div class="jr-report" data-jr-report hidden>
           <div class="jr-head"><b>{p.reportTitle}</b><span class="jr-tag">Sample data</span></div>
-          <ol data-jr-findings></ol>
-          <p class="fine" data-jr-report-note></p>
+          <ol>
+            {page1.map((f) => (
+              <li><p>{f.sentence}</p><span>{cap(f.basis)} (<b>{f.confidence}</b>)</span></li>
+            ))}
+          </ol>
+          <p class="fine">{p.reportMine}</p>
           <p class="jr-gp" set:html={inline(p.reportGp)} />
           <a class="btn btn-ghost jr-full" href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">{p.reportFull}<span class="sr-only"> (PDF, opens in a new tab)</span></a>
           <p class="jr-ccn">Correlation is not causation.</p>
@@ -170,8 +167,7 @@ const json = JSON.stringify({
   if (root && raw) {
     const data = JSON.parse(raw) as {
       rows: JourneyRow[]; days: number; patternDays: number; firstDate: string; defaultKeys: string[]; sensoryKey: string;
-      findings: { label: string; html: string; needs: string[]; conf: string; evidence: string }[];
-      when: string[]; captions: string[]; reportMine: string; reportAll: string; noData: string; fromSample: string;
+      when: string[]; captions: string[]; noData: string; fromSample: string;
     };
     const [capSaved, capUnsaved, capUntracked, capWeek1, capWeek3, capWeek6, capWeek6Added] = data.captions;
     const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
@@ -181,8 +177,6 @@ const json = JSON.stringify({
     const when = $("[data-jr-when]");
     const cap = $("[data-jr-cap]");
     const report = $("[data-jr-report]");
-    const findingsEl = $("[data-jr-findings]");
-    const reportNote = $("[data-jr-report-note]");
     const wrap = $(".jr-stage-wrap");
     const steps = [...root.querySelectorAll<HTMLElement>("[data-step-i]")];
 
@@ -272,27 +266,6 @@ const json = JSON.stringify({
       }
     };
 
-    const renderReport = () => {
-      const picked = pickedKeys();
-      const mine = data.findings.filter((f) => f.needs.some((k) => picked.includes(k)));
-      const list = mine.length ? mine : data.findings;
-      findingsEl.innerHTML = "";
-      for (const f of list) {
-        const li = document.createElement("li");
-        const label = document.createElement("small");
-        label.textContent = f.label;
-        const text = document.createElement("p");
-        text.innerHTML = f.html; // built on the server by inline(), which escapes everything else
-        const meta = document.createElement("span");
-        const conf = document.createElement("b");
-        conf.textContent = f.conf;
-        meta.append(`${f.evidence} (`, conf, ")");
-        li.append(label, text, meta);
-        findingsEl.append(li);
-      }
-      reportNote.textContent = mine.length ? data.reportMine : data.reportAll;
-    };
-
     // The current step is the last one whose top has passed a line: the
     // middle of the screen on a wide one, just under the pinned chart on a
     // phone (where the middle is behind the chart, so the last step could
@@ -319,7 +292,6 @@ const json = JSON.stringify({
       when.textContent = data.when[i];
       cap.textContent = caption();
       report.hidden = i !== 3;
-      if (i === 3) renderReport();
       // The new step can change the stage's height; check again once it's laid out.
       requestAnimationFrame(onScroll);
     }
@@ -337,7 +309,6 @@ const json = JSON.stringify({
         sig = "";
         draw();
         cap.textContent = caption();
-        if (step === 3) renderReport();
       }
     });
 
