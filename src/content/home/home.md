@@ -143,7 +143,7 @@ faq:
     - q: Will tracking make me dwell on symptoms?
       a: 'It can for some people, so a check-in is short: about twenty seconds, then you’re out. If it starts making things worse, drop to two check-ins a day, use Take a break in Settings, or stop. It’s worth telling your doctor or psychologist too.'
 founder:
-  heading: Your experience is evidence.
-  text: '“I knew there was more going on with me than just anxiety, but my symptoms felt too vague to describe in a fifteen-minute appointment. So in February 2026 I built the app I needed, and I’ve used it every day since.” One person built it, with the same problem. There’s no company or funding behind it.'
-  linkText: 'The full story, including what happens if it ever shuts down'
+  heading: 'Built by one person, for anyone still waiting for answers'
+  text: 'I started symetric in early 2026 as a spreadsheet, to test whether a medication was behind my mood swings. Two months of data helped show my new psychiatrist the pattern. I’ve built it since on one belief: your experience is evidence. It’s still just me, with no company or funding behind it, and I use it every day.'
+  linkText: 'Read more'
 ---

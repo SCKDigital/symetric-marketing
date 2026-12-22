@@ -4,9 +4,11 @@ description: 'Who built symetric, why it exists, and what happens to your data i
 label: 'Just me, not a company'
 ---
 
-symetric started in February 2026 because I knew there was more going on with me than just “anxiety”. But all of my mental and physical symptoms felt too vague to describe properly to a clinician during a fifteen minute appointment.
+symetric started as an Excel spreadsheet. Early in 2026 I went back on Ritalin after a two-month break and noticed big mood swings within a single day, which I hadn’t had while I was off it. I wanted to know whether the medication was the cause or whether I was imagining it. So every couple of hours, every day, I wrote down my mood and a couple of other things.
 
-So I built the app I needed. Not just another mood tracker, but something that could measure these aspects of my mind and body that I knew were related and would form a more complete picture if I could just get the data. Turn my subjective experience into something more objective. I’m not an app developer so I used AI to help build it, and iterate on it over and over again before putting it out. [Read exactly how AI was used](/how-ai-was-used).
+Two months of that turned out to be worth having. When I was referred to a new psychiatrist, the data helped show the swings I’d had on Ritalin, and how my daily mood levelled out once I came off it.
+
+But a spreadsheet only went so far. I knew there was more going on with me than just “anxiety”, in my body as well as my mind, and I wanted to track more of it, at random times of day. So I built the app I needed. Not just another mood tracker, but something that could measure these aspects of my mind and body that I knew were related and would form a more complete picture if I could just get the data. Turn my subjective experience into something more objective. I’m not an app developer so I used AI to help build it, and iterate on it over and over again before putting it out. [Read exactly how AI was used](/how-ai-was-used).
 
 I’ve used symetric myself, every day, since. **That’s my story so far: one person using it every day since February, and a handful of other alpha testers. No clinical trial yet.** I’m also writing a proper case study for clinicians, more rigorous and more technical, which will live on [the clinicians page](/for-clinicians) once it’s ready. This page isn’t that. It’s the background on why the app exists.
 
