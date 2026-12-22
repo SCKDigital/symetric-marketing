@@ -3,7 +3,7 @@ seoTitle: 'symetric: Your experience is evidence'
 seoDescription: 'A symptom tracker for people still waiting for answers. Track only what you experience, in mind and body, twenty seconds at a time, and hand your clinician a record they can read.'
 hero:
   heading: 'Hand your clinician the last three months, not the last three days.'
-  lede: 'symetric is an app for people still waiting for answers. You track only what you experience, in mind and body together, and it becomes a record you can show.'
+  lede: 'Still waiting for answers? symetric is an app that keeps track of what you’re going through, mind and body, so you’ve got something to show for it.'
   tryLabel: Try the demo
   reportLabel: Read the sample report
   trust:
@@ -21,7 +21,7 @@ record:
   tag: Sample data
 oneTap:
   heading: Track only what you experience.
-  lede: 'Most trackers do mood or body symptoms. Yours don’t take turns, so here mind and body share one record. Nothing is preset and nothing needs a diagnosis. A check-in asks about your list, one question at a time, about twenty seconds. What you tap goes on the record as you said it.'
+  lede: 'Most apps make you pick: mood tracker or symptom tracker. Your bad days don’t pick, so this does both, on one record. You choose what’s on your list, and you don’t need a diagnosis for any of it. A check-in is one question at a time, about twenty seconds, and what you tap goes on the record as you said it.'
   listLabel: 'Your list. If you don’t experience it, it’s never asked.'
   mindLabel: 'Mind (2 to 8), asked three times a day unless you change it'
   bodyLabel: 'Body (as many as you need, or none), asked once each evening'
@@ -58,22 +58,22 @@ journey:
   steps:
     - when: Week 1
       title: 'Twenty seconds, three times a day'
-      text: 'One question at a time. Three check-ins a day is the default, and you can choose two or four. On a rough day, answer one and save, or let a check-in go. A missed day stays a gap, and nothing asks you to catch up.'
+      text: 'Three quick check-ins a day, one question at a time. You can make it two or four. Rough day? Answer one question and call it done, or skip it. A missed day stays blank, and nothing nags you to catch up.'
       do: 'Answer what’s on your list.'
       get: 'Every check-in on the record, even the one-question ones.'
     - when: Week 3
       title: Your typical takes shape
-      text: 'Each measure gets a typical level, worked out from your own check-ins. Later days are compared with you, never with anyone else.'
+      text: 'After a couple of weeks it knows what a typical day looks like for you, worked out from your own check-ins. That’s what everything gets compared with. You, not an average person.'
       do: Nothing extra.
       get: 'Your typical level for each measure, from your own check-ins.'
     - when: Week 5
       title: A pattern you couldn’t see
-      text: 'In the sample, sensory overwhelm ran higher on {dayName}s in {consistent} of {weeks} weeks: {standout} on average, against {comparison} on other days. The app says what moved and how often. It doesn’t guess why.'
+      text: 'In the sample, sensory overwhelm ran higher on {dayName}s in {consistent} of {weeks} weeks: {standout} on average, against {comparison} on other days. It tells you what it noticed and how often. The why is for you and your doctor.'
       do: Read one sentence.
       get: 'Patterns, each with its count and how sure it is: Early, Likely or Clear.'
     - when: Day 90
       title: You hand your doctor the report
-      text: 'The report is a PDF made on your phone, to print or send: a short version, or everything. The clearest findings come first, and every page says correlation is not causation. You don’t have to wait for day 90: you can make a report any time. The first patterns usually show up after about a month, and each one gets surer as the days add up.'
+      text: 'Make the report on your phone, then print it or send it. There’s a short one for a ten-minute appointment and a long one with everything. The clearest findings come first, and every page says correlation is not causation. You don’t have to wait for day 90, either: make one any time. The first patterns usually show up after about a month, and they get surer as the days add up.'
       do: Hand it over.
       get: 'A page your GP can read in two minutes, with the full report behind it.'
   captions:
@@ -106,14 +106,14 @@ wontTell:
     - title: Why it happened.
       text: 'A finding says what moved together and how often. Never why.'
     - title: How a missed day went.
-      text: 'A day with no check-in stays empty. Nothing is filled in.'
+      text: 'Missed a day? It stays blank. We don’t guess what you would’ve said.'
     - title: How many days in a row.
-      text: 'No streaks. A rough fortnight is still worth having on the record.'
+      text: 'No streaks to break. A bad fortnight still counts.'
     - title: Whether you’re fine.
       text: 'A level at your typical is typical for you, never “good”.'
     - title: Anything to an advertiser.
       text: 'Your entries sit in your own encrypted account in Sydney. Never sold, no ads, and no AI reads them. Export or delete them any time. [Where they go](/your-data)'
-  priceText: 'Once. No subscription, no ads, nothing locked. It’s {later} for new buyers; buy before then and you keep this price. [28-day refund](/guarantee) if it’s no use to you.'
+  priceText: 'You pay once and that’s it. No subscription, no ads, nothing held back. It’s {later} for new buyers; buy before then and you keep this price. [28-day refund](/guarantee) if it’s no use to you.'
   soonHeading: 'Coming soon to the App Store and Google Play, in Australia only for now.'
   soonText: 'Leave your email and you’ll hear once, the day it’s out. Nothing else.'
   soonButton: Tell me when
@@ -139,7 +139,7 @@ faq:
     - q: Will my GP actually read it?
       a: 'Page 1 takes about two minutes, and there’s [a one-page note for them](/for-your-gp) to print or send with it. You can [read the sample report](/report) first.'
     - q: What happens if I miss check-ins?
-      a: 'Nothing breaks. There are no streaks, and a gap stays a gap. A rough fortnight is still worth having on the record.'
+      a: 'Nothing breaks. There are no streaks, and a gap stays a gap. A bad fortnight still counts.'
 founder:
   heading: Your experience is evidence.
   text: '“I knew there was more going on with me than just anxiety, but my symptoms felt too vague to describe in a fifteen-minute appointment. So in February 2026 I built the app I needed, and I’ve used it every day since.” One person built it, with the same problem. There’s no company or funding behind it.'

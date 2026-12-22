@@ -27,13 +27,13 @@ core:
   dayTitle: Around a working day
   dayText: "In a meeting when one’s due? Snooze it for five minutes, or move it to later. Missed it entirely? It waits on Today as “from earlier today”. Something happen between check-ins? Add one whenever you like. **Do not disturb has its own hours**, and reminders only ever say a check-in is ready."
   eventsTitle: What was going on
-  eventsText: "Add a dose change, a new therapist or a house move as a dated event. It sits on the same timeline as your check-ins, so **when something shifts, you and your clinician can see what else was happening that week**. Notes you write show up next to the patterns they belong to."
+  eventsText: "Add a dose change, a new therapist or a house move as a dated event. It sits on the same timeline as your check-ins, so **when something shifts, you and your doctor can see what else was happening that week**. Notes you write show up next to the patterns they belong to."
   events:
     - Medication, dose up or down
     - Therapy or an appointment
     - A life event
     - Day 1, if you track your cycle
-  quiet: Most trackers make you choose between covering everything and being easy enough to keep using. **You choose what matters once, and every check-in after that stays short**, however many things you track.
+  quiet: Most trackers make you pick. Cover everything, or be easy enough to keep using. **You choose what matters once, and every check-in after that stays short**, however many things you track.
 body:
   eyebrow: Optional
   heading: Your body, if it’s part of the picture.
@@ -41,10 +41,10 @@ body:
   rhythm:
     - when: Every evening
       title: One question, plus your picks
-      text: How wrung out you are at the end of the day is the one question that’s always asked. Add any of the others that apply to you.
+      text: How wrung out you are at the end of the day. That’s the one question you always get. Add any of the others that apply to you.
     - when: Mornings, if you want
       title: Up to four, first thing
-      text: Choose up to four to answer when you wake, so you can see how your mornings and evenings differ.
+      text: Pick up to four to answer when you wake up, so you can see how your mornings and evenings differ.
     - when: The same evening
       title: Anything happen today?
       text: Tick off anything that happened that day, like a joint going out or nearly fainting, so it’s on the record against that date, not pieced together at the appointment.
@@ -79,7 +79,7 @@ body:
     - An injury or strain
     - Palpitations
   mapTitle: Where it was, and what it felt like
-  mapText: Mark where it hurt or gave way on a body map, and describe pain in plain words. A 6 that aches and a 6 that burns aren’t the same thing to your clinician.
+  mapText: Mark where it hurt or gave way on a body map, and describe pain in plain words. A 6 that aches and a 6 that burns aren’t the same thing to your doctor.
   painWords:
     - aching
     - burning
@@ -89,14 +89,14 @@ body:
     - skin sore to touch
     - throbbing
     - stiff
-  note: Body tracking is newer than the mind side. Everything here works today, and it’s still being refined.
+  note: Body tracking is newer than the mind side. Everything here works today, and we’re still refining it.
 cycle:
   eyebrow: Optional, for context
   heading: Day 1. Nothing more.
   text: Log Day 1, the day your period starts. That’s the only thing you enter. symetric then counts the days, Day 13, Day 24, until you log the next Day 1 and it starts again.
   callout:
     - It doesn’t predict your next period, guess your phase, or read anything into the date.
-    - Plenty of apps will tell you which phase you’re probably in. symetric just tells you how many days it’s been, so you and your clinician have the count, **not a guess dressed up as a fact**.
+    - Plenty of apps will tell you which phase you’re probably in. symetric just tells you how many days it’s been, so you and your doctor have the count, **not a guess dressed up as a fact**.
 closing:
   heading: Start with mind and sleep. Add the rest when it helps.
   tryLabel: Try it

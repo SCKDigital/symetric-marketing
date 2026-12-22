@@ -6,9 +6,9 @@ label: AI assisted implementation
 
 <p class="in-short">In short: AI helped me write the code. It never sees what you log, and it never decides what your data means. Every pattern symetric shows you is plain arithmetic on your own numbers, with rules I set, and it never guesses at a diagnosis.</p>
 
-symetric started in February 2026 as the app I needed for my own symptoms, and it's now a native app for iOS and Android. It was built by one person with AI assisted implementation. I'm not a developer, so I'll be straight with you about what that means.
+symetric started in February 2026 as the app I needed for my own symptoms, and it's now a native app for iOS and Android. I built it on my own, with AI assisted implementation. I'm not a developer, so I'll be straight with you about what that means.
 
-It wasn't vibe coded in a couple of prompts over a long weekend. Before launch I iterated on the app for months. I have used the app myself Every. Single. Day. and I stand by it.
+It wasn't vibe coded in a couple of prompts over a long weekend. I spent months iterating on it before launch. I've used it myself Every. Single. Day. and I stand by it.
 
 ## Who did what
 
@@ -45,12 +45,12 @@ It wasn't vibe coded in a couple of prompts over a long weekend. Before launch I
 
 ## If you're still waiting on answers
 
-A lot of people using symetric have one diagnosis, a couple of suspected ones, and a referral that hasn't come through yet. That's exactly when an app guessing at what's wrong would do the most harm, so symetric doesn't.
+A lot of the people symetric is for have one diagnosis, a couple of suspected ones, and a referral that hasn't come through yet. That's exactly when an app guessing at what's wrong would do the most harm, so symetric doesn't.
 
 <div class="plain">
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>It describes, it never labels.</b> You'll see things like "anxiety and widespread pain moved together" or "dizziness is worst in the mornings". You'll never see "this looks like POTS" or "this looks like ADHD". That conversation belongs with your clinician.</span>
+    <span class="txt"><b>It describes, it never labels.</b> You'll see things like "anxiety and widespread pain moved together" or "dizziness is worst in the mornings". You'll never see "this looks like POTS" or "this looks like ADHD". That conversation is for you and your doctor.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
@@ -58,7 +58,7 @@ A lot of people using symetric have one diagnosis, a couple of suspected ones, a
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>It tells you how sure it is.</b> Every pattern is marked Clear, Likely or Early, so a stretch where you missed check-ins shows up as thin, rather than looking as certain as a good month.</span>
+    <span class="txt"><b>It tells you how sure it is.</b> Every pattern is marked Clear, Likely or Early, so a stretch with fewer check-ins shows up as thin, instead of looking as certain as a good month.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>

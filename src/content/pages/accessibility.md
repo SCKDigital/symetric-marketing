@@ -4,7 +4,7 @@ description: "What symetric does to be usable on a hard day, what we haven’t t
 label: "Built for days when screens are hard. Not finished, and this page says where."
 ---
 
-A lot of the people symetric is for have days when bright screens, small text, movement or one more decision is too much. So this is part of how we built the app and this site, not something we added at the end. It also isn’t finished.
+A lot of the people symetric is for have days when bright screens, small text, movement or one more decision is too much. So we built for those days from the start, in the app and on this site. It’s not something we added at the end. It also isn’t finished.
 
 ## What’s in place
 
@@ -33,6 +33,6 @@ A lot of the people symetric is for have days when bright screens, small text, m
 
 ## Tell us what gets in your way
 
-If something on the site or in the app is hard or impossible for you to use, [send a message](/support) or email [support@symetric.app](mailto:support@symetric.app). Say what you were trying to do and what you were using. One person builds symetric, so you’ll hear back from the person who can fix it.
+If something on the site or in the app is hard or impossible for you to use, [send a message](/support) or email [support@symetric.app](mailto:support@symetric.app). Tell us what you were trying to do and what you were using. One person builds symetric, so you’ll hear back from the person who can fix it.
 
 <p class="fine">Last reviewed 19 December 2026.</p>

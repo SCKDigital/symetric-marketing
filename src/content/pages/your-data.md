@@ -89,7 +89,7 @@ Two things limit what could ever be handed over. If you track your cycle, the on
 
 ## Why this page exists
 
-What you log is health information, the most protected kind under Australian privacy law, and the kind you'd least want mishandled. So rather than asking you to trust "we take privacy seriously", this page says exactly what happens.
+What you log is health information, the most protected kind under Australian privacy law, and the kind you'd least want mishandled. So instead of asking you to trust "we take privacy seriously", this page says exactly what happens.
 
 <div class="cta-row">
   <a class="btn btn-ghost" href="/privacy">Read the full privacy policy</a>

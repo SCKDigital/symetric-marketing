@@ -22,7 +22,7 @@ No. symetric is for adults 18 and over, and it asks for your date of birth when 
 
 ### Do I need a diagnosis?
 
-No. symetric records what you report and shows what it finds. It never suggests a diagnosis, and nothing on the list of things to track needs one.
+No. symetric records what you tell it and shows you what it finds. It never suggests a diagnosis, and nothing you can track needs one.
 
 ### Is it a medical device?
 
@@ -30,7 +30,7 @@ No. symetric is a personal record-keeping tool. It doesn’t diagnose, advise or
 
 ### Does it connect to Apple Health, Google Fit or a watch?
 
-No. Everything in your record is something you entered. That’s deliberate: it keeps the report explainable, and it means the app asks for no access to anything else on your phone.
+No. Everything in your record is something you entered. We did that on purpose: it keeps the report explainable, and the app asks for no access to anything else on your phone.
 
 ## Price and refunds
 
@@ -50,7 +50,7 @@ About twenty seconds, three times a day by default (you can choose two or four),
 
 ### What if I miss check-ins?
 
-Nothing breaks. There are no streaks, and a gap stays a gap. A missed check-in waits on Today for an hour and a half, then it’s gone and nothing asks you to make it up.
+Nothing breaks. There are no streaks, and a gap stays a gap. A missed check-in waits on Today for an hour and a half, then it’s gone. Nothing nags you to make it up.
 
 ### What about really bad days?
 
@@ -80,11 +80,11 @@ Page 1 takes about two minutes, and there’s [a one-page note for them](/for-yo
 
 ### How long before the report says anything?
 
-Your typical levels take shape after about two weeks of check-ins, and the first patterns usually show up after about a month. [What the first six weeks are like](/first-six-weeks).
+After about two weeks of check-ins it knows what’s typical for you. The first patterns usually show up after about a month. [What the first six weeks are like](/first-six-weeks).
 
 ### Can I leave things out of the report?
 
-Yes. Choose the dates it covers, and in the full version leave out mind check-ins, body check-ins, body detail or cycle dates if they’re not for this appointment.
+Yes. You choose the dates it covers. In the comprehensive version you can also leave out mind check-ins, body check-ins, body detail or cycle dates if they’re not for this appointment.
 
 ## Your data
 
