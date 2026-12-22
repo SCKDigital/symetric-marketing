@@ -8,6 +8,7 @@ import RecordJourney from "../components/RecordJourney.astro";
 import ShowMe from "../components/ShowMe.astro";
 import WontTell from "../components/WontTell.astro";
 import NotJustYou from "../components/NotJustYou.astro";
+import ForClinicians from "../components/ForClinicians.astro";
 
 // Six sections since 2026-12-19, each showing one thing Aisha needs to know,
 // in the order she asks it:
@@ -66,6 +67,9 @@ const founderRest = founderMatch?.[2]?.trim() || null;
 
     <!-- ============ 4. WHEN SOMEONE SAYS "SHOW ME" ============ -->
     <ShowMe {...c.showMe} insights={c.insights} />
+
+    <!-- ============ A WORD TO THE CLINICIAN BEING SHOWN IT ============ -->
+    <ForClinicians />
 
     <!-- ============ 5. WHAT SYMETRIC WON'T TELL YOU, AND THE PRICE ============ -->
     <WontTell {...c.wontTell} price={c.price} />

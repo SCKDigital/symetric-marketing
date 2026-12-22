@@ -48,7 +48,7 @@ insights:
     colour: body
     evidence: dizziness
   - label: What follows a poor night
-    headline: A poor night costs the next day.
+    headline: 'A poor night, a lower next day.'
     text: 'Next day, ==concentration== runs 2.9 points lower and **energy** 2.2 lower.'
     colour: concentration
     evidence: sleep
@@ -104,7 +104,7 @@ wontTell:
     - title: What you have.
       text: 'It doesn’t diagnose, and you don’t need a diagnosis to start.'
     - title: Why it happened.
-      text: 'A finding says what moved together and how often. Never why.'
+      text: 'A finding says what moved together and how often. Never why. Pain and anxiety moving together doesn’t mean the pain is anxiety.'
     - title: How a missed day went.
       text: 'Missed a day? It stays blank. We don’t guess what you would’ve said.'
     - title: How many days in a row.
@@ -113,7 +113,7 @@ wontTell:
       text: 'A level at your typical is typical for you, never “good”.'
     - title: Anything to an advertiser.
       text: 'Your entries sit in your own encrypted account in Sydney. Never sold, no ads, and no AI reads them. Export or delete them any time. [Where they go](/your-data)'
-  priceText: 'You pay once and that’s it. No subscription, no ads, nothing held back. It’s {later} for new buyers; buy before then and you keep this price. [28-day refund](/guarantee) if it’s no use to you.'
+  priceText: 'You pay once and that’s it. No subscription, no ads, nothing held back. [28-day refund](/guarantee) if it’s no use to you. It’s {later} for new buyers. Once you’ve bought, there’s nothing more to pay.'
   soonHeading: 'Coming soon to the App Store and Google Play, in Australia only for now.'
   soonText: 'Leave your email and you’ll hear once, the day it’s out. Nothing else.'
   soonButton: Tell me when
@@ -140,6 +140,8 @@ faq:
       a: 'Page 1 takes about two minutes, and there’s [a one-page note for them](/for-your-gp) to print or send with it. You can [read the sample report](/report) first.'
     - q: What happens if I miss check-ins?
       a: 'Nothing breaks. There are no streaks, and a gap stays a gap. A bad fortnight still counts.'
+    - q: Will tracking make me dwell on symptoms?
+      a: 'It can for some people, so a check-in is short: about twenty seconds, then you’re out. If it starts making things worse, drop to two check-ins a day, use Take a break in Settings, or stop. It’s worth telling your doctor or psychologist too.'
 founder:
   heading: Your experience is evidence.
   text: '“I knew there was more going on with me than just anxiety, but my symptoms felt too vague to describe in a fifteen-minute appointment. So in February 2026 I built the app I needed, and I’ve used it every day since.” One person built it, with the same problem. There’s no company or funding behind it.'

@@ -1,0 +1,27 @@
+---
+// A short word to a clinician, after the findings: the one place on the
+// homepage that speaks to the person being handed the report. Added
+// 2026-12-22, because the only routes to /for-clinicians were the footer and
+// a link inside the journey.
+//
+// The words are here, not in home.md, because Tina's home schema doesn't
+// carry this block. Every claim is one /for-clinicians already makes.
+---
+<section class="sec fc" aria-labelledby="fc-h">
+  <div class="fc-card">
+    <h2 id="fc-h">Reading this as a clinician?</h2>
+    <p>Mood, sleep and physical symptoms sit on one dated timeline, and medication changes and therapy sessions can be marked on it. The scores are the person’s own 0 to 10 ratings, compared with their own typical level. They aren’t a validated scale and don’t replace one. Nothing is diagnosed, and thin findings are held back or marked Early.</p>
+    <div class="cta-row">
+      <a class="btn btn-ghost" href="/for-clinicians">The method, with references</a>
+      <a class="btn btn-ghost" href="/for-your-gp">The two-minute version</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fc-card { background: var(--band); border-radius: var(--r-card, 30px); padding: 32px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .fc-card h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
+  .fc-card p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 44em; }
+  .fc-card .cta-row { margin-top: 4px; }
+  @media (max-width: 560px) { .fc-card { padding: 22px 20px; } }
+</style>

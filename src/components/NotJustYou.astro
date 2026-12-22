@@ -17,6 +17,8 @@ const find = (lineId: string, entry: string) => {
 };
 const wait = waits.find((w) => w.entry === "endosurvey");
 if (!wait) throw new Error("NotJustYou: no endosurvey wait in research-story.ts");
+const gpWait = waits.find((w) => w.entry === "endogp");
+if (!gpWait) throw new Error("NotJustYou: no endogp wait in research-story.ts");
 
 const tiles = [
   { figure: find("anxiety", "pots").figure, text: find("anxiety", "pots").text, basis: find("anxiety", "pots").basis },
@@ -24,7 +26,9 @@ const tiles = [
   {
     figure: `${wait.years} years`,
     text: "from first symptoms to an endometriosis diagnosis, on average, as people remember it.",
-    basis: "506 people with endometriosis. Journal of Psychosomatic Research, 2025.",
+    // The recall figure is the long end. The GP-records median goes beside it
+    // so the tile doesn't pick the bigger number and leave the smaller one out.
+    basis: `506 people with endometriosis. Journal of Psychosomatic Research, 2025. Counted from the first symptom a GP wrote down, the median is ${gpWait.years} years (19,786 women).`,
   },
 ];
 ---
