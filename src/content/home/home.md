@@ -58,25 +58,29 @@ journey:
   lede: 'The sample’s 90 days of check-ins, drawn on the list you picked above. Scroll, and it fills in the way yours would.'
   steps:
     - when: Week 1
-      title: 'Twenty seconds, three times a day'
-      text: 'Three quick check-ins a day, one question at a time. You can make it two or four. Rough day? Answer one question and call it done, or skip it. A missed day stays blank, and nothing nags you to catch up.'
-      do: 'Answer what’s on your list.'
+      figure: 20 seconds
+      title: 'Three times a day, one question at a time.'
+      text: 'Rough day? Answer one question and call it done, or skip it. A missed day stays blank, and nothing nags you to catch up.'
+      do: 'Answer what’s on your list. Two or four a day if three doesn’t suit.'
       get: 'Every check-in on the record, even the one-question ones.'
     - when: Week 3
-      title: Your typical takes shape
-      text: 'After a couple of weeks it knows what a typical day looks like for you, worked out from your own check-ins. That’s what everything gets compared with. You, not an average person.'
+      figure: 14 days
+      title: 'Until it knows what’s typical for you.'
+      text: 'Worked out from your own check-ins. Everything after that is compared with you, not an average person.'
       do: Nothing extra.
       get: 'Your typical level for each measure, from your own check-ins.'
     - when: Week 5
-      title: A pattern you couldn’t see
-      text: 'In the sample, sensory overwhelm ran higher on {dayName}s in {consistent} of {weeks} weeks: {standout} on average, against {comparison} on other days. It tells you what it noticed and how often. The why is for you and your doctor.'
+      figure: '{consistent} of {weeks} weeks'
+      title: 'In the sample, sensory overwhelm ran higher on {dayName}s.'
+      text: '{standout} on average, against {comparison} on other days. It tells you what it noticed and how often. The why is for you and your doctor.'
       do: Read one sentence.
       get: 'Patterns, each with its count and how sure it is: Early, Likely or Clear.'
     - when: Day 90
-      title: You hand your doctor the report
-      text: 'Make the report on your phone, then print it or send it. There’s a short one for a ten-minute appointment and a long one with everything. The clearest findings come first, and every page says correlation is not causation. You don’t have to wait for day 90, either: make one any time. The first patterns usually show up after about a month, and they get surer as the days add up.'
+      figure: 2 minutes
+      title: 'For your GP to read page 1 of your report.'
+      text: 'Make it on your phone, then print it or send it: a short one for a ten-minute appointment, or one with everything. You don’t have to wait for day 90. The first patterns usually show up after about a month, and get surer as the days add up.'
       do: Hand it over.
-      get: 'A page your GP can read in two minutes, with the full report behind it.'
+      get: 'The clearest findings first, with the full report behind them. Every page says correlation is not causation.'
   captions:
     day1Saved: 'Your check-in above is day 1, outlined.'
     day1Unsaved: 'Finish the check-in above and it becomes day 1 here.'

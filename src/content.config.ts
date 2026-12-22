@@ -65,7 +65,7 @@ const home = defineCollection({
       heading: z.string(),
       lede: z.string(),
       // Each step ends on what it asks of you and what it gives back.
-      steps: z.array(z.object({ when: z.string(), title: z.string(), text: z.string(), do: z.string(), get: z.string() })).length(4),
+      steps: z.array(z.object({ when: z.string(), figure: z.string(), title: z.string(), text: z.string(), do: z.string(), get: z.string() })).length(4),
       captions: z.object({
         day1Saved: z.string(),
         day1Unsaved: z.string(),
