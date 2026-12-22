@@ -4,7 +4,7 @@ description: "A one-page note to print or send with a symetric report: what it i
 label: "One page, to print or send with your report"
 ---
 
-Your patient has brought a report from symetric, a symptom tracker. This page explains what it is in about two minutes. The [full method, with references](/for-clinicians), is there if you want it.
+Your patient has brought a report from symetric, a symptom tracker. This page explains what it is in about two minutes. Page 1 of the report is pictured below, with what each part means. The [full method, with references](/for-clinicians), is there if you want it.
 
 ## What it is
 
@@ -14,10 +14,25 @@ Every measure is compared with the patient's own baseline: a rolling median of t
 
 ## How to read page 1
 
-- **The clearest findings come first.** Each says what moved, over how many days, and with what count, for example "higher first thing than by evening on 58 of 59 days".
-- **Each finding carries a confidence word.** *Clear*: enough data to stand on. *Likely*: worth watching another few weeks. *Early*: limited coverage.
-- **A pattern with too little data behind it is left out.** One just above the bar is marked *Early* and kept out of the summary. So the report under-reports rather than over-reports, and an absence of findings is not an absence of symptoms.
-- **Missed days stay missed.** Nothing is filled in. The report says how complete the record is, and how many entries were one-tap "nothing unusual" check-ins on hard days.
+<div class="read-page">
+  <img src="/report/basic-page-01.webp" alt="Page 1 of the sample report: 176 of 270 check-ins completed, three findings each marked Clear, two questions to discuss, and three changes in the period." width="960" height="1359" />
+  <span class="read-mark" style="top:21.4%" aria-hidden="true">A</span>
+  <span class="read-mark" style="top:30.4%" aria-hidden="true">B</span>
+  <span class="read-mark" style="top:56%" aria-hidden="true">C</span>
+  <span class="read-mark" style="top:65.2%" aria-hidden="true">D</span>
+  <span class="read-mark" style="top:82%" aria-hidden="true">E</span>
+</div>
+<p class="read-note">Page 1 of the sample report. The sample is 90 days of made-up check-ins, not a real person's. <a href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">Open all five pages (PDF)</a></p>
+
+<div class="read-list">
+  <div><b class="read-letter">A</b><b>How complete the record is.</b><span>Missed days stay missed. Nothing is filled in. The full report also says how many entries were one-tap "nothing unusual" check-ins on hard days.</span></div>
+  <div><b class="read-letter">B</b><b>The clearest findings come first.</b><span>Each says what moved, over how many days, and with what count. Each carries a confidence word. <i>Clear</i>: enough data to stand on. <i>Likely</i>: worth watching another few weeks. <i>Early</i>: limited coverage, and kept out of this summary.</span></div>
+  <div><b class="read-letter">C</b><b>What your patient wants to discuss.</b><span>Written by the patient, in their own words.</span></div>
+  <div><b class="read-letter">D</b><b>What changed in the period.</b><span>Medication, therapy and life events the patient logged, with what moved afterwards and how many logged days sit either side.</span></div>
+  <div><b class="read-letter">E</b><b>On every page.</b><span>Self-report data. Correlation is not causation.</span></div>
+</div>
+
+A pattern with too little data behind it is left out. So the report under-reports rather than over-reports, and an absence of findings is not an absence of symptoms.
 
 ## What it doesn't claim
 

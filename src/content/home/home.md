@@ -11,6 +11,7 @@ hero:
     - '[Mind and body on one record](/what-it-tracks)'
     - '[Every finding shows its working](#findings)'
     - '[Coming soon in Australia, AU$9.99 once](#get)'
+    - '[Clinician? Start here](/for-your-gp)'
 record:
   gpLabel: What your GP sees
   visit: 'GP, about 10 minutes'
@@ -112,7 +113,7 @@ wontTell:
       text: 'A level at your typical is typical for you, never “good”.'
     - title: Anything to an advertiser.
       text: 'Your entries sit in your own encrypted account in Sydney. Never sold, no ads, and no AI reads them. Export or delete them any time. [Where they go](/your-data)'
-  priceText: 'You pay once and that’s it. No subscription, no ads, nothing held back. [28-day refund](/guarantee) if it’s no use to you. It’s {later} for new buyers. Once you’ve bought, there’s nothing more to pay.'
+  priceText: 'You pay once and that’s it. No subscription, no ads, nothing held back. [Full refund](/guarantee) if it’s no use to you. The one condition: check in at least twice a day on any 28 of your first 60 days, and a one-tap check-in on a bad day counts. It’s {later} for new buyers. Once you’ve bought, there’s nothing more to pay.'
   soonHeading: 'Coming soon to the App Store and Google Play, in Australia only for now.'
   soonText: 'Leave your email and you’ll hear once, the day it’s out. Nothing else.'
   soonButton: Tell me when

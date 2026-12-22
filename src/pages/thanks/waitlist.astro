@@ -7,13 +7,32 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   description="Thanks for joining the symetric waitlist."
 >
   <div class="shell">
-    <section class="page-head" style="padding-bottom:96px">
+    <section class="page-head">
       <h1>You&rsquo;re on the list.</h1>
       <p class="lede">We&rsquo;ll email you once, when symetric is available where you are. Nothing else.</p>
-      <div class="cta-row" style="margin-top:28px">
-        <a class="btn btn-primary" href="/">Back to the homepage</a>
-        <a class="btn btn-ghost" href="/what-it-tracks">See what symetric tracks</a>
-      </div>
     </section>
+    <!-- Something to do while waiting: the list used to end at "Back to the
+         homepage". All three are things that exist today. -->
+    <div class="prose sec-tight" style="padding-top:32px;padding-bottom:96px;max-width:none">
+      <h2 style="margin-top:0">While you wait</h2>
+      <div class="plain-tiles">
+        <div>
+          <b>Try the app on the sample</b>
+          <span>The real app, in your browser, on 90 days of made-up check-ins. No sign-up.</span>
+          <a class="btn btn-primary" href="/demo">Try the demo</a>
+        </div>
+        <div>
+          <b>See what you&rsquo;d hand over</b>
+          <span>The sample report, five pages. Page 1 is the one a GP reads in two minutes.</span>
+          <a class="btn btn-ghost" href="/report">Read the sample report</a>
+        </div>
+        <div>
+          <b>Show your GP before you start</b>
+          <span>A one-page note that explains the report. Print it or send the link.</span>
+          <a class="btn btn-ghost" href="/for-your-gp">For your GP</a>
+        </div>
+      </div>
+      <p style="margin-top:24px">Been told it&rsquo;s probably anxiety? <a href="/research">What the research says</a></p>
+    </div>
   </div>
 </BaseLayout>

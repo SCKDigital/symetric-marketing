@@ -4,6 +4,25 @@ description: "What symetric measures, the evidence-based reasoning behind how it
 label: "A reference for clinicians"
 ---
 
+<div class="in-brief">
+  <h2>In brief</h2>
+  <div class="in-brief-grid">
+    <div><b>What it is</b><span>A self-reported symptom diary. Short check-ins several times a day, each compared with the patient's own rolling median. It is not a medical device.</span></div>
+    <div><b>What the scores are</b><span>The patient's own ratings out of 10. They aren't a validated scale and don't replace one.</span></div>
+    <div><b>What it can show</b><span>Sustained shifts from baseline, time-of-day and day-of-week patterns, what follows a poor night, and how measures moved around a logged medication or therapy change.</span></div>
+    <div><b>What it can't</b><span>Diagnose, explain cause, or alert anyone. Thin logging hides findings, so no findings does not mean no symptoms.</span></div>
+  </div>
+  <div class="paper-quote">
+    <p>From page 1 of the sample report (made-up data)</p>
+    <p class="pq-line">Anxiety decreased by 2.7 points in the 21 days after &ldquo;Increased sertraline to 150mg&rdquo;</p>
+    <p>(12 logged days before, 20 after). Clear. Correlation is not causation.</p>
+  </div>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">Open the sample report<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a class="btn btn-ghost" href="/for-your-gp">The two-minute version</a>
+  </div>
+</div>
+
 A patient of yours may have sent you this page, or handed you a symetric report at an appointment. This document sets out what the app measures, the reasoning and published evidence behind how it's built, and what it deliberately does not claim. It describes the approach at the level a clinician needs to weigh the report, not the underlying implementation.
 
 Where we cite clinical evidence, we have drawn it from the populations who actually use this app: ADHD, autism, mood disorders, POTS, ME/CFS, long COVID and hypermobility spectrum disorders.
