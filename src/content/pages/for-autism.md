@@ -23,7 +23,7 @@ condition:
 
 ## What fits
 
-- **Sensory overwhelm and social battery are on the list.** Rate them a few times a day, next to energy, concentration, irritability and anything else you pick. Social battery runs from 1, flat, to 10, fully charged.
+- **Sensory overwhelm and social battery are on the list.** Rate them a few times a day, next to energy, concentration, irritability and anything else you pick. Social battery runs from 0, flat, to 10, fully charged.
 - **One question at a time, answered with a number.** No writing needed, and no searching for the right word. Skip any question you don’t want to answer.
 - **It comes at times you set.** Reminders arrive inside the hours you choose, two to four times a day. Each check-in takes about twenty seconds.
 - **Patterns by day of the week.** If one day keeps running higher than the others, the app says which, and in how many weeks.
