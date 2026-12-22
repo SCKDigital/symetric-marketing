@@ -710,3 +710,19 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .prose ol.page-toc li { margin-top: 0; border-top: 1px solid var(--rule); }
 .prose ol.page-toc a { display: flex; align-items: center; min-height: 44px; }
 @media (max-width: 560px) { .in-brief { padding: 22px 20px; } }
+
+/* ---------- very small phones (320px), 2026-12-22 ---------- */
+/* Under 360px the wordmark, the demo button and the menu button don't fit on
+   one row: the name ran under the button and the menu button hung off the
+   screen. The mark stays and the name is still read out, as in Comfort mode. */
+@media (max-width: 359px) {
+  header .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* A long DOI or web address in a reference breaks instead of widening the page. */
+.prose p, .prose li { overflow-wrap: anywhere; }
+/* On a phone the report page's own margin is too thin to hold a marker, so the
+   letters stand in a gutter beside the picture instead of on its text. */
+@media (max-width: 600px) {
+  .read-page { padding-left: 38px; }
+  .read-mark { left: 0; }
+}

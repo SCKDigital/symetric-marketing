@@ -635,9 +635,9 @@
    },
    {
     "name": "symetric_patterns_2026-11-14.csv",
-    "bytes": 894,
-    "rows": 7,
-    "preview": "cluster_type,domains,start_date,end_date,ongoing,severity_score,flagged_for_report,data_quality,avg_sleep_during_pattern,user_notes,context_tags\n\"sustained_deviation\",\"anxiety\",\"2026-08-16\",\"2026-08-21\",\"false\",\"17\",\"false\",\"solid\",\"2.5\",\"\",\"\"\n\"sustained_deviation\",\"anxiety\",\"2026-09-19\",\"2026-09-25\",\"false\",\"26.3\",\"false\",\"solid\",\"1.7142857142857142\",\"\",\"\"\n\"sustained_deviation\",\"concentration\",\"2026-09-19\",\"2026-09-24\",\"false\",\"25.8\",\"false\",\"solid\",\"1.5\",\"\",\"\""
+    "bytes": 1699,
+    "rows": 15,
+    "preview": "cluster_type,domains,start_date,end_date,ongoing,severity_score,flagged_for_report,data_quality,avg_sleep_during_pattern,user_notes,context_tags\n\"sustained_deviation\",\"breathlessness\",\"2026-08-16\",\"2026-08-21\",\"false\",\"17\",\"false\",\"solid\",\"\",\"\",\"\"\n\"sustained_deviation\",\"anxiety\",\"2026-08-16\",\"2026-08-21\",\"false\",\"17\",\"false\",\"solid\",\"2.5\",\"\",\"\"\n\"sustained_deviation\",\"fatigue\",\"2026-09-05\",\"2026-09-07\",\"false\",\"6.5\",\"false\",\"solid\",\"\",\"\",\"\""
    },
    {
     "name": "symetric_markers_2026-11-14.csv",
@@ -659,7 +659,7 @@
    },
    {
     "name": "symetric_export_2026-11-14.json",
-    "bytes": 135376,
+    "bytes": 137917,
     "rows": null,
     "preview": "{\n  \"exported_at\": \"2026-11-14T01:00:00.000Z\",\n  \"date_range\": {\n    \"from\": \"2026-08-16\",\n    \"to\": \"2026-11-14\"\n  },\n  \"baselines\": {\n    \"anxiety\": 4,\n    \"concentration\": 6,\n    \"energy\": 5,\n    \"mood\": 7,\n    \"sensory_sensitivity\": 3\n  },\n  \"check_ins\": [\n    {\n      \"date\": \"2026-08-16\",\n      \"time\": \"08:54\",\n      \"status\": \"completed\","
    }
@@ -678,7 +678,7 @@
    "eventSites": 0
   },
   "kept": {
-   "patterns": 7,
+   "patterns": 15,
    "patternsTouchingWeek": 0,
    "markers": 7,
    "appointments": 1,
