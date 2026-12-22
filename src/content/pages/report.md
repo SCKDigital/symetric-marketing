@@ -4,9 +4,21 @@ description: "A closer look at the symetric report you can hand to your clinicia
 label: "No email, no sign-up"
 ---
 
+<div class="report-open">
+  <div class="cta-row">
+    <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">Open the sample report<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a class="btn btn-ghost" href="/symetric-sample-report.pdf" target="_blank" rel="noopener">Open the comprehensive one<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+  </div>
+  <p class="report-open-note">Two PDFs: the basic report is 5 pages, the comprehensive one is 19. The sample is 90 days of made-up check-ins, not a real person's.</p>
+  <a class="report-page report-first" href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">
+    <img src="/report/basic-page-01.webp" alt="Page 1 of the sample report: 176 of 270 check-ins completed, three findings each marked Clear, two questions to discuss, and three changes in the period." width="960" height="1358" />
+    <span class="report-first-cap">Page 1 of 5. Open the PDF for the rest.</span>
+  </a>
+</div>
+
 You hand over a dated record instead of trying to remember. The appointment starts from what actually happened over three months, not from how you're feeling in the room that morning. You don't have to be your own witness. Everything else symetric does (the check-ins, the domains you picked, the quiet weeks) is there to build towards that.
 
-The sample is 90 days of made-up check-ins, not a real person's. We built it so you can see exactly what the report looks like and decide if it's worth your time before you install anything. [Download the basic report](/symetric-sample-report-basic.pdf) or [the comprehensive one](/symetric-sample-report.pdf). No email address, no account, no sign-up.
+We built the sample so you can see exactly what the report looks like and decide if it's worth your time before you install anything. No email address, no account, no sign-up.
 
 ## Two versions, and your phone
 
@@ -100,7 +112,7 @@ The report is A4 portrait, so it prints on ordinary paper. How long it is depend
 The report describes what you logged. It doesn't diagnose anything, and it doesn't tell you or your clinician what to do next. <b>It's a record, not a recommendation.</b>
 
 <div class="cta-row mt-2xl">
-  <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf">Download the basic report</a>
-  <a class="btn btn-ghost" href="/symetric-sample-report.pdf">Download the comprehensive report</a>
+  <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">Open the sample report<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+  <a class="btn btn-ghost" href="/symetric-sample-report.pdf" target="_blank" rel="noopener">Open the comprehensive one<span class="sr-only"> (PDF, opens in a new tab)</span></a>
   <a class="btn btn-ghost" href="/for-clinicians">For clinicians</a>
 </div>

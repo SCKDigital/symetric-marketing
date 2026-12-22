@@ -380,6 +380,15 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .report-pair { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: end; }
 .report-phone img { border-radius: var(--r-tile); filter: none; border: 1px solid var(--rule); }
 .report-solo { max-width: 300px; margin: 28px auto 0; }
+/* The top of /report: both versions to open, then page 1 as a picture you can
+   read, which is itself a link to the PDF. */
+.report-open { display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.report-open .cta-row { margin-top: 0; }
+.report-open-note { margin: 0; font-size: 15px; color: var(--ink-2); }
+.prose a.report-first { display: block; margin-top: 10px; color: var(--ink-2); text-decoration: none; }
+.report-first img { display: block; }
+.report-first-cap { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .report-open .cta-row .btn { width: 100%; } }
 .report-page figcaption { margin-top: 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
 @media (max-width: 900px) {
   .split { grid-template-columns: minmax(0, 1fr); gap: 28px; }

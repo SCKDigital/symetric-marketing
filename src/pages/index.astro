@@ -47,7 +47,7 @@ const founderRest = founderMatch?.[2]?.trim() || null;
       <h1 id="hero-h">{c.hero.heading}</h1>
       <p class="lede" set:html={inline(c.hero.lede)} />
       <div class="cta-row">
-        <a class="btn btn-primary" href="/report">{c.hero.reportLabel}</a>
+        <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">{c.hero.reportLabel}<span class="sr-only"> (PDF, opens in a new tab)</span></a>
         <a class="btn btn-ghost" href="/demo">{c.hero.tryLabel}</a>
       </div>
       <div class="trust">
