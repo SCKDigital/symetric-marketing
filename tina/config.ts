@@ -100,6 +100,20 @@ export default defineConfig({
             ],
           },
           {
+            // About only (src/content.config.ts has the same shape).
+            type: "object",
+            name: "founder",
+            label: "Founder header (About only)",
+            description: "Photo and quote at the top of About. Leave empty on every other page.",
+            fields: [
+              opt("quote", "Quote from the story (the page's headline)", { component: "textarea" }),
+              opt("name", "Name and role"),
+              opt("line", "Line under the name"),
+              opt("photo", "Photo path"),
+              opt("photoAlt", "Photo alt text"),
+            ],
+          },
+          {
             type: "rich-text",
             name: "body",
             label: "Body",

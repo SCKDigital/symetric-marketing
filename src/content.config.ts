@@ -22,6 +22,17 @@ const pages = defineCollection({
         related: z.array(z.object({ label: z.string(), href: z.string() })),
       })
       .optional(),
+    // About only: when present, the page opens with the founder's photo and
+    // a quote from their story in place of the plain title.
+    founder: z
+      .object({
+        quote: z.string(),
+        name: z.string(),
+        line: z.string(),
+        photo: z.string(),
+        photoAlt: z.string(),
+      })
+      .optional(),
   }),
 });
 

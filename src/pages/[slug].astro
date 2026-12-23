@@ -34,10 +34,21 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
     </ConditionPage>
   ) : (
   <div class="shell">
-    <section class="page-head">
-      <h1>{page.data.title}</h1>
-      {subline && <p class="page-subline">{subline}</p>}
-    </section>
+    {page.data.founder ? (
+      <section class="founder-head">
+        <div>
+          <h1>“{page.data.founder.quote}”</h1>
+          <p class="founder-name">{page.data.founder.name}</p>
+          <p class="founder-line">{page.data.founder.line}</p>
+        </div>
+        <img src={page.data.founder.photo} alt={page.data.founder.photoAlt} width="760" height="1013" />
+      </section>
+    ) : (
+      <section class="page-head">
+        <h1>{page.data.title}</h1>
+        {subline && <p class="page-subline">{subline}</p>}
+      </section>
+    )}
     <div class:list={["prose", "sec-tight", { "prose-wide": page.id === "report" }]} style="padding-top:32px">
       <Content />
     </div>
