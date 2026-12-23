@@ -54,4 +54,18 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
     </div>
   </div>
   )}
+  <script>
+    // A link to a question that opens (help.md's <details id="…">) opens it,
+    // so support can send someone straight to one answer.
+    function openFromHash() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id ? document.getElementById(id) : null;
+      if (el instanceof HTMLDetailsElement) {
+        el.open = true;
+        el.scrollIntoView();
+      }
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+  </script>
 </BaseLayout>

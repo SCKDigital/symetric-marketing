@@ -7,7 +7,7 @@ hero:
   tryLabel: Try the demo
   reportLabel: Read the sample report
   trust:
-    - '[No diagnosis needed to start](/help#do-i-need-a-diagnosis)'
+    - '[No diagnosis needed to start](/help#diagnosis)'
     - '[Mind and body on one record](/what-it-tracks)'
     - '[Every finding shows its working](#findings)'
     - '[Coming soon in Australia, AU$9.99 once](#get)'
