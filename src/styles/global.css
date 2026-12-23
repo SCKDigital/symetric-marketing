@@ -798,7 +798,9 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .founder-head h1 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.06; }
 .founder-name { margin-top: 22px; font-size: 19px; font-weight: 700; color: var(--ink); }
 .founder-line { margin-top: 6px; font-size: 16px; color: var(--ink-2); max-width: 34em; }
-.founder-head img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-tile); }
+/* Black and white, a little dimmed: colour on this site only ever names a
+   measurement, and a white backdrop would be the brightest thing on the page. */
+.founder-head img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-tile); filter: grayscale(1) brightness(0.85) contrast(1.05); }
 @media (max-width: 900px) {
   .founder-head { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 28px; }
   .founder-head img { max-width: 300px; order: -1; }
