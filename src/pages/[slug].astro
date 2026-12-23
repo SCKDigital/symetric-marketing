@@ -15,7 +15,16 @@ export async function getStaticPaths() {
 // and these pages are about none in particular.
 
 const { page } = Astro.props;
-const { Content } = await render(page);
+const { Content, headings } = await render(page);
+
+// Text pages keep sentences at a readable width (about 760px) and use the
+// rest of a wide screen for an "On this page" list, so the right of the
+// page isn't left empty. Pages with fewer than three sections don't need
+// one; Help has its own topic buttons, and the report its own wide layout.
+const toc = headings.filter((h) => h.depth === 2);
+const showToc = toc.length >= 3 && !["help", "report", "support"].includes(page.id);
+// Strip a leading section number ("7. When…") for the list: it's an ordered list already.
+const tocLabel = (t: string) => t.replace(/^\d+\.\s*/, "");
 
 // The label (Tina's "label" field) is not an eyebrow above the title: a small
 // uppercase word over every heading is a template. Where it adds something
@@ -49,8 +58,20 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
         {subline && <p class="page-subline">{subline}</p>}
       </section>
     )}
-    <div class:list={["prose", "sec-tight", { "prose-wide": page.id === "report" }]} style="padding-top:32px">
-      <Content />
+    <div class:list={["text-page", "sec-tight", { "has-toc": showToc, "text-page-help": page.id === "help" }]} style="padding-top:32px">
+      <div class:list={["prose", { "prose-wide": page.id === "report" }]}>
+        <Content />
+      </div>
+      {showToc && (
+        <nav class="page-rail" aria-label="On this page">
+          <b>On this page</b>
+          <ol>
+            {toc.map((h) => (
+              <li><a href={`#${h.slug}`}>{tocLabel(h.text)}</a></li>
+            ))}
+          </ol>
+        </nav>
+      )}
     </div>
   </div>
   )}
@@ -67,5 +88,34 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
     }
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
+
+    // "On this page": mark the section being read. Bold ink, never a colour,
+    // since colour on this site only names a measurement.
+    const rail = document.querySelector(".page-rail");
+    if (rail && "IntersectionObserver" in window) {
+      const links = new Map(
+        [...rail.querySelectorAll("a")].map((a) => [decodeURIComponent(a.hash.slice(1)), a]),
+      );
+      const seen = new Set<string>();
+      let last: string | null = null;
+      const mark = () => {
+        const ids = [...links.keys()];
+        // Between two headings, the last one passed stays marked.
+        const current = ids.find((id) => seen.has(id)) ?? last;
+        last = current;
+        links.forEach((a, id) => (id === current ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
+          mark();
+        },
+        { rootMargin: "-96px 0px -55% 0px" },
+      );
+      links.forEach((_, id) => {
+        const h = document.getElementById(id);
+        if (h) io.observe(h);
+      });
+    }
   </script>
 </BaseLayout>
