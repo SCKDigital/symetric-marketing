@@ -827,6 +827,20 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 .prose .help-jump a:hover { background: var(--card); }
 .prose .help-jump b { color: var(--ink); font-size: 17px; line-height: 1.3; }
 .prose .help-jump span { font-size: 14.5px; line-height: 1.45; }
+/* Two ways in: someone using the app, and someone deciding. Each is a
+   labelled row of topic buttons. The search box is shown by script only,
+   since without script it could do nothing. */
+.prose .help-ways { display: grid; gap: 28px; margin-top: 28px; }
+.prose .help-ways .help-jump { margin-top: 10px; }
+.prose .help-way { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.prose .help-search { margin-top: 24px; }
+.prose .help-search label { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.prose .help-search input { width: 100%; min-height: 52px; padding: 12px 18px; font: inherit; font-size: 17px; color: var(--ink); background: var(--band); border: 0; border-radius: var(--r-field); box-shadow: inset 0 0 0 1.5px var(--dot); }
+.prose .help-search input::placeholder { color: var(--mute); }
+.prose .help-search-status { margin: 10px 0 0; font-size: 15px; color: var(--ink-2); min-height: 1.5em; }
+.prose .help-search-status:empty { display: none; }
+/* While searching, matches run as one list: every match keeps its top rule. */
+.prose.help-searching details.help-q { border-top: 1px solid var(--rule); margin-top: -1px; }
 .prose h2[id] { scroll-margin-top: 96px; }
 .prose details.help-q { border-bottom: 1px solid var(--rule); margin-top: 0; scroll-margin-top: 96px; }
 .prose h2 + details.help-q { margin-top: 12px; border-top: 1px solid var(--rule); }
@@ -857,5 +871,6 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
   /* Help: sentences stay narrow, the topic buttons use the whole width. */
   .text-page-help .prose { max-width: none; }
   .text-page-help .prose > * { max-width: 760px; }
-  .text-page-help .prose > .help-jump { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .text-page-help .prose > .help-ways { max-width: none; }
+  .text-page-help .prose .help-jump { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

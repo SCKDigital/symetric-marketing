@@ -39,9 +39,26 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
 // Pages someone reads on the way to deciding, so they end on the way to get
 // the app. The who-it's-for pages get the same block from ConditionPage.
 const endsOnGetIt = new Set(["report", "first-six-weeks"]);
+
+// Help's questions, as structured data, so a search engine or an AI answer
+// can quote the answer with its question. Read from the page's own
+// <details> blocks, so the two can't drift apart.
+const plain = (html: string) =>
+  html.replace(/<[^>]+>/g, " ").replace(/&rsquo;/g, "’").replace(/&amp;/g, "&").replace(/\s+/g, " ").replace(/ ([.,:;?!)])/g, "$1").trim();
+const faq =
+  page.id === "help"
+    ? [...(page.body ?? "").matchAll(/<details class="help-q"[^>]*><summary>(.*?)<\/summary>([\s\S]*?)<\/details>/g)].map((m) => ({
+        "@type": "Question",
+        name: plain(m[1]),
+        acceptedAnswer: { "@type": "Answer", text: plain(m[2]) },
+      }))
+    : [];
 ---
 
 <BaseLayout title={`symetric: ${page.data.title}`} description={page.data.description}>
+  {faq.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq })} />
+  )}
   {page.data.condition ? (
     <ConditionPage title={page.data.title} subline={subline} c={page.data.condition}>
       <Content />
@@ -94,6 +111,57 @@ const endsOnGetIt = new Set(["report", "first-six-weeks"]);
     }
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
+
+    // Help: a search box over the questions. Typing hides the questions
+    // that don't match, and any topic heading left with none. It only
+    // filters what is already on the page, so nothing typed leaves it.
+    const searchWrap = document.querySelector<HTMLElement>(".help-search");
+    const searchBox = document.querySelector<HTMLInputElement>("#help-search-box");
+    if (searchWrap && searchBox) {
+      const prose = searchWrap.closest(".prose");
+      const status = searchWrap.querySelector<HTMLElement>(".help-search-status");
+      const ways = document.querySelector<HTMLElement>(".help-ways");
+      const questions = [...document.querySelectorAll<HTMLDetailsElement>("details.help-q")];
+      const headings = [...document.querySelectorAll<HTMLElement>(".prose > h2[id]")];
+      const text = new Map(questions.map((q) => [q, (q.textContent ?? "").toLowerCase().replace(/[’‘]/g, "'")]));
+      const filter = () => {
+        const words = searchBox.value.toLowerCase().replace(/[’‘]/g, "'").split(/\s+/).filter(Boolean);
+        const searching = words.length > 0;
+        let shown = 0;
+        for (const q of questions) {
+          const match = !searching || words.every((w) => text.get(q)!.includes(w));
+          q.hidden = !match;
+          if (match) shown++;
+        }
+        for (const h of headings) {
+          let el = h.nextElementSibling;
+          let any = false;
+          while (el && el.matches("details.help-q")) {
+            if (!(el as HTMLElement).hidden) any = true;
+            el = el.nextElementSibling;
+          }
+          h.hidden = searching && !any;
+        }
+        if (ways) ways.hidden = searching;
+        prose?.classList.toggle("help-searching", searching);
+        if (status) {
+          status.textContent = !searching
+            ? ""
+            : shown === 0
+              ? "Nothing matches that. Try one plain word, or send a message from the foot of this page."
+              : shown === 1
+                ? "1 answer"
+                : `${shown} answers`;
+        }
+      };
+      searchWrap.hidden = false;
+      searchBox.addEventListener("input", filter);
+      // A link to one answer clears the search, so the answer isn't hidden.
+      window.addEventListener("hashchange", () => {
+        if (searchBox.value) { searchBox.value = ""; filter(); openFromHash(); }
+      });
+      filter();
+    }
 
     // "On this page": mark the section being read. Bold ink, never a colour,
     // since colour on this site only names a measurement.

@@ -26,7 +26,7 @@ core:
   sleepTitle: Sleep
   sleepText: "Once a day: how you slept, and how many hours if you want to add that. It sits apart from the 8. **Skip it on the days you need to. Nothing breaks.**"
   mindListHeading: The eight mind measures
-  scoring: '**How it’s scored.** Mind measures are rated 1 to 10, and body measures 0 to 10. Sleep is one of five, from very poor to very well. For anxiety, irritability, sensory overwhelm and every body measure, higher means a harder day. For mood, energy, concentration, motivation and social battery, higher means a better one. Everything is compared with your own typical level, never with anyone else’s.'
+  scoring: '**How it’s scored.** Mind and body measures are all rated 0 to 10. Sleep is one of five, from very poor to very well. For anxiety, irritability, sensory overwhelm and every body measure, higher means a harder day. For mood, energy, concentration, motivation and social battery, higher means a better one. Everything is compared with your own typical level, never with anyone else’s.'
   mindReport: 'Anxiety stayed above baseline for 7 days.'
   sleepReport: 'After a poor night, concentration ran 2.9 points lower the next day, and energy 2.2 lower.'
   eventsReport: 'Anxiety decreased by 2.7 points in the 21 days after a dose change (12 logged days before, 20 after).'
