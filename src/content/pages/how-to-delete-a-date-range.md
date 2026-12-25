@@ -10,7 +10,7 @@ Use this to remove one period and keep everything else. It can’t be undone, so
   <video controls muted playsinline preload="none" width="720" height="1558" poster="/how-to/delete-a-date-range.jpg" aria-label="Screen recording: deleting a date range from Settings, then History without those days">
     <source src="/how-to/delete-a-date-range.mp4" type="video/mp4" />
   </video>
-  <figcaption>17 seconds, no sound. Recorded on the sample: 90 days of made-up check-ins.</figcaption>
+  <figcaption>18 seconds, no sound. Recorded on the sample: 90 days of made-up check-ins.</figcaption>
 </figure>
 
 ## The steps
@@ -23,7 +23,7 @@ Use this to remove one period and keep everything else. It can’t be undone, so
 
 ## What happens next
 
-- The app confirms: “That period has been deleted.”
+- The app says what it removed, for example: “Deleted from 20 Dec 2026 to 22 Dec 2026: 7 check-ins, 3 body check-ins and 3 sleep logs.”
 - Those days are gone from **History**. In the recording, 20 to 22 December are deleted, so 23 December is followed by 19 December.
 
 ## What it removes

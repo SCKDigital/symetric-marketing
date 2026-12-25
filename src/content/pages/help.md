@@ -320,6 +320,10 @@ label: "Help"
 <p>Step by step: <a href="/how-to-export-your-data">export your data</a>, <a href="/how-to-delete-a-date-range">delete part of your record</a>, or <a href="/how-to-delete-your-account">delete your account</a>.</p>
 </details>
 
+<details class="help-q" id="delete-account"><summary>I want to delete my account and data</summary>
+<p>You can do it yourself in the app: Settings, then Account, then Delete all data and account. It takes about a minute, and everything is removed straight away. <a href="/how-to-delete-your-account">How to delete your account, step by step</a>.</p>
+</details>
+
 <details class="help-q" id="really-gone"><summary>If I delete my account, is it really gone?</summary>
 <p>Yes. You do it yourself in Settings, without having to email anyone and wait. Everything is removed from the database straight away, and from encrypted backups within 7 days. After that nothing can be recovered, by you or by us. <a href="/privacy#10-deleting-your-account-and-your-data">The details</a>.</p>
 </details>
