@@ -85,6 +85,13 @@ label: "Help"
 <p>About twenty seconds, three times a day by default (you can choose two or four), inside hours you set. Body check-ins, if you track your body, are once in the evening, with an optional short one in the morning.</p>
 </details>
 
+<details class="help-q" id="why-more-than-once"><summary>Why more than once a day?</summary>
+<p>Because a day isn’t one number. Mood, energy and anxiety move between morning and night, and one rating at bedtime mostly records how the evening went.</p>
+<p>Memory does the same thing over weeks. Asked how the last month was, most people describe the worst day and the most recent one. A few short check-ins close to the moment catch what a summary leaves out. <a href="/for-clinicians#2-why-frequent-check-ins-rather-than-one-retrospective-form">The research behind this</a>.</p>
+<p>It’s also what lets symetric notice things like “worse first thing than by evening”, or what follows a poor night. One rating a day can’t show either.</p>
+<p>Each check-in takes about twenty seconds. Three a day is the default, and you can choose two or four. Body measures are asked once, in the evening.</p>
+</details>
+
 <details class="help-q" id="missed"><summary>What if I miss check-ins?</summary>
 <p>Nothing breaks. There are no streaks, and a gap stays a gap. A missed check-in waits on Today for an hour and a half, then it’s gone. Nothing nags you to make it up.</p>
 </details>

@@ -60,7 +60,7 @@ journey:
     - when: Week 1
       figure: 20 seconds
       title: 'Three times a day, one question at a time.'
-      text: 'Rough day? Answer one question and call it done, or skip it. A missed day stays blank, and nothing nags you to catch up.'
+      text: 'Three, because a day isn’t one number: how you are at 9 am and at 9 pm are both part of the record. Rough day? Answer one question and call it done, or skip it. A missed day stays blank, and nothing nags you to catch up.'
       do: 'Answer what’s on your list. Two or four a day if three doesn’t suit.'
       get: 'Every check-in on the record, even the one-question ones.'
     - when: Week 3

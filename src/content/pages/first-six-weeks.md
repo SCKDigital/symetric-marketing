@@ -8,7 +8,7 @@ Most tracking apps don't tell you what the first few weeks feel like, because th
 
 ## Week 1: you're just logging
 
-Nothing to see yet. Nothing's wrong. symetric needs real data before it can say anything useful. Three check-ins a day by default, about twenty seconds each, inside a window you set. That's the whole job this week. One lands in a meeting? Snooze it for five minutes or move it to later. If it goes by, it waits on Today as "from earlier today" for an hour and a half.
+Nothing to see yet. Nothing's wrong. symetric needs real data before it can say anything useful. Three check-ins a day by default, about twenty seconds each, inside a window you set. Three, because a day isn't one number: how you are at 9 am and at 9 pm are both part of the record. That's the whole job this week. One lands in a meeting? Snooze it for five minutes or move it to later. If it goes by, it waits on Today as "from earlier today" for an hour and a half.
 
 <b>If you miss a day, or three, it costs you nothing.</b> There's no streak to break and nothing resets. Pick it back up when you can. The gap itself is still information.
 
