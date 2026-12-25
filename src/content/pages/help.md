@@ -312,7 +312,7 @@ label: "Help"
 </details>
 
 <details class="help-q" id="anonymised"><summary>Is my data used for research, with my name taken off?</summary>
-<p>Not today, and not later unless you say yes. In 2027 we plan to look for research partners. We don’t know who yet, and we’ll say when we do. You’ll be asked whether you want to opt in, and saying no changes nothing about the app. <a href="/your-data#research-from-2027">Research, from 2027</a>.</p>
+<p>Not today, and not later unless you say yes. In 2027 we plan to look for research partners. We don’t know who yet, and we’ll say when we do. There’s a switch for it in Settings, under Your data, and it starts off. Turning it on shares nothing until a study has been named to you, and leaving it off changes nothing about the app. <a href="/your-data#research-from-2027">Research, from 2027</a>.</p>
 </details>
 
 <details class="help-q" id="export-delete"><summary>Can I get my data out, or delete it?</summary>

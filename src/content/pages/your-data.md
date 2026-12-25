@@ -56,7 +56,8 @@ Nothing you log is used for research today.
 
 In 2027 we plan to look for research partners. We don't know who they'll be yet, and we'll say here when we do. Before anything happens:
 
-- **You'll be asked.** Nothing you log is used unless you opt in, and you can change your mind.
+- **You'll be asked, and you can answer now.** There's a switch in Settings, under Your data, and it starts off. Turning it on shares nothing until a study has been named to you. Nothing you log is used unless you opt in, and you can change your mind.
+- **Your own words stay out.** Notes, event labels and appointment questions are never included.
 - **It would be de-identified.** Your name, email address and date of birth are removed before anything leaves your account.
 - **Saying no changes nothing.** The app works the same either way.
 - **The privacy policy changes first.** You'll be told when it does. [What the policy says now](/privacy#research-from-2027).

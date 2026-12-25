@@ -43,7 +43,7 @@ After you verify your email, before any health information is collected, we conf
 
 You can withdraw consent at any time by deleting your account (see section 10), which withdraws all of it. You can also turn body tracking or cycle tracking off individually at any time in Settings, without deleting your account or affecting your mind-tracking consent.
 
-Research is a separate consent again. If we invite you to share de-identified information for research (see [Research, from 2027](#research-from-2027)), you will be asked on its own screen, apart from the consents above. It is optional, it is never a condition of using symetric, and you can withdraw it at any time without deleting your account.
+Research is a separate consent again. If we invite you to share de-identified information for research (see [Research, from 2027](#research-from-2027)), you will be asked on its own screen, apart from the consents above. It is optional, it is never a condition of using symetric, and you can withdraw it at any time in Settings without deleting your account.
 
 You do not have to use symetric, and you do not have to enter any particular piece of information beyond what's needed for the consents above. Every field is optional except your email address and your date of birth.
 
@@ -131,6 +131,8 @@ In 2027 we plan to look for research partners. No partner has been chosen, and n
 * **The information will be de-identified** before it leaves your account: your name, email address and date of birth are removed. We will tell you, when you are asked, exactly which information would be shared
 * **Saying no changes nothing.** The app works the same whether or not you take part
 * **You can withdraw at any time.** Withdrawing stops any further sharing. We will tell you, before you opt in, what can and cannot be undone for de-identified information already shared
+
+**You can record your answer now.** The app has a switch for this in Settings, under Your data. It is off unless you turn it on, and the app asks you about it once, after you have checked in on seven days. Turning it on shares nothing: it records that you are willing, and you will still be told about each study, with the research partner named, before your record is included. Anything you typed in your own words (notes, event labels and appointment questions) is left out of what would be shared. You can turn the switch off again at any time. We keep a record of each time you turn it on or off.
 
 Using the app, and continuing to use it after this policy is updated, is never treated as consent to research.
 
