@@ -874,3 +874,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
   .text-page-help .prose > .help-ways { max-width: none; }
   .text-page-help .prose .help-jump { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* How-to pages: a recording of the app's screens. It plays only when asked. */
+.prose .howto-film { margin: 28px 0; max-width: 300px; }
+.prose .howto-film video { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px var(--rule); background: #071518; }
+.prose .howto-film figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); }

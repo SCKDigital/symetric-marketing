@@ -317,6 +317,7 @@ label: "Help"
 
 <details class="help-q" id="export-delete"><summary>Can I get my data out, or delete it?</summary>
 <p>Both, from Settings, any time: export as CSV or JSON, delete a period, or delete your account and everything in it. <a href="/your-data#taking-it-with-you-or-leaving">See what an export looks like</a>.</p>
+<p>Step by step: <a href="/how-to-export-your-data">export your data</a>, <a href="/how-to-delete-a-date-range">delete part of your record</a>, or <a href="/how-to-delete-your-account">delete your account</a>.</p>
 </details>
 
 <details class="help-q" id="really-gone"><summary>If I delete my account, is it really gone?</summary>
