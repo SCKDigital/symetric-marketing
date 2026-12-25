@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ConditionPage from "../components/ConditionPage.astro";
+import GetIt from "../components/GetIt.astro";
 
 export async function getStaticPaths() {
   const pages = await getCollection("pages");
@@ -34,6 +35,10 @@ const tocLabel = (t: string) => t.replace(/^\d+\.\s*/, "");
 const saysNothingNew = new Set(["help", "help & contact", "ai assisted implementation"]);
 const label = page.data.label?.trim();
 const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null;
+
+// Pages someone reads on the way to deciding, so they end on the way to get
+// the app. The who-it's-for pages get the same block from ConditionPage.
+const endsOnGetIt = new Set(["report", "first-six-weeks"]);
 ---
 
 <BaseLayout title={`symetric: ${page.data.title}`} description={page.data.description}>
@@ -73,6 +78,7 @@ const subline = label && !saysNothingNew.has(label.toLowerCase()) ? label : null
         </nav>
       )}
     </div>
+    {endsOnGetIt.has(page.id) && <GetIt />}
   </div>
   )}
   <script>

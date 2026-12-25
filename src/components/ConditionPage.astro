@@ -12,6 +12,7 @@
 // Pictures are cut from the full sample report by scripts/who-pictures.py:
 // site pictures must be real report or app views, never drawings of them.
 import { inline } from "../lib/inline";
+import GetIt from "./GetIt.astro";
 
 interface Props {
   title: string;
@@ -97,6 +98,8 @@ const pdf = `/symetric-sample-report.pdf#page=${c.picture.page}`;
       See page {c.picture.page} of the sample report<span class="sr-only"> (PDF, opens in a new tab)</span>
     </a>
   </div>
+
+  <GetIt />
 </div>
 
 <style>

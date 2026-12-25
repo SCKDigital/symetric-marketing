@@ -6,6 +6,8 @@ label: "One page, to print or send with your report"
 
 Your patient has brought a report from symetric, a symptom tracker. This page explains what it is in about two minutes. Page 1 of the report is pictured below, with what each part means. The [full method, with references](/for-clinicians), is there if you want it.
 
+**It asks nothing of your practice.** There’s no clinician account, no software to install and no fee. The report is a printout or a PDF your patient brings or sends.
+
 ## What it is
 
 Self-reported check-ins, usually three times a day, about twenty seconds each. The patient chose what to track: between two and eight mind measures (such as mood, anxiety or sensory overwhelm), sleep, and optionally body measures (such as dizziness, joint pain or fatigue) once each evening, with an optional morning repeat. Mind and body measures are all scored 0 to 10. Sleep quality is scored 1 to 5.
@@ -38,7 +40,7 @@ A pattern with too little data behind it is left out. So the report under-report
 
 - **No diagnosis.** It never names a condition or suggests one.
 - **Correlation, not causation.** A finding is an association in this patient's own data. Every page of the report says so.
-- **No machine learning.** Patterns are standard statistics over the patient's own entries, worked out on their phone. No AI reads the entries.
+- **No machine learning.** Patterns are standard statistics over the patient's own entries, calculated on their phone. No AI reads the entries.
 
 ## What it's for
 

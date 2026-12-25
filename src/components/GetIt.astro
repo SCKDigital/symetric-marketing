@@ -1,0 +1,59 @@
+---
+// "Get it", at the end of the pages people are sent to from outside: the
+// who-it's-for pages, the report page and the first six weeks. Until
+// 2026-12-23 the only way onto the waitlist was the bottom of the homepage,
+// and someone who landed on /for-pots from a community link never saw it
+// (docs/market-lessons.md, go to market).
+//
+// Every word comes from home.md's price and wontTell blocks, so the price and
+// the launch offer are still stated in one place. With a store listing in
+// src/lib/stores.ts it shows the store buttons instead of the form.
+import { getEntry } from "astro:content";
+import WaitlistForm from "./WaitlistForm.astro";
+import { APP_STORE_URL, PLAY_STORE_URL, storesLive } from "../lib/stores";
+
+interface Props {
+  /** Prefix for the form's ids. */
+  id?: string;
+}
+const { id = "getit" } = Astro.props;
+const home = (await getEntry("home", "home"))!.data;
+const { price, wontTell } = home;
+---
+<aside class="getit" aria-labelledby={`${id}-h`}>
+  <div class="getit-text">
+    <h2 id={`${id}-h`}>{storesLive ? "Get symetric" : wontTell.soonHeading}</h2>
+    <p class="getit-price"><b>{price.amount}, once.</b> {price.terms}</p>
+    {price.offer && <p class="getit-offer">{price.offer}. {price.later}.</p>}
+  </div>
+  {storesLive ? (
+    <div class="store">
+      {APP_STORE_URL && <a class="storebtn" href={APP_STORE_URL}><small>Download on the</small><span>App Store</span></a>}
+      {PLAY_STORE_URL && <a class="storebtn" href={PLAY_STORE_URL}><small>Get it on</small><span>Google Play</span></a>}
+    </div>
+  ) : (
+    <div class="getit-form">
+      <WaitlistForm id={id} label={wontTell.soonText} button={wontTell.soonButton} />
+    </div>
+  )}
+</aside>
+
+<style>
+  .getit {
+    margin-top: 56px;
+    background: var(--card);
+    border-radius: var(--r-card, 30px);
+    padding: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+    gap: 24px 40px;
+    align-items: center;
+  }
+  .getit h2 { margin-top: 0; font-size: clamp(22px, 2.6vw, 28px); color: var(--ink); }
+  .getit-price { margin-top: 12px; font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
+  .getit-price b { color: var(--ink); }
+  .getit-offer { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+  @media (max-width: 800px) {
+    .getit { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
+  }
+</style>

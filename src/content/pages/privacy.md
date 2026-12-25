@@ -3,7 +3,7 @@ title: Privacy policy
 description: How symetric handles your data.
 ---
 
-**Last updated:** 2 December 2026\
+**Last updated:** 26 December 2026\
 **Version:** 1.0
 
 ## Summary of key points
@@ -118,6 +118,8 @@ We use your information to:
 * Meet our legal obligations
 
 We do not use your health information for marketing, advertising, profiling for commercial purposes, or research, and we do not sell it.
+
+In 2027 we plan to look for research partners. Before any health information is used for research, we will update this policy, tell you, and ask for your opt-in consent. Nothing is used unless you give it.
 
 ## 6. Who we share it with, and where it goes
 

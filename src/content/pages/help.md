@@ -71,6 +71,10 @@ label: "Help"
 <p>AU$9.99 once, until 31 March 2027. From 1 April 2027 it’s AU$19.99 for new buyers. There’s no subscription, no ads and no in-app purchases, and nothing is locked.</p>
 </details>
 
+<details class="help-q" id="why-not-free"><summary>Other trackers are free. Why isn’t this one?</summary>
+<p>Every app is paid for by someone. A free one is usually paid for by a subscription tier, by investors, or by research and industry partners who pay for what its users record. symetric is paid for by you, once. <a href="/why-it-isnt-free">Why it isn’t free</a>, and seven questions to ask any tracker.</p>
+</details>
+
 <details class="help-q" id="refund"><summary>How does the refund work?</summary>
 <p>Check in at least twice a day on any 28 of your first 60 days. If it’s no use to you, you get a full refund. <a href="/guarantee">The guarantee, in full</a>.</p>
 </details>
@@ -130,7 +134,11 @@ label: "Help"
 </details>
 
 <details class="help-q" id="ai"><summary>Does AI read my entries?</summary>
-<p>No. Nothing you enter is sent to an AI service. Patterns are worked out with ordinary statistics, on your phone. <a href="/how-ai-was-used">How AI was used to build the app</a> is a separate question, answered in full.</p>
+<p>No. There are no AI summaries, no AI chatbot, and no AI reading your record. Patterns are calculated on your phone, with ordinary statistics. <a href="/how-ai-was-used">How AI was used to build the app</a> is a separate question, answered in full.</p>
+</details>
+
+<details class="help-q" id="anonymised"><summary>Is my data used for research, with my name taken off?</summary>
+<p>Not today, and not later unless you say yes. In 2027 we plan to look for research partners. We don’t know who yet, and we’ll say when we do. You’ll be asked whether you want to opt in, and saying no changes nothing about the app. <a href="/your-data#research-from-2027">Research, from 2027</a>.</p>
 </details>
 
 <details class="help-q" id="export-delete"><summary>Can I get my data out, or delete it?</summary>

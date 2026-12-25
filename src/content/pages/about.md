@@ -48,6 +48,8 @@ The short answer to “what’s in it for you?”
   <div><b>Usage counted, never what you log</b><span>Screens opened and check-ins finished, so I know what to fix. Never your scores. Off any time in Settings.</span></div>
 </div>
 
+[Why it isn’t free](/why-it-isnt-free), and who pays for the ones that are.
+
 ## What’s been tested so far
 
 <div class="plain-tiles" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">

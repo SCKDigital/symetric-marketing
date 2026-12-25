@@ -115,13 +115,13 @@ wontTell:
       text: 'No streaks to break. A bad fortnight still counts.'
     - title: Whether you’re fine.
       text: 'A level at your typical is typical for you, never “good”.'
-  priceText: 'You pay once and that’s it. No subscription, no ads, nothing held back. [Full refund](/guarantee) if it’s no use to you. The one condition: check in at least twice a day on any 28 of your first 60 days, and a one-tap check-in on a bad day counts. It’s {later} for new buyers. Once you’ve bought, there’s nothing more to pay.'
+  priceText: 'You pay once and that’s it. No subscription, no ads, nothing held back. [Full refund](/guarantee) if it’s no use to you. The one condition: check in at least twice a day on any 28 of your first 60 days, and a one-tap check-in on a bad day counts. It’s {later} for new buyers. Once you’ve bought, there’s nothing more to pay. [Why it isn’t free](/why-it-isnt-free).'
   soonHeading: 'Coming soon to the App Store and Google Play, in Australia only for now.'
   soonText: 'Leave your email and you’ll hear once, the day it’s out. Nothing else.'
   soonButton: Tell me when
 yourData:
   heading: Your record stays yours.
-  text: 'Your entries sit in your own encrypted account in Sydney, under Australian law. **Never sold, no ads, and no AI reads them.** Export or delete everything, any time.'
+  text: 'Your entries sit in your own encrypted account in Sydney, under Australian law. Never sold, and no ads. **No AI summaries, no AI chatbot, and no AI reading your record.** Used for research only if you say yes. Export or delete everything, any time.'
   buttonLabel: Where your data goes
   linkLabel: Read the privacy policy
 price:
@@ -134,7 +134,7 @@ price:
   included:
     - 'Mind, sleep and body check-ins, for only the measures you choose'
     - 'Comfort mode for bad days: one calm colour, larger text, no countdown, reminders paused if you want, and a one-tap entry'
-    - 'Insights from your own baseline, worked out on your phone'
+    - 'Insights from your own baseline, calculated on your phone'
     - 'The full report, as often as you need it'
     - 'Export or delete everything, any time'
 faq:

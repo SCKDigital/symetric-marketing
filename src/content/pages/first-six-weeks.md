@@ -32,8 +32,7 @@ Something that makes the subjective a little more objective. [Read the sample re
 
 Four weeks is roughly when a pattern can first have evidence behind it, and six when it can be called clear. Neither is a promise that something specific turns up by then. Some weeks have more to show than others. That's how it goes, and it's nothing you did wrong.
 
-<!-- TODO: real App Store and Google Play listing URLs not available yet -->
 <div class="cta-row mt-2xl">
-  <a class="btn btn-primary" href="#">Get symetric</a>
+  <a class="btn btn-primary" href="/demo">Try the demo</a>
   <a class="btn btn-ghost" href="/what-it-tracks">See what symetric tracks</a>
 </div>

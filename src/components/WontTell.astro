@@ -11,6 +11,7 @@
 // While there are none, "Coming soon" and the waitlist form.
 import { inline } from "../lib/inline";
 import { APP_STORE_URL, PLAY_STORE_URL, storesLive } from "../lib/stores";
+import WaitlistForm from "./WaitlistForm.astro";
 
 interface Props {
   heading: string;
@@ -43,15 +44,7 @@ const priceLine = inline(p.priceText.replace("{later}", p.price.later ?? ""));
       ) : (
         <div class="wt-soon">
           <p class="wt-soon-h">{p.soonHeading}</p>
-          <!-- Posts to the app backend's site-forms function and lands on
-               /thanks/waitlist. Sending and offline states are BaseLayout's. -->
-          <form class="wt-form" method="post" action="https://ovfnewvetuimfqitswdk.supabase.co/functions/v1/site-forms">
-            <input type="hidden" name="form" value="waitlist" />
-            <div class="hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off" /></label></div>
-            <label for="wt-email" class="wt-label">{p.soonText}</label>
-            <input type="email" id="wt-email" name="email" placeholder="you@example.com" autocomplete="email" required />
-            <button type="submit" class="btn btn-primary">{p.soonButton}</button>
-          </form>
+          <WaitlistForm id="wt" label={p.soonText} button={p.soonButton} />
         </div>
       )}
     </div>
@@ -75,10 +68,6 @@ const priceLine = inline(p.priceText.replace("{later}", p.price.later ?? ""));
   .wt-price .store { margin-top: auto; }
   .wt-soon { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
   .wt-soon-h { font-size: 17px; font-weight: 700; color: var(--ink); }
-  .wt-form { display: flex; flex-direction: column; gap: 10px; }
-  .wt-label { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-  .wt-form input[type="email"] { min-height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: var(--r-field, 16px); border: 1px solid var(--dot); background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; }
-  .wt-form input[type="email"]::placeholder { color: var(--mute); }
 
   @media (max-width: 900px) {
     .wt-grid { grid-template-columns: minmax(0, 1fr); }
