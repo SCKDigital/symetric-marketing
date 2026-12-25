@@ -74,7 +74,7 @@ label: "Help"
 
 <details class="help-q" id="what-to-pick"><summary>How do I choose what to track?</summary>
 <p>Pick what you’d want your doctor to see. Two or three mind measures is plenty to start with, and the app needs at least two. Body measures are up to you: as many as you need, or none.</p>
-<p>It’s not a decision you’re stuck with. You can change your list any time in Settings.</p>
+<p>It’s not a decision you’re stuck with. You can change your list any time in Settings. <a href="/what-it-tracks">Everything you can pick from</a>.</p>
 </details>
 
 <details class="help-q" id="reminder-times"><summary>Can I choose when reminders arrive?</summary>
@@ -84,7 +84,7 @@ label: "Help"
 <h2 id="day-to-day">Using it day to day</h2>
 
 <details class="help-q" id="check-in-length"><summary>How long does a check-in take?</summary>
-<p>About twenty seconds, three times a day by default (you can choose two or four), inside hours you set. Body check-ins, if you track your body, are once in the evening, with an optional short one in the morning.</p>
+<p>About twenty seconds, three times a day by default (you can choose two or four), inside hours you set. Body check-ins, if you track your body, are once in the evening, with an optional short one in the morning. <a href="/demo">Try one in the demo</a>.</p>
 </details>
 
 <details class="help-q" id="why-more-than-once"><summary>Why more than once a day?</summary>
@@ -112,7 +112,7 @@ label: "Help"
 </details>
 
 <details class="help-q" id="bad-days"><summary>What about really bad days?</summary>
-<p>Switch on comfort mode from Today, for two hours or the rest of the day. It turns the screen calmer, pauses reminders if you want, and lets you answer a check-in with one tap, “Nothing unusual today”.</p>
+<p>Switch on comfort mode from Today, for two hours or the rest of the day. It turns the screen calmer, pauses reminders if you want, and lets you answer a check-in with one tap, “Nothing unusual today”. <a href="/accessibility">What else is built for hard days</a>.</p>
 </details>
 
 <details class="help-q" id="dwell"><summary>Will tracking make me dwell on my symptoms?</summary>
@@ -125,7 +125,7 @@ label: "Help"
 </details>
 
 <details class="help-q" id="change-tracking"><summary>Can I change what I track?</summary>
-<p>Yes, any time in Settings. You need at least two mind measures. Body and cycle tracking can be switched on or off whenever you like.</p>
+<p>Yes, any time in Settings. You need at least two mind measures. Body and cycle tracking can be switched on or off whenever you like. <a href="/what-it-tracks">Everything you can pick from</a>.</p>
 </details>
 
 <details class="help-q" id="notes"><summary>Can I add a note to a check-in?</summary>
@@ -133,17 +133,17 @@ label: "Help"
 </details>
 
 <details class="help-q" id="edit"><summary>I got a check-in wrong. Can I fix it?</summary>
-<p>For ten minutes after you finish one, Today shows Edit last check-in. After that it stays as you entered it. To remove a stretch of entries, delete that period in Settings.</p>
+<p>For ten minutes after you finish one, Today shows Edit last check-in. After that it stays as you entered it. To remove a stretch of entries, delete that period in Settings. <a href="/your-data#taking-it-with-you-or-leaving">What deleting a period removes</a>.</p>
 </details>
 
 <details class="help-q" id="support-now"><summary>Where’s Support now in the app?</summary>
-<p>In Settings, and at the foot of every check-in. It lists helplines you can call straight from the app. Nothing in the app ever opens it for you because of a score.</p>
+<p>In Settings, and at the foot of every check-in. It lists helplines you can call straight from the app. Nothing in the app ever opens it for you because of a score. The same helplines are on <a href="/urgent-help">urgent help</a>.</p>
 </details>
 
 <h2 id="report">The report and your GP</h2>
 
 <details class="help-q" id="make-report"><summary>How do I make the report and get it to my GP?</summary>
-<p>Open Prepare, choose the dates, and tap Make the report. Your phone’s share sheet opens, so you can email it, save it, or print it. You can also just hold it up on your phone in the appointment. Making it needs a connection.</p>
+<p>Open Prepare, choose the dates, and tap Make the report. Your phone’s share sheet opens, so you can email it, save it, or print it. You can also just hold it up on your phone in the appointment. Making it needs a connection. There’s <a href="/for-your-gp">a one-page note for your GP</a> to go with it.</p>
 </details>
 
 <details class="help-q" id="report-look"><summary>What does the report look like? Is it a spreadsheet?</summary>
@@ -160,11 +160,11 @@ label: "Help"
 </details>
 
 <details class="help-q" id="leave-out"><summary>Can I leave things out of the report?</summary>
-<p>Yes. You choose the dates it covers. In the comprehensive version you can also leave out mind check-ins, body check-ins, body detail or cycle dates if they’re not for this appointment.</p>
+<p>Yes. You choose the dates it covers. In the comprehensive version you can also leave out mind check-ins, body check-ins, body detail or cycle dates if they’re not for this appointment. <a href="/report#two-versions-of-the-same-record">The two versions</a>.</p>
 </details>
 
 <details class="help-q" id="doctor-login"><summary>Can my doctor log in and see my record?</summary>
-<p>No. There’s nothing for a doctor to log in to. They see the report you choose to hand or send them, and nothing else. symetric never sends it anywhere on its own.</p>
+<p>No. There’s nothing for a doctor to log in to. They see the report you choose to hand or send them, and nothing else. symetric never sends it anywhere on its own. <a href="/your-data#who-can-see-what">Who can see what</a>.</p>
 </details>
 
 <h2 id="before-you-buy">Is it for me?</h2>
@@ -182,12 +182,12 @@ label: "Help"
 </details>
 
 <details class="help-q" id="diagnosis"><summary>Do I need a diagnosis?</summary>
-<p>No. symetric records what you tell it and shows you what it finds. It never suggests a diagnosis, and nothing you can track needs one.</p>
+<p>No. symetric records what you tell it and shows you what it finds. It never suggests a diagnosis, and nothing you can track needs one. <a href="/for-no-diagnosis">If you don’t have a diagnosis yet</a>.</p>
 </details>
 
 <details class="help-q" id="more-than-one"><summary>I’ve got more than one thing going on. Can it handle that?</summary>
 <p>Yes. You pick measures, not conditions, so nothing has to fit under one label. Dizziness, joint pain, anxiety and brain fog can all sit on the same list.</p>
-<p>Mind and body go on one record, so the report can show when they move together. That’s something you don’t get from one app for mood and another for symptoms.</p>
+<p>Mind and body go on one record, so the report can show when they move together. That’s something you don’t get from one app for mood and another for symptoms. <a href="/what-it-tracks">What it tracks</a>.</p>
 </details>
 
 <details class="help-q" id="mood-or-symptoms"><summary>Is it a mood tracker or a symptom tracker?</summary>
@@ -196,7 +196,7 @@ label: "Help"
 
 <details class="help-q" id="not-a-period-tracker"><summary>Is it a period tracker? My symptoms have nothing to do with my cycle</summary>
 <p>No. Nothing in symetric is arranged around a cycle, and cycle tracking is off unless you turn it on.</p>
-<p>If you do want it, you log Day 1, the day your period starts, and symetric counts the days from there. That’s all. It doesn’t predict your next period or guess which phase you’re in.</p>
+<p>If you do want it, you log Day 1, the day your period starts, and symetric counts the days from there. That’s all. It doesn’t predict your next period or guess which phase you’re in. <a href="/what-it-tracks#cycle-h">Day 1, and nothing more</a>.</p>
 </details>
 
 <details class="help-q" id="only-women"><summary>Is it only for women?</summary>
@@ -209,14 +209,14 @@ label: "Help"
 </details>
 
 <details class="help-q" id="medical-device"><summary>Is it a medical device?</summary>
-<p>No. symetric is a personal record-keeping tool. It doesn’t diagnose, advise or treat, and it isn’t a substitute for care from a qualified clinician.</p>
+<p>No. symetric is a personal record-keeping tool. It doesn’t diagnose, advise or treat, and it isn’t a substitute for care from a qualified clinician. <a href="/for-clinicians#6-what-this-can-and-cannot-tell-you">What it can and can’t tell you</a>.</p>
 </details>
 
 <h2 id="what-it-does">What it does, and what it doesn’t</h2>
 
 <details class="help-q" id="what-it-tells-me"><summary>What will it tell me that I couldn’t see myself?</summary>
 <p>Patterns that have been counted, not a summary of what you typed in. What moves together. Which day of the week runs harder. What follows a poor night. Whether something’s worse first thing than by evening.</p>
-<p>Each one shows how many days it rests on and how sure it is: Early, Likely or Clear. In the sample (90 days of made-up check-ins), dizziness was higher first thing than by evening on 58 of 59 days. Everything is compared with your own typical level, not an average person’s.</p>
+<p>Each one shows how many days it rests on and how sure it is: Early, Likely or Clear. In the sample (90 days of made-up check-ins), dizziness was higher first thing than by evening on 58 of 59 days. Everything is compared with your own typical level, not an average person’s. <a href="/report">Read the sample report</a> to see them on paper.</p>
 </details>
 
 <details class="help-q" id="triggers"><summary>Will it find my triggers?</summary>
@@ -230,7 +230,7 @@ label: "Help"
 
 <details class="help-q" id="medication"><summary>Can I track my medication?</summary>
 <p>You can log starting, stopping or changing a dose as a dated event. Therapy and life events work the same way. They sit on the same timeline as your check-ins, and the report shows how your measures moved afterwards, with how many logged days sit either side.</p>
-<p>What it doesn’t do: remind you to take anything, or keep a list of your doses.</p>
+<p>What it doesn’t do: remind you to take anything, or keep a list of your doses. <a href="/what-it-tracks#core-h">What you can log</a>.</p>
 </details>
 
 <details class="help-q" id="medication-working"><summary>Will it tell me whether a medication is working?</summary>
@@ -238,27 +238,27 @@ label: "Help"
 </details>
 
 <details class="help-q" id="food-weather"><summary>Can I track food, weather or exercise?</summary>
-<p>No. symetric asks how you are, how you slept, and what happened that day. It doesn’t log meals, weather, steps or workouts.</p>
+<p>No. symetric asks how you are, how you slept, and what happened that day. It doesn’t log meals, weather, steps or workouts. <a href="/what-it-tracks#limits-h">What it doesn’t track</a>.</p>
 </details>
 
 <details class="help-q" id="watch"><summary>Does it connect to Apple Health, Google Fit or a watch?</summary>
-<p>No. Everything in your record is something you entered. We did that on purpose: it keeps the report explainable, and the app asks for no access to anything else on your phone.</p>
+<p>No. Everything in your record is something you entered. We did that on purpose: it keeps the report explainable, and the app asks for no access to anything else on your phone. <a href="/what-it-tracks#limits-h">What it doesn’t track</a>.</p>
 </details>
 
 <details class="help-q" id="medical-records"><summary>Does it store test results, or pull in my medical records?</summary>
-<p>No. There’s nowhere to keep scans or results, and it doesn’t connect to a clinic or hospital. Nothing in your report was matched up or filled in by software. If it’s there, you entered it.</p>
+<p>No. There’s nowhere to keep scans or results, and it doesn’t connect to a clinic or hospital. Nothing in your report was matched up or filled in by software. If it’s there, you entered it. <a href="/why-it-isnt-free#what-a-free-tracker-may-do-that-symetric-doesnt">What other trackers do that symetric doesn’t</a>.</p>
 </details>
 
 <details class="help-q" id="someone-else"><summary>Can I track for my child, or someone I care for?</summary>
-<p>No. One account is one adult’s own record, and there are no extra profiles.</p>
+<p>No. One account is one adult’s own record, and there are no extra profiles. <a href="/why-it-isnt-free#what-a-free-tracker-may-do-that-symetric-doesnt">What other trackers do that symetric doesn’t</a>.</p>
 </details>
 
 <details class="help-q" id="import"><summary>Can I bring my history over from another tracker?</summary>
-<p>No, there’s no import. Your record starts with your first check-in. You can always take it out again, as CSV or JSON, any time.</p>
+<p>No, there’s no import. Your record starts with your first check-in. You can always take it out again, as CSV or JSON, any time. <a href="/your-data#taking-it-with-you-or-leaving">See what an export looks like</a>.</p>
 </details>
 
 <details class="help-q" id="lock"><summary>Can I put a lock on the app?</summary>
-<p>Yes. Set a PIN in Settings, and someone picking up your phone can’t open it. It’s included, like everything else.</p>
+<p>Yes. Set a PIN in Settings, and someone picking up your phone can’t open it. It’s included, like everything else. The PIN itself is never stored: <a href="/your-data#where-its-kept-and-where-its-calculated">how that works</a>.</p>
 </details>
 
 <details class="help-q" id="easy-on-eyes"><summary>Is it easy on the eyes?</summary>
@@ -285,7 +285,7 @@ label: "Help"
 
 <details class="help-q" id="pay-again"><summary>Will I ever have to pay again, to see my history or make a report?</summary>
 <p>No. Once you’ve bought it, there’s nothing more to pay. Every check-in you’ve made stays readable, however old. The report is included, as often as you need it, and so is your export.</p>
-<p>There’s no paid tier to upgrade to, so nothing in the app asks you to. The price for new buyers goes up on 1 April 2027. That doesn’t touch anyone who’s already bought.</p>
+<p>There’s no paid tier to upgrade to, so nothing in the app asks you to. The price for new buyers goes up on 1 April 2027. That doesn’t touch anyone who’s already bought. <a href="/terms#9-fees">The terms</a> say it too: buy at the launch price and you’re not charged again, and you keep everything you paid for.</p>
 </details>
 
 <details class="help-q" id="refund"><summary>How does the refund work?</summary>
@@ -300,7 +300,7 @@ label: "Help"
 
 <details class="help-q" id="account"><summary>Do I need an account?</summary>
 <p>Yes. It takes an email address, so you can sign in with a link instead of a password, and your date of birth, to check you’re 18 or over.</p>
-<p>The account is how your record survives a lost or broken phone. Check-ins still work offline once you’re signed in.</p>
+<p>The account is how your record survives a lost or broken phone. Check-ins still work offline once you’re signed in. <a href="/your-data">What’s kept, and who can see it</a>.</p>
 </details>
 
 <details class="help-q" id="sold"><summary>Is my data sold, or used for ads?</summary>
@@ -316,11 +316,11 @@ label: "Help"
 </details>
 
 <details class="help-q" id="export-delete"><summary>Can I get my data out, or delete it?</summary>
-<p>Both, from Settings, any time: export as CSV or JSON, delete a period, or delete your account and everything in it.</p>
+<p>Both, from Settings, any time: export as CSV or JSON, delete a period, or delete your account and everything in it. <a href="/your-data#taking-it-with-you-or-leaving">See what an export looks like</a>.</p>
 </details>
 
 <details class="help-q" id="really-gone"><summary>If I delete my account, is it really gone?</summary>
-<p>Yes. You do it yourself in Settings, without having to email anyone and wait. Everything is removed from the database straight away, and from encrypted backups within 7 days. After that nothing can be recovered, by you or by us.</p>
+<p>Yes. You do it yourself in Settings, without having to email anyone and wait. Everything is removed from the database straight away, and from encrypted backups within 7 days. After that nothing can be recovered, by you or by us. <a href="/privacy#10-deleting-your-account-and-your-data">The details</a>.</p>
 </details>
 
 <details class="help-q" id="handed-over"><summary>Could my data be handed to someone else?</summary>
