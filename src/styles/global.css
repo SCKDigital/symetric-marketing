@@ -780,12 +780,40 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 
 /* "Who can see what" on /your-data: one row per party, the party in ink. On a
    phone each row stacks, name over answer, so nothing scrolls sideways. */
-.who-sees table { margin-top: 16px; font-size: 16px; }
-.who-sees thead th { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.who-sees table { margin-top: 4px; font-size: 16px; }
+/* Three short tables, each under its own heading (can see what you log, see
+   something else, see nothing), so the column heads are for screen readers. */
+.who-sees thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .who-sees tbody th { width: 34%; padding-right: 20px; color: var(--ink); font-weight: 700; }
+/* A service named by its job, with who runs it underneath. */
+.who-sees tbody th span { display: block; font-size: 13px; font-weight: 500; color: var(--mute); }
 .who-sees td { color: var(--ink-2); line-height: 1.5; }
+.prose .who-sees { margin-top: 0; }
+
+/* /your-data opens on the four short answers, two by two. */
+.plain-tiles.yd-short { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.plain-tiles.yd-short span { color: var(--ink-2); }
+
+/* "Taking it with you, or leaving": each thing you can do links to its how-to
+   page, beside the app's own Your data group in Settings. The picture is the
+   delete-your-account recording's still, cropped to that group. */
+.yd-take { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+.yd-acts { display: grid; gap: 10px; }
+.prose .yd-act { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: var(--r-tile); background: var(--card); color: var(--ink-2); font-size: 16px; text-decoration: none; }
+.yd-act b { font-size: 18px; color: var(--ink); }
+.yd-act i { font-style: normal; font-weight: 600; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+a.yd-act:hover { background: var(--band); }
+a.yd-act:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.yd-shot { margin: 0; }
+.yd-shot > div { aspect-ratio: 720 / 700; overflow: hidden; border-radius: var(--r-tile); box-shadow: 0 0 0 1px var(--rule); }
+.yd-shot img { display: block; width: 100%; height: auto; margin-top: -48.6%; }
+.yd-shot figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); }
+@media (max-width: 760px) {
+  .yd-take { grid-template-columns: minmax(0, 1fr); }
+  .yd-shot { max-width: 360px; }
+}
 @media (max-width: 600px) {
-  .who-sees thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .plain-tiles.yd-short { grid-template-columns: minmax(0, 1fr); }
   .who-sees tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .who-sees tbody th, .who-sees td { display: block; width: auto; padding: 0; border: 0; }
   .who-sees td { margin-top: 4px; }
