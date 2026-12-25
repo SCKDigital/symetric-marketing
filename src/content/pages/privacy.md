@@ -15,7 +15,8 @@ This summary gives you the highlights. We recommend reading the whole policy, si
 * **What we collect:** Your account details, the health data you choose to enter, and the patterns we generate from it. [Read more](#3-what-we-collect)
 * **What we don't collect:** No location, camera, photos, microphone or contacts. No connection to Apple Health, Google Fit or wearables. Your health information is never sent to an AI or LLM service, never sold, and never used for advertising. [Read more](#3-what-we-collect)
 * **How it's analysed:** Pattern detection runs **on your device**. The one exception: a weekly database job recalculates your baseline (your typical score) inside your own account. [Read more](#7-how-your-information-is-analysed)
-* **Who sees it:** Only the service providers that run the app (database, push notifications, email, usage analytics), never sold or shared for marketing. Usage analytics never include your health information, and you can turn them off in Settings. [Read more](#6-who-we-share-it-with-and-where-it-goes)
+* **Who sees it:** Only the service providers that run the app (database, push notifications, email, usage analytics), never sold or shared for marketing. A research partner would see de-identified information only if you opt in. Usage analytics never include your health information, and you can turn them off in Settings. [Read more](#6-who-we-share-it-with-and-where-it-goes)
+* **Research:** Nothing you enter is used for research today. From 2027 we may invite you to opt in to sharing de-identified information with research partners. Nothing is shared unless you say yes, and saying no changes nothing about the app. [Read more](#research-from-2027)
 * **Where it's stored:** Your health information is stored in Australia. [Read more](#6-who-we-share-it-with-and-where-it-goes)
 * **Your control:** You can view, edit, export or delete your data at any time from within the app. [Read more](#10-deleting-your-account-and-your-data)
 * **Not medical advice:** symetric doesn't diagnose, treat, or replace a healthcare professional. [Read more](#16-symetric-is-not-a-medical-device)
@@ -41,6 +42,8 @@ Because the information you enter is health information, we need your consent to
 After you verify your email, before any health information is collected, we confirm you're 18 or over, then ask you to consent to mind-domain tracking (the areas like mood and anxiety you choose to track). Body tracking and cycle tracking are optional and asked about separately again, each with its own consent, so you're only ever asked to consent to what you've actually said you want to use.
 
 You can withdraw consent at any time by deleting your account (see section 10), which withdraws all of it. You can also turn body tracking or cycle tracking off individually at any time in Settings, without deleting your account or affecting your mind-tracking consent.
+
+Research is a separate consent again. If we invite you to share de-identified information for research (see [Research, from 2027](#research-from-2027)), you will be asked on its own screen, apart from the consents above. It is optional, it is never a condition of using symetric, and you can withdraw it at any time without deleting your account.
 
 You do not have to use symetric, and you do not have to enter any particular piece of information beyond what's needed for the consents above. Every field is optional except your email address and your date of birth.
 
@@ -91,7 +94,7 @@ We want to be specific about this, because it matters for an app like ours. syme
 * Connect to Apple Health, Google Fit, or any wearable device
 * Send your health information to any artificial intelligence or large language model service
 * Sell your information, or use it for advertising or marketing by any third party
-* Use your health information for any purpose other than providing the app to you
+* Use your health information for any purpose other than providing the app to you, unless you separately opt in to research (see [Research, from 2027](#research-from-2027))
 
 ## 4. How we collect it
 
@@ -105,7 +108,7 @@ We also show you short notices at the point of collection, when you sign up and 
 
 ## 5. Why we collect it
 
-<p class="in-short">In short: To run the app, find patterns in your data, remind you to check in, and generate your reports, never for marketing, advertising or research.</p>
+<p class="in-short">In short: To run the app, find patterns in your data, remind you to check in, and generate your reports. Never for marketing or advertising. Not for research today, and from 2027 only if you opt in.</p>
 
 We use your information to:
 
@@ -117,9 +120,19 @@ We use your information to:
 * Understand how the app is used in aggregate, so we can improve it
 * Meet our legal obligations
 
-We do not use your health information for marketing, advertising, profiling for commercial purposes, or research, and we do not sell it.
+We do not use your health information for marketing, advertising or profiling for commercial purposes, and we do not sell it. We do not currently use it for research.
 
-In 2027 we plan to look for research partners. Before any health information is used for research, we will update this policy, tell you, and ask for your opt-in consent. Nothing is used unless you give it.
+### Research, from 2027
+
+In 2027 we plan to look for research partners. No partner has been chosen, and no information has been shared with anyone for research. Before any health information is used for research:
+
+* **We will update this policy first**, name the research partner and what the research is for, and tell you in the app
+* **We will ask for your opt-in consent**, on its own screen, separate from every other consent. Nothing you have entered is used unless you give it
+* **The information will be de-identified** before it leaves your account: your name, email address and date of birth are removed. We will tell you, when you are asked, exactly which information would be shared
+* **Saying no changes nothing.** The app works the same whether or not you take part
+* **You can withdraw at any time.** Withdrawing stops any further sharing. We will tell you, before you opt in, what can and cannot be undone for de-identified information already shared
+
+Using the app, and continuing to use it after this policy is updated, is never treated as consent to research.
 
 ## 6. Who we share it with, and where it goes
 
@@ -139,13 +152,15 @@ We do not sell or rent your information. We share it only with the service provi
 
 Where we disclose information overseas, we take reasonable steps to ensure recipients handle it consistently with the Australian Privacy Principles, including through written data processing agreements.
 
+We do not currently share any information with researchers. If research sharing begins and you have opted in, de-identified information would be shared with the research partner named when you were asked, and this table will be updated to list that partner and where it is located. See [Research, from 2027](#research-from-2027).
+
 We may also disclose your information where required by law, or where necessary to prevent a serious threat to life, health or safety.
 
 ## 7. How your information is analysed
 
 <p class="in-short">In short: Pattern detection happens on your device. Your scores aren't sent anywhere to be analysed by us or anyone else.</p>
 
-All pattern detection in symetric runs **on your device**. The only calculation on the server is a weekly database job that recalculates your baseline, the typical score each measure is compared with, inside your own account. No third party performs analysis on your data.
+All pattern detection in symetric runs **on your device**. The only calculation on the server is a weekly database job that recalculates your baseline, the typical score each measure is compared with, inside your own account. No third party performs analysis on your data. The one future exception is research you have opted in to (see [Research, from 2027](#research-from-2027)), where a research partner would analyse de-identified information.
 
 Your entries are, however, stored in our database so they are available across sessions and so you don't lose them if you change devices. We want to be clear about the distinction: the analysis is local, the storage is not.
 
@@ -186,6 +201,8 @@ When you delete your account:
 * Data cached on your device is removed when you uninstall the app
 
 Deleted data may persist in encrypted daily backups for up to 7 days before those backups expire, after which it is unrecoverable.
+
+No information has been shared for research, so today deletion removes everything. If research sharing begins, de-identified information already shared with a research partner under your consent may not be able to be recalled, and we will say so plainly before you opt in.
 
 We retain data only while your account is active, unless we are required to keep it longer by law.
 

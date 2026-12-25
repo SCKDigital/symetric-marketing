@@ -154,7 +154,7 @@ Asking someone to rate their symptoms several times a day is not a neutral act, 
 
 Pattern detection and the report itself run on the patient's device. The one exception is the personal baseline, which a scheduled database job recalculates weekly from the patient's own entries; nothing else is computed server side. No data is sent to a language model or to any third party for interpretation.
 
-Entries are stored in an encrypted, per account database, access isolated so that no other user and no unauthenticated request can reach them. Nothing is sold, shared or used for advertising.
+Entries are stored in an encrypted, per account database, access isolated so that no other user and no unauthenticated request can reach them. Nothing is sold, shared or used for advertising. Nothing is used for research today; from 2027 a patient may be invited to opt in to sharing de-identified entries with a research partner.
 
 This is not a trivial commitment in context. A cross sectional analysis of 20,991 mHealth apps found that 88% contained code capable of collecting user data, with the majority of collection operations routing to third parties, and fewer than half of observed data transmissions matching the app's own stated privacy policy [26]. In women's health apps specifically, a scoping review found that only 70% displayed a privacy policy at all and 13% began collecting data before obtaining consent [27]. Clinicians assessing whether to recommend any symptom tracking tool should treat data handling as a first order question rather than a footnote.
 

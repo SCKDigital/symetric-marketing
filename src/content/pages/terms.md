@@ -3,7 +3,7 @@ title: Terms of use
 description: Terms of use for symetric.
 ---
 
-**Last updated:** 2 December 2026\
+**Last updated:** 26 December 2026\
 **Version:** 1.0
 
 ## Summary of key points
@@ -104,7 +104,7 @@ Reports you generate are a summary of your own records prepared for your conveni
 
 The entries you make in symetric are yours. We do not claim ownership of them.
 
-You grant us the limited permission we need to store, process and display your entries so we can operate the app for you, and for no other purpose. We do not sell your information, use it for advertising, or use your health information to train artificial intelligence systems.
+You grant us the limited permission we need to store, process and display your entries so we can operate the app for you. We use them for no other purpose unless you separately opt in, for example to research as described in the Privacy Policy. Taking part in research is optional and is never a condition of using symetric. We do not sell your information, use it for advertising, or use your health information to train artificial intelligence systems.
 
 Our handling of your information is set out in the Privacy Policy, which forms part of your relationship with us.
 

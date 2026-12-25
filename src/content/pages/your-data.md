@@ -59,7 +59,7 @@ In 2027 we plan to look for research partners. We don't know who they'll be yet,
 - **You'll be asked.** Nothing you log is used unless you opt in, and you can change your mind.
 - **It would be de-identified.** Your name, email address and date of birth are removed before anything leaves your account.
 - **Saying no changes nothing.** The app works the same either way.
-- **The privacy policy changes first.** You'll be told when it does.
+- **The privacy policy changes first.** You'll be told when it does. [What the policy says now](/privacy#research-from-2027).
 
 How your use of the app is counted is a separate thing, and it never includes what you log: see [analytics](/privacy#14-analytics).
 
