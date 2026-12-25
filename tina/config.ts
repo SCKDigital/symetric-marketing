@@ -114,6 +114,19 @@ export default defineConfig({
             ],
           },
           {
+            // How-to pages only (src/content.config.ts has the same shape).
+            type: "object",
+            name: "film",
+            label: "Screen recording (how-to pages only)",
+            description: "Shown in a phone beside the steps. Leave empty on every other page.",
+            fields: [
+              opt("src", "Video path (.mp4)"),
+              opt("poster", "Still shown before it plays (.jpg)"),
+              opt("alt", "What the recording shows"),
+              opt("caption", "Line under the recording"),
+            ],
+          },
+          {
             type: "rich-text",
             name: "body",
             label: "Body",

@@ -63,6 +63,28 @@ const faq =
     <ConditionPage title={page.data.title} subline={subline} c={page.data.condition}>
       <Content />
     </ConditionPage>
+  ) : page.data.film ? (
+  <div class="shell">
+    {/* How-to pages: the same layout as /demo. Words on the left, the
+        recording in a phone on the right; on a phone, title, recording, steps. */}
+    <section class="howto-page" aria-labelledby="howto-h">
+      <div class="howto-intro">
+        <h1 id="howto-h">{page.data.title}</h1>
+        {subline && <p class="lede">{subline}</p>}
+      </div>
+      <figure class="howto-film">
+        <div class="howto-stage">
+          <video controls muted playsinline preload="none" width="720" height="1558" poster={page.data.film.poster} aria-label={page.data.film.alt}>
+            <source src={page.data.film.src} type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="fine">{page.data.film.caption}</figcaption>
+      </figure>
+      <div class="howto-guide prose">
+        <Content />
+      </div>
+    </section>
+  </div>
   ) : (
   <div class="shell">
     {page.data.founder ? (

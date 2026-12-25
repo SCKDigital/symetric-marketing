@@ -2,16 +2,14 @@
 title: "How to export your data"
 description: "Step by step: take a copy of everything you’ve recorded in symetric, as spreadsheet files or one JSON file."
 label: "A copy of everything you’ve recorded, whenever you want it."
+film:
+  src: "/how-to/export-your-data.mp4"
+  poster: "/how-to/export-your-data.jpg"
+  alt: "Screen recording: exporting your data from Settings"
+  caption: "10 seconds, no sound. Recorded on the sample: 90 days of made-up check-ins."
 ---
 
 Your record is yours to take. You can export it at any time, as often as you like. You need to be online.
-
-<figure class="howto-film">
-  <video controls muted playsinline preload="none" width="720" height="1558" poster="/how-to/export-your-data.jpg" aria-label="Screen recording: exporting your data from Settings">
-    <source src="/how-to/export-your-data.mp4" type="video/mp4" />
-  </video>
-  <figcaption>10 seconds, no sound. Recorded on the sample: 90 days of made-up check-ins.</figcaption>
-</figure>
 
 ## The steps
 

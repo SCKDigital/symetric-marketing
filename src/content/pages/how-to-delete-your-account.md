@@ -2,16 +2,14 @@
 title: "How to delete your account"
 description: "Step by step: delete everything you’ve recorded in symetric, along with your account and sign-in."
 label: "You do it yourself, in the app. No email, no waiting."
+film:
+  src: "/how-to/delete-your-account.mp4"
+  poster: "/how-to/delete-your-account.jpg"
+  alt: "Screen recording: deleting an account from Settings"
+  caption: "12 seconds, no sound. Recorded on the sample: 90 days of made-up check-ins."
 ---
 
 This removes everything you’ve recorded, your account and your sign-in. It’s permanent. [Export first](/how-to-export-your-data) if you want a copy. You need to be online.
-
-<figure class="howto-film">
-  <video controls muted playsinline preload="none" width="720" height="1558" poster="/how-to/delete-your-account.jpg" aria-label="Screen recording: deleting an account from Settings">
-    <source src="/how-to/delete-your-account.mp4" type="video/mp4" />
-  </video>
-  <figcaption>12 seconds, no sound. Recorded on the sample: 90 days of made-up check-ins.</figcaption>
-</figure>
 
 ## The steps
 

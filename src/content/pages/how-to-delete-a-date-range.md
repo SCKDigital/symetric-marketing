@@ -2,16 +2,14 @@
 title: "How to delete part of your record"
 description: "Step by step: remove a period from your symetric record, such as a few days you logged by mistake."
 label: "Remove a few days, or a few weeks, and keep the rest."
+film:
+  src: "/how-to/delete-a-date-range.mp4"
+  poster: "/how-to/delete-a-date-range.jpg"
+  alt: "Screen recording: deleting a date range from Settings, then History without those days"
+  caption: "18 seconds, no sound. Recorded on the sample: 90 days of made-up check-ins."
 ---
 
 Use this to remove one period and keep everything else. It can’t be undone, so [export first](/how-to-export-your-data) if you want a copy. You need to be online.
-
-<figure class="howto-film">
-  <video controls muted playsinline preload="none" width="720" height="1558" poster="/how-to/delete-a-date-range.jpg" aria-label="Screen recording: deleting a date range from Settings, then History without those days">
-    <source src="/how-to/delete-a-date-range.mp4" type="video/mp4" />
-  </video>
-  <figcaption>18 seconds, no sound. Recorded on the sample: 90 days of made-up check-ins.</figcaption>
-</figure>
 
 ## The steps
 

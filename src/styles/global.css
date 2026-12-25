@@ -876,6 +876,31 @@ footer { border-top: 1px solid var(--rule); margin-top: 72px; padding: 48px 0 72
 }
 
 /* How-to pages: a recording of the app's screens. It plays only when asked. */
-.prose .howto-film { margin: 28px 0; max-width: 300px; }
-.prose .howto-film video { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 0 0 1px var(--rule); background: #071518; }
-.prose .howto-film figcaption { margin-top: 10px; font-size: 13px; color: var(--mute); }
+/* Laid out like /demo (demo.astro): words on the left, the phone on the right
+   in a band panel, with one quiet line under it. */
+.howto-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 560px;
+  grid-template-areas: "intro film" "guide film";
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
+  padding: 56px 0 96px;
+}
+.howto-intro { grid-area: intro; }
+.howto-film { grid-area: film; margin: 0; }
+.howto-guide { grid-area: guide; margin-top: 28px; }
+.howto-intro h1 { font-size: clamp(34px, 4.6vw, 54px); margin: 0; }
+.howto-stage { display: grid; place-items: center; padding: 36px 24px; border-radius: var(--r-card); background: var(--band); }
+.howto-film video { display: block; width: 100%; max-width: 340px; height: auto; border-radius: 34px; box-shadow: 0 0 0 8px var(--rule); background: #071518; }
+.howto-film figcaption { margin-top: 12px; }
+@media (max-width: 900px) {
+  .howto-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "film" "guide";
+    grid-template-rows: auto;
+    padding: 28px 0 64px;
+  }
+  .howto-film { margin-top: 24px; }
+  .howto-stage { padding: 28px 20px; }
+  .howto-film video { max-width: 280px; }
+}

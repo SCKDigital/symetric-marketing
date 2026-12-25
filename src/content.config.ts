@@ -33,6 +33,16 @@ const pages = defineCollection({
         photoAlt: z.string(),
       })
       .optional(),
+    // How-to pages only: a screen recording of the steps. When present, the
+    // page is laid out like /demo: words on the left, the phone on the right.
+    film: z
+      .object({
+        src: z.string(),
+        poster: z.string(),
+        alt: z.string(),
+        caption: z.string(),
+      })
+      .optional(),
   }),
 });
 
