@@ -14,7 +14,13 @@ You don&rsquo;t need to justify it, explain what didn&rsquo;t work, or convince 
 
 ## How to claim it
 
-[Get in touch](/support) and mention the guarantee. Refunds are handled by a real person, not a bot, so it may take a little longer than an automated app store refund.
+It depends on where you bought symetric, because the two stores handle refunds differently.
+
+**On Android (Google Play):** [get in touch](/support?reason=refund#contact) and mention the guarantee. We check your check-in record and refund the full price through Google Play. A real person does this, not a bot, so it may take a few days. Google removes the app from your account when the refund goes through.
+
+**On iPhone (App Store):** Apple doesn&rsquo;t let app makers refund a purchase, so the request has to go to Apple first. Sign in at [reportaproblem.apple.com](https://reportaproblem.apple.com), choose &ldquo;Request a refund&rdquo; and pick symetric. Apple usually answers within two days. If Apple says no, [get in touch](/support?reason=refund#contact) and mention the guarantee. We check your check-in record and pay the full price back to you ourselves, by bank transfer.
+
+Either way, the promise is the same: if you&rsquo;ve done the 28 days and it&rsquo;s no use to you, you get your money back.
 
 ## How this sits alongside your legal rights
 

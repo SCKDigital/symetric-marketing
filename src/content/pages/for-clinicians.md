@@ -252,4 +252,4 @@ The reason for including it at all is that cycle timing is a genuine and under-r
 
 ---
 
-*This document describes the general approach as currently implemented. Exact thresholds and implementation detail are available on request for clinicians or researchers who need them for a specific clinical or validation purpose. Contact us via [the support page](/support).*
+*This document describes the general approach as currently implemented. Exact thresholds and implementation detail are available on request for clinicians or researchers who need them for a specific clinical or validation purpose. [Ask for them here](/support?reason=clinician#contact), and please leave out anything that identifies a patient.*

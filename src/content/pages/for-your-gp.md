@@ -45,3 +45,7 @@ A pattern with too little data behind it is left out. So the report under-report
 ## What it's for
 
 A starting point for the conversation: the weeks between appointments, in the patient's own words and numbers, instead of what they can remember in the room.
+
+## A question about a report
+
+[Ask the person who built it](/support?reason=clinician#contact). One person answers, so a reply can take a few days. Please leave out anything that identifies your patient.

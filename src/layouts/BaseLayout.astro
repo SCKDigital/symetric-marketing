@@ -113,6 +113,21 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         window.addEventListener("pageshow", () => { reset(); say(""); });
         window.addEventListener("online", () => { if (status.textContent?.startsWith("You’re offline")) say(""); });
       }
+
+      // The /support form. A link can choose the reason for the reader
+      // (/support?reason=clinician#contact), and a field marked
+      // data-for-reason shows only while that reason is chosen. Without this
+      // script nothing is preselected and those fields stay visible.
+      const reason = document.querySelector<HTMLSelectElement>("#contact-reason");
+      if (reason) {
+        const asked = new URLSearchParams(location.search).get("reason");
+        if (asked && [...reason.options].some((o) => o.value === asked && !o.disabled)) reason.value = asked;
+        const only = document.querySelectorAll<HTMLElement>("[data-for-reason]");
+        const show = () => { for (const el of only) el.hidden = el.dataset.forReason !== reason.value; };
+        reason.addEventListener("change", show);
+        window.addEventListener("pageshow", show);
+        show();
+      }
     </script>
   </body>
 </html>

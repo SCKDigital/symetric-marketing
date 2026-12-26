@@ -10,7 +10,7 @@ The page now says only what's actually settled: track twice a day for 28 days, f
 
 - Whether refund requests are handled directly or pushed through the Apple App Store / Google Play refund flow. This matters, because an app store refund isn't yours to grant or refuse, which sits awkwardly with "no questions asked".
 - How long after the 28-day mark someone has to ask. Right now the page implies no deadline, so as written the guarantee is open-ended.
-- Whether the support form needs a refund-specific reason option.
+- ~~Whether the support form needs a refund-specific reason option.~~ Added 2026-12-26: the guarantee page links to the form with the refund reason chosen.
 - Legal review of the whole guarantee alongside the Terms of Use, by an Australian lawyer, given it interacts with Australian Consumer Law guarantees.
 
 ## Medication names in the privacy policy (resolved)
