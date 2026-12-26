@@ -118,11 +118,10 @@ const home = defineCollection({
       reportMine: z.string(),
       noData: z.string(),
       fromSample: z.string(),
-      reportGp: z.string(),
       reportFull: z.string(),
     }),
     // 4. When someone says "show me".
-    showMe: z.object({ eyebrow: z.string(), alsoLabel: z.string(), fromReport: z.string(), reportLabel: z.string() }),
+    showMe: z.object({ eyebrow: z.string(), alsoLabel: z.string(), reportLabel: z.string() }),
     // 5. What symetric won't tell you, with the price and the install.
     // The price line takes {later} from the price block.
     wontTell: z.object({

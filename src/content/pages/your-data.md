@@ -61,7 +61,7 @@ The full list of services, and where each one is, is in [the privacy policy](/pr
 
 **In your own encrypted account, in Sydney.** Walled off so no other user can reach it. That's also how your record survives a lost phone.
 
-**Patterns are calculated on your phone.** What moves with what, day-of-week patterns, what follows a poor night: all of it is calculated in the app. Once a week the database also refreshes your baseline, your normal, inside your own account. Nothing is sent anywhere else to be analysed.
+**Patterns are calculated on your phone.** What moves with what, day-of-week patterns, what follows a poor night: all of it is calculated in the app. So is your baseline, your typical level, which the app refreshes about once a week. Nothing is sent anywhere else to be analysed.
 
 **Your PIN isn't stored.** Only a scrambled version of it is, never the PIN itself.
 
@@ -106,27 +106,27 @@ You do all of this yourself, from Settings in the app. No email, no waiting.
   <div class="yd-acts">
     <a class="yd-act" href="/how-to-export-your-data">
       <b>Export your record</b>
-      <span>One JSON file, or CSV files for check-ins, sleep, patterns, markers and body entries. Any time, as often as you like.</span>
+      <span>One JSON file, or CSV files for check-ins, sleep, patterns, events and body entries. Any time, as often as you like.</span>
       <i>How to export your data</i>
     </a>
     <a class="yd-act" href="/how-to-delete-a-date-range">
       <b>Delete a period</b>
-      <span>Removes every check-in, body check-in, body event and sleep log between two dates. Markers such as dose changes, and cycle dates, are deleted one at a time.</span>
+      <span>Removes every check-in, body check-in, body event and sleep log between two dates. Events such as dose changes, and cycle dates, are deleted one at a time.</span>
       <i>How to delete part of your record</i>
     </a>
     <a class="yd-act" href="/how-to-delete-your-account">
       <b>Delete your account</b>
-      <span>Everything is permanently removed: entries, patterns, markers and appointment records. Encrypted backups expire within 7 days, and after that nothing can be recovered.</span>
+      <span>Everything is permanently removed: entries, patterns, events and appointment records. Encrypted backups expire within 7 days, and after that nothing can be recovered.</span>
       <i>How to delete your account</i>
     </a>
     <div class="yd-act">
       <b>Reset your baseline</b>
-      <span>When your normal genuinely changes, so patterns are measured against who you are now.</span>
+      <span>When your typical level genuinely changes, so patterns are measured against who you are now.</span>
     </div>
   </div>
   <figure class="yd-shot">
     <div><img src="/how-to/delete-your-account.jpg" alt="The Your data group in the app's Settings: Export my data, Delete a date range, Reset baselines, Privacy policy and Terms of use." width="720" height="1558" loading="lazy" /></div>
-    <figcaption>Settings in the app, on the sample: 90 days of made-up check-ins, not a real person's.</figcaption>
+    <figcaption>Settings in the app (sample data)</figcaption>
   </figure>
 </div>
 

@@ -31,7 +31,6 @@ const mindDomains = [
     <section class="page-head" style="max-width:none">
       <div class="grid-2" style="gap:48px;align-items:center">
         <div>
-          <p class="eyebrow">{c.eyebrow}</p>
           <h1>{c.heading}</h1>
           <p class="lede" set:html={inline(c.lede)} />
           <p class="effort" set:html={inline(c.effort)} />
@@ -103,7 +102,7 @@ const mindDomains = [
       <ul class="areas">
         {c.body.domains.map((d) => (
           <li>
-            <b>{d.name}{d.always && <span class="badge badge-on">Every evening</span>}</b>
+            <b>{d.name}{d.always && <span class="badge badge-on">Always asked</span>}</b>
             <span>{d.detail}</span>
           </li>
         ))}

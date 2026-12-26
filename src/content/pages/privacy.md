@@ -14,7 +14,7 @@ This summary gives you the highlights. We recommend reading the whole policy, si
 * **Your consent:** We ask for it in separate steps, not one blanket tick box, and you can withdraw it at any time by deleting your account or adjusting Settings. [Read more](#2-your-consent)
 * **What we collect:** Your account details, the health data you choose to enter, and the patterns we generate from it. [Read more](#3-what-we-collect)
 * **What we don't collect:** No location, camera, photos, microphone or contacts. No connection to Apple Health, Google Fit or wearables. Your health information is never sent to an AI or LLM service, never sold, and never used for advertising. [Read more](#3-what-we-collect)
-* **How it's analysed:** Pattern detection runs **on your device**. The one exception: a weekly database job recalculates your baseline (your typical score) inside your own account. [Read more](#7-how-your-information-is-analysed)
+* **How it's analysed:** Pattern detection runs **on your device**, and so does the calculation of your baseline (your typical score). We do not analyse your entries on our servers. [Read more](#7-how-your-information-is-analysed)
 * **Who sees it:** Only the service providers that run the app (database, push notifications, email, usage analytics), never sold or shared for marketing. A research partner would see de-identified information only if you opt in. Usage analytics never include your health information, and you can turn them off in Settings. [Read more](#6-who-we-share-it-with-and-where-it-goes)
 * **Research:** Nothing you enter is used for research today. From 2027 we may invite you to opt in to sharing de-identified information with research partners. Nothing is shared unless you say yes, and saying no changes nothing about the app. [Read more](#research-from-2027)
 * **Where it's stored:** Your health information is stored in Australia. [Read more](#6-who-we-share-it-with-and-where-it-goes)
@@ -56,7 +56,7 @@ You do not have to use symetric, and you do not have to enter any particular pie
 * Email address (symetric doesn't use passwords, we email you a one-time link to sign in instead)
 * Your date of birth, to confirm you're 18 or over
 * Your timezone
-* Your notification preferences, including any do-not-disturb hours you set
+* Your notification preferences, including any quiet hours you set
 * A record of the consents you give, including when you gave them and, for the consents you give at sign-up, the IP address and device or browser type (user agent) they were sent from, so we can show consent was given
 
 ### Health information you enter
@@ -68,7 +68,7 @@ You do not have to use symetric, and you do not have to enter any particular pie
 * **Sleep**: a daily sleep rating and, if you choose to add it, hours slept
 * **Body tracking**, only if you turn it on: scores for the physical symptoms you choose (such as fatigue, pain, joint instability, dizziness, breathing, gut symptoms and brain fog), optional morning scores, where on your body pain or instability occurred, words you choose to describe pain or breathlessness, events you log (such as a joint going out, nearly fainting or palpitations), and any notes you add
 * **Cycle tracking**, only if you turn it on: the dates you log as Day 1 of your period
-* **Preferences** that shape how the app looks and behaves, such as comfort mode, your theme and whether app lock is on. If you set an app-lock PIN, we store a salted hash of it, never the PIN itself
+* **Preferences** that shape how the app looks and behaves, such as Comfort mode, your theme and whether app lock is on. If you set an app-lock PIN, we store a salted hash of it, never the PIN itself
 * **Treatment and life context**: medication events you record (starting, stopping, increasing or decreasing a medication), therapy sessions, and significant life events. Each one has a short free-text label you write yourself, so if you type a medication name into it, that name is stored with the entry
 * **Appointment information**: appointment dates, the questions you prepare, which patterns you mark for discussion, and any notes you record after the appointment
 
@@ -162,7 +162,7 @@ We may also disclose your information where required by law, or where necessary 
 
 <p class="in-short">In short: Pattern detection happens on your device. Your scores aren't sent anywhere to be analysed by us or anyone else.</p>
 
-All pattern detection in symetric runs **on your device**. The only calculation on the server is a weekly database job that recalculates your baseline, the typical score each measure is compared with, inside your own account. No third party performs analysis on your data. The one future exception is research you have opted in to (see [Research, from 2027](#research-from-2027)), where a research partner would analyse de-identified information.
+All pattern detection in symetric runs **on your device**. So does the calculation of your baseline, the typical score each measure is compared with: the app recalculates it about once a week and saves it to your account. We do not analyse your entries on our servers, and no third party performs analysis on your data. The one future exception is research you have opted in to (see [Research, from 2027](#research-from-2027)), where a research partner would analyse de-identified information.
 
 Your entries are, however, stored in our database so they are available across sessions and so you don't lose them if you change devices. We want to be clear about the distinction: the analysis is local, the storage is not.
 
@@ -198,7 +198,7 @@ You can delete your account and all associated data at any time from within the 
 When you delete your account:
 
 * Your account and sign-in, including your email address, are permanently deleted
-* Everything you've recorded is permanently deleted from our database: mind and body check-ins, sleep, cycle dates, patterns, markers, notes and appointment records
+* Everything you've recorded is permanently deleted from our database: mind and body check-ins, sleep, cycle dates, patterns, events, notes and appointment records
 * Your push notification registration is removed
 * Data cached on your device is removed when you uninstall the app
 

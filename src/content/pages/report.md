@@ -8,9 +8,9 @@ label: "The sample report. No email, no sign-up."
   <p class="rp-lede">The person tracking makes this on their phone and brings it to the appointment. Every finding shows its count and how much data it rests on. Nothing is diagnosed.</p>
   <div class="cta-row">
     <a class="btn btn-primary" href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">Open the sample report<span class="sr-only"> (PDF, opens in a new tab)</span></a>
-    <a class="btn btn-ghost" href="/symetric-sample-report.pdf" target="_blank" rel="noopener">Open the comprehensive one<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a class="btn btn-ghost" href="/symetric-sample-report.pdf" target="_blank" rel="noopener">Open the full report<span class="sr-only"> (PDF, opens in a new tab)</span></a>
   </div>
-  <p class="report-open-note">Sample data: 90 days of made-up check-ins, not a real person's. Two PDFs: the basic report is 5 pages, the comprehensive one is 19.</p>
+  <p class="report-open-note">Sample data: 90 days of made-up check-ins, not a real person's. Two PDFs: the summary report is 5 pages, the full report is 19.</p>
 </div>
 
 ## Four things to know before you read it
@@ -24,7 +24,7 @@ label: "The sample report. No email, no sign-up."
 
 Reading this as a clinician? There's [a two-minute version](/for-your-gp) and [the method, with references](/for-clinicians).
 
-## The basic report, page by page
+## The summary report, page by page
 
 <div class="rp">
   <input class="rp-in" type="radio" name="rp" id="rp1" checked />
@@ -92,7 +92,7 @@ Reading this as a clinician? There's [a two-minute version](/for-your-gp) and [t
       <div class="read-list">
         <div><b class="read-letter">A</b><b>Clear findings first.</b><span>Ordered by how much data each rests on.</span></div>
         <div><b class="read-letter">B</b><b>Then the ones marked Likely.</b><span>Worth watching for another few weeks.</span></div>
-        <div><b class="read-letter">C</b><b>What didn't fit is counted.</b><span>With a note that it's in the comprehensive report.</span></div>
+        <div><b class="read-letter">C</b><b>What didn't fit is counted.</b><span>With a note that it's in the full report.</span></div>
       </div>
       <div class="rp-step"><label for="rp2">Previous page</label><label for="rp4">Next page</label></div>
     </div>
@@ -137,19 +137,19 @@ Reading this as a clinician? There's [a two-minute version](/for-your-gp) and [t
 
 <div class="rp-two">
   <div>
-    <p class="rp-two-h"><b>Basic</b> 5 pages at most (the default)</p>
-    <p>For a short appointment, or a clinician seeing it for the first time. Page 1 stands on its own. Then mind charts and patterns, and body charts and patterns if body is tracked. Anything that didn't fit is counted, with a note that it's in the comprehensive report.</p>
-    <a href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">Open the basic sample (PDF)</a>
+    <p class="rp-two-h"><b>Summary report</b> 5 pages at most (the default)</p>
+    <p>For a short appointment, or a clinician seeing it for the first time. Page 1 stands on its own. Then mind charts and patterns, and body charts and patterns if body is tracked. Anything that didn't fit is counted, with a note that it's in the full report.</p>
+    <a href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">Open the summary sample (PDF)</a>
   </div>
   <div>
-    <p class="rp-two-h"><b>Comprehensive</b> 19 pages in the sample</p>
+    <p class="rp-two-h"><b>Full report</b> 19 pages in the sample</p>
     <p>For a longer appointment, or anyone who wants to check the working. Every pattern and every event, plus sleep, symptom descriptions, cycle Day 1, week-by-week data quality and how each figure is calculated.</p>
-    <a href="/symetric-sample-report.pdf" target="_blank" rel="noopener">Open the comprehensive sample (PDF)</a>
+    <a href="/symetric-sample-report.pdf" target="_blank" rel="noopener">Open the full sample (PDF)</a>
   </div>
 </div>
 
 <div class="rp-order">
-  <p class="rp-order-h">The comprehensive report, in the order it prints</p>
+  <p class="rp-order-h">The full report, in the order it prints</p>
   <ol>
     <li><b>Summary</b><span>Page 1 as above, then every measure, mind and body, on a line against the patient's own usual range.</span></li>
     <li><b>Mind overview and charts</b><span>A chart of the measure the main finding is about, a timeline of logged events, then a chart for each measure.</span></li>
@@ -168,7 +168,7 @@ Reading this as a clinician? There's [a two-minute version](/for-your-gp) and [t
     <p>The appointment starts from what actually happened, not from how you're feeling in the room that morning. You don't have to be your own witness.</p>
     <dl class="rp-dl">
       <div><dt>Where it starts</dt><dd>Your last appointment, your most recent logged event, such as a dose change, or any date you pick.</dd></div>
-      <div><dt>What goes in</dt><dd>In the comprehensive version you can leave out mind check-ins, body check-ins, the full body detail or cycle dates.</dd></div>
+      <div><dt>What goes in</dt><dd>In the full report you can leave out mind check-ins, body check-ins, the full body detail or cycle dates.</dd></div>
       <div><dt>The name on it</dt><dd>Whatever name you want your doctor to use. Make it again whenever you need to.</dd></div>
       <div><dt>On your phone first</dt><dd>The app shows the same report laid out for a small screen. Read it through before the appointment, or hold it up in the room. The PDF is one tap from there.</dd></div>
     </dl>

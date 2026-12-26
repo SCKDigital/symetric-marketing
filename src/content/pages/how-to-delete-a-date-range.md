@@ -26,6 +26,6 @@ Use this to remove one period and keep everything else. It can’t be undone, so
 
 ## What it removes
 
-Every check-in, body check-in, body event and sleep log in those days. Markers you added, such as a medication change, stay.
+Every check-in, body check-in, body event and sleep log in those days. Events you added, such as a medication change, stay.
 
 To remove everything, see [how to delete your account](/how-to-delete-your-account). Or go back to [Help](/help).

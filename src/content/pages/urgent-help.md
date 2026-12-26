@@ -29,6 +29,6 @@ These are Australian services. Anywhere else, call your local emergency number.
 
 symetric records what you enter. Nobody reads your entries as they come in, and nothing in the app raises an alarm on your behalf. If things are getting worse, the people above, your GP or someone you trust can help now. The record can wait.
 
-In the app, the same numbers are under **Support now**, on every check-in, along with a place to keep the people you’d call.
+In the app, the same numbers are under **Support now**, in Settings and on every mind check-in, along with a place to keep the people you’d call.
 
 <p class="fine">We checked these numbers against each service’s own website on 19 December 2026.</p>

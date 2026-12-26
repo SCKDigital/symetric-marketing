@@ -28,5 +28,5 @@ condition:
 - **It comes at times you set.** Reminders arrive inside the hours you choose, two to four times a day. Each check-in takes about twenty seconds.
 - **Patterns by day of the week.** If one day keeps running higher than the others, the app says which, and in how many weeks.
 - **Your body, if it’s part of it.** Sleep every day, and gut, pain, fatigue or dizziness each evening if you add them, on the same record.
-- **A calmer screen when you need it.** Comfort mode gives you one calm colour, larger text and no countdown, and lets you answer a check-in with one tap. This website has the same switch in its menu.
+- **A calmer screen when you need it.** Comfort mode gives you warmer, softer colours, larger text and no countdown, and lets you answer a check-in with one tap. This website has the same switch in its menu.
 - **Nothing to keep up.** No streaks, and nothing to catch up on. A gap stays a gap.

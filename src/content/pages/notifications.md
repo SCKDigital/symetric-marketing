@@ -4,7 +4,7 @@ description: "What to check when symetric's check-in reminders aren't arriving o
 label: "Help"
 ---
 
-symetric's check-ins arrive at different times during the hours you chose, so the reminder is the only way you'd know one is due. Not getting them? It's almost always one of the phone settings below, not your account. First, check symetric itself: **Do not disturb hours** and **Take a break** in Settings, and whether comfort mode is on from Today with reminders paused.
+symetric's check-ins arrive at different times during the hours you chose, so the reminder is the only way you'd know one is due. Not getting them? It's almost always one of the phone settings below, not your account. First, check symetric itself: **Quiet hours** and **Take a break** in Settings, and whether Comfort mode is on from Today with reminders paused.
 
 To test, open symetric and go to **Settings › Notifications › Notification test › Send**. A notification should arrive within a few seconds.
 

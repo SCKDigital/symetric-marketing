@@ -18,7 +18,7 @@ A lot of the people symetric is for have days when bright screens, small text, m
 
 **In the app**
 
-- **Comfort mode**: one calm colour, larger text, no countdown, reminders paused if you want, and a one-tap answer for check-ins.
+- **Comfort mode**: warmer, softer colours, larger text, no countdown, reminders paused if you want, and a one-tap answer for check-ins.
 - **A light and a dark theme.**
 - **No streaks, scores or penalties** for missing days.
 - **One question at a time**, with a way to stop early and save.

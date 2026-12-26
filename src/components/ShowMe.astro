@@ -20,7 +20,6 @@ interface Insight { label: string; headline?: string; text: string; evidence?: s
 interface Props {
   eyebrow: string;
   alsoLabel: string;
-  fromReport: string;
   reportLabel: string;
   insights: Insight[];
 }
@@ -75,7 +74,7 @@ const meta: Record<string, { evidence: string; confidence: string; range: string
       <div class="sm-words">
         <h2 class="sm-head">{fd.headline ?? fd.label}</h2>
         <p class="sm-text" set:html={inline(fd.text)} />
-        <p class="sm-meta">{meta[fd.evidence!].evidence}. <b>{meta[fd.evidence!].confidence}</b>. {p.fromReport}</p>
+        <p class="sm-meta">{meta[fd.evidence!].evidence}. <b>{meta[fd.evidence!].confidence}</b>.</p>
         {findings.length > 1 && (
           <div class="sm-chips" data-sm-chips>
             <span class="fine">{p.alsoLabel.replace("{i}", String(i + 1)).replace("{n}", String(findings.length))}</span>
@@ -145,7 +144,7 @@ const meta: Record<string, { evidence: string; confidence: string; range: string
           </>
         )}
 
-        <p class="sm-ccn">{meta[fd.evidence!].evidence}. Correlation is not causation.</p>
+        <p class="sm-ccn">Correlation is not causation.</p>
       </figure>
     </div>
   ))}

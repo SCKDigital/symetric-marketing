@@ -28,4 +28,4 @@ condition:
 - **What moves with what.** When two things tend to rise and fall together, the report says so, over how many days, and how sure it is. In the sample report, widespread pain and anxiety do.
 - **What follows a poor night.** The app compares the days after bad sleep with the days after good sleep.
 - **What was going on.** Log a medication change, a therapy session or a life event as a dated event, so you can read the weeks around it in context.
-- **Compared with you, not with anyone else.** Everything gets compared with your own typical level, worked out from your own check-ins. You, not an average person.
+- **Compared with you, not with anyone else.** Everything gets compared with your own typical level, calculated from your own check-ins. You, not an average person.

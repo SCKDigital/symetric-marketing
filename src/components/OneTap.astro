@@ -108,7 +108,7 @@ const first = mind.find((m) => ON.has(m.key))!;
         <p class="ot-measure"><i data-ot-dot style={`background:${colourOf(first)}`}></i><span data-ot-name>{first.label}</span></p>
         <p class="ot-question" data-ot-question>{first.question}</p>
         <div class="ot-scale" role="group" aria-labelledby="ot-h">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <button type="button" class="ot-n" data-n={n} aria-pressed="false">{n}</button>)}
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <button type="button" class={n === 0 ? "ot-n ot-zero" : "ot-n"} data-n={n} aria-pressed="false">{n}</button>)}
         </div>
         <div class="ot-ends"><span data-ot-low>{first.low}</span><span data-ot-high>{first.high}</span></div>
 
@@ -295,6 +295,8 @@ const first = mind.find((m) => ON.has(m.key))!;
   .ot-measure i { width: 10px; height: 10px; border-radius: 50%; }
   .ot-question { font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); min-height: 2.2em; }
   .ot-scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+  /* As in the app: 0 has a row of its own above 1 to 10. */
+  .ot-zero { grid-column: 1 / -1; }
   .ot-n { height: 48px; border: 0; padding: 0; border-radius: var(--r-chip, 15px); background: var(--card); color: var(--ink); font: inherit; font-size: 15.5px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: border-radius 160ms cubic-bezier(.22, 1, .36, 1); }
   .ot-n[aria-pressed="true"] { background: var(--fill); color: var(--on-fill); border-radius: 21px; }
   .ot-ends { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--ink-2); }

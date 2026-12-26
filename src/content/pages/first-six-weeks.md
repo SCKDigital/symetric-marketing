@@ -1,14 +1,13 @@
 ---
 title: "The first six weeks"
 description: "What using symetric actually looks like, week by week."
-label: "What to actually expect"
 ---
 
 Most tracking apps don't tell you what the first few weeks feel like, because the honest answer is: not much, at first. That's how it works, not a flaw. Better to know up front, so the app doesn't seem broken when there's nothing to read yet.
 
 ## Week 1: you're just logging
 
-Nothing to see yet. Nothing's wrong. symetric needs real data before it can say anything useful. Three check-ins a day by default, about twenty seconds each, inside a window you set. Three, because a day isn't one number: how you are at 9 am and at 9 pm are both part of the record. That's the whole job this week. One lands in a meeting? Snooze it for five minutes or move it to later. If it goes by, it waits on Today as "from earlier today" for an hour and a half.
+Nothing to see yet. Nothing's wrong. symetric needs real data before it can say anything useful. Three check-ins a day by default, about twenty seconds each, inside the waking hours you set. Three, because a day isn't one number: how you are at 9 am and at 9 pm are both part of the record. That's the whole job this week. One lands in a meeting? Snooze it for five minutes or move it to later. If it goes by, it waits on Today as "from earlier today" for an hour and a half.
 
 <b>If you miss a day, or three, it costs you nothing.</b> There's no streak to break and nothing resets. Pick it back up when you can. The gap itself is still information.
 
@@ -18,7 +17,7 @@ Once there's enough logged, symetric knows what a typical day looks like for you
 
 ## Week 4: a pattern you couldn't see
 
-Four weeks of check-ins is when the first patterns can show up. Which day of the week is hardest. What a poor night does to the next day. Whether something is worse first thing or by evening. They arrive marked *Likely*, with how many days they rest on. Not enough yet? symetric says so instead of guessing. Miss a few days and it takes a little longer: the sample, which misses about one day in six, shows its first pattern in week 5.
+Four weeks of check-ins is when the first patterns can show up. Which day of the week is hardest. What a poor night does to the next day. Whether something is higher first thing or by evening. They arrive marked *Likely*, with how many days they rest on. Not enough yet? symetric says so instead of guessing. Miss a few days and it takes a little longer: the sample, which misses about one day in six, shows its first pattern in week 5.
 
 ## Week 6: patterns firm up
 

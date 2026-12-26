@@ -243,13 +243,11 @@ export default defineConfig({
             str("reportMine", "Day 90: note under the findings"),
             str("noData", "Lane note: no sample data"),
             str("fromSample", "Lane note: added from the sample"),
-            str("reportGp", "Day 90: the line about your GP", {}, MARKS),
             str("reportFull", "Day 90: link to the full sample report"),
           ]),
           group("showMe", "4. When someone says \"show me\" (one finding, large)", [
             str("eyebrow", "Line above the finding"),
             str("alsoLabel", "Before the other findings", {}, "{i} and {n} are filled in."),
-            str("fromReport", "After the evidence line"),
             str("reportLabel", "Button under the findings"),
           ]),
           group("wontTell", "5. What symetric won't tell you, and the price", [

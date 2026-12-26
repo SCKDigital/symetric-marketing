@@ -70,7 +70,7 @@ The problem this addresses is well characterised. Retrospective symptom recall i
 
 EMA is not free of trade offs, and its validity is conditional on design [1]. The dominant constraint is participant burden: across research fields, compliance falls as instruments lengthen and as per prompt effort rises [4], and momentary state itself predicts adherence, so the patients whose data would be most informative are often the least able to sustain a heavy protocol [5]. This is why the short check in is a deliberate design constraint rather than a convenience.
 
-**Implementation.** Check ins are scheduled several times per day, at a user configurable frequency, inside a user chosen active window set during onboarding. Each is prompted in the moment. Check in windows are timezone aware and allow a short grace period for a late entry, so a delayed response is neither silently dropped nor miscounted.
+**Implementation.** Check ins are scheduled several times per day, at a user configurable frequency, inside user chosen waking hours set during onboarding. Each is prompted in the moment. Check in windows are timezone aware and allow a short grace period for a late entry, so a delayed response is neither silently dropped nor miscounted.
 
 ---
 
@@ -94,7 +94,7 @@ Two things are worth being precise about.
 
 **Every pattern must clear a data sufficiency bar before it is ever shown.** Missing data in EMA is not missing at random. A recent meta-analysis update covering 285 samples and more than 17,000 participants found compliance averaging around 72%, declining over time, and varying systematically with participant characteristics and study design, such that non-response is itself informative and biases naive analyses [15]. Compliance also declines as protocols lengthen and intensify [4], and is predicted by momentary stress and low mood [5]. In a fatiguing illness this is not a marginal effect: data density falls exactly when symptoms are worst, which is exactly when the data would matter most. symetric responds to this by suppressing rather than reporting. Below a minimum coverage a pattern is withheld entirely. Just above it, the pattern is shown marked Early (limited coverage) and kept out of every summary.
 
-**Low effort entries are marked, not hidden.** On a difficult day a patient can switch on a comfort mode that, among other things, lets them record a check in as "nothing unusual" in one tap, which records each domain at that patient's own baseline. These entries are flagged as such, count towards coverage because they are genuine data points, and a pattern whose window is more than half one-tap entries cannot be graded Clear. The report states how many entries were made this way.
+**Low effort entries are marked, not hidden.** On a difficult day a patient can switch on Comfort mode, which among other things lets them record a check in as "nothing unusual" in one tap, which records each domain at that patient's own baseline. These entries are flagged as such, count towards coverage because they are genuine data points, and a pattern whose window is more than half one-tap entries cannot be graded Clear. The report states how many entries were made this way.
 
 **Instability is treated as a finding in its own right**, not as noise around a mean. Instability in negative affect predicts depressive and generalised anxiety symptoms even after controlling for the intensity of that affect, meaning the fluctuation itself carries information the average does not [12]. In bipolar disorder, mood instability metrics derived from repeated sampling stratify individuals and track outcomes independently of episode based measures [13]. In ADHD, a systematic review of momentary sampling studies found emotion dysregulation to be reliably observable as within day fluctuation and related to functional impairment, in a way that trait level questionnaire ratings do not capture [14].
 
@@ -152,7 +152,7 @@ Asking someone to rate their symptoms several times a day is not a neutral act, 
 
 ## 8. Where the computation runs, and how data is handled
 
-Pattern detection and the report itself run on the patient's device. The one exception is the personal baseline, which a scheduled database job recalculates weekly from the patient's own entries; nothing else is computed server side. No data is sent to a language model or to any third party for interpretation.
+Pattern detection, the personal baseline and the report itself are all computed on the patient's device; nothing is computed server side from the patient's entries. No data is sent to a language model or to any third party for interpretation.
 
 Entries are stored in an encrypted, per account database, access isolated so that no other user and no unauthenticated request can reach them. Nothing is sold, shared or used for advertising. Nothing is used for research today; from 2027 a patient may be invited to opt in to sharing de-identified entries with a research partner.
 

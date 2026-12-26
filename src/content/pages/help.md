@@ -78,19 +78,19 @@ label: "Help"
 </details>
 
 <details class="help-q" id="reminder-times"><summary>Can I choose when reminders arrive?</summary>
-<p>Yes. You set the hours they can arrive in and how many you want a day: two, three or four. Do not disturb has its own hours. A reminder only ever says a check-in is ready, never anything about you.</p>
+<p>Yes. You set the hours they can arrive in and how many you want a day: two, three or four. Quiet hours are set separately. A reminder only ever says a check-in is ready, never anything about you.</p>
 </details>
 
 <h2 id="day-to-day">Using it day to day</h2>
 
 <details class="help-q" id="check-in-length"><summary>How long does a check-in take?</summary>
-<p>About twenty seconds, three times a day by default (you can choose two or four), inside hours you set. Body check-ins, if you track your body, are once in the evening, with an optional short one in the morning. <a href="/demo">Try one in the demo</a>.</p>
+<p>About twenty seconds, three times a day by default (you can choose two or four), inside hours you set. Body check-ins, if you track your body, are once in the evening, with an optional short one in the morning. <a href="/how-to-do-a-check-in">Watch one, step by step</a>, or <a href="/demo">try one in the demo</a>.</p>
 </details>
 
 <details class="help-q" id="why-more-than-once"><summary>Why more than once a day?</summary>
 <p>Because a day isn’t one number. Mood, energy and anxiety move between morning and night, and one rating at bedtime mostly records how the evening went.</p>
 <p>Memory does the same thing over weeks. Asked how the last month was, most people describe the worst day and the most recent one. A few short check-ins close to the moment catch what a summary leaves out. <a href="/for-clinicians#2-why-frequent-check-ins-rather-than-one-retrospective-form">The research behind this</a>.</p>
-<p>It’s also what lets symetric notice things like “worse first thing than by evening”, or what follows a poor night. One rating a day can’t show either.</p>
+<p>It’s also what lets symetric notice things like “higher first thing than by evening”, or what follows a poor night. One rating a day can’t show either.</p>
 <p>Each check-in takes about twenty seconds. Three a day is the default, and you can choose two or four. Body measures are asked once, in the evening.</p>
 </details>
 
@@ -108,11 +108,11 @@ label: "Help"
 
 <details class="help-q" id="least-i-can-do"><summary>I don’t have the energy for a quiz every day. What’s the least I can do?</summary>
 <p>Answer one question and call it done, or skip that check-in altogether. Both are fine, and a one-question check-in still goes on your record.</p>
-<p>On a really bad day, comfort mode lets you answer with one tap, “Nothing unusual today”. That counts too, including towards <a href="/guarantee">the refund guarantee</a>.</p>
+<p>On a really bad day, Comfort mode lets you answer with one tap, “Nothing unusual today”. That counts too, including towards <a href="/guarantee">the refund guarantee</a>.</p>
 </details>
 
 <details class="help-q" id="bad-days"><summary>What about really bad days?</summary>
-<p>Switch on comfort mode from Today, for two hours or the rest of the day. It turns the screen calmer, pauses reminders if you want, and lets you answer a check-in with one tap, “Nothing unusual today”. <a href="/accessibility">What else is built for hard days</a>.</p>
+<p>Switch on Comfort mode from Today, for two hours or the rest of the day. It turns the screen calmer, pauses reminders if you want, and lets you answer a check-in with one tap, “Nothing unusual today”. <a href="/how-to-check-in-on-a-bad-day">How to check in on a bad day, step by step</a>. <a href="/accessibility">What else is built for hard days</a>.</p>
 </details>
 
 <details class="help-q" id="dwell"><summary>Will tracking make me dwell on my symptoms?</summary>
@@ -137,17 +137,17 @@ label: "Help"
 </details>
 
 <details class="help-q" id="support-now"><summary>Where’s Support now in the app?</summary>
-<p>In Settings, and at the foot of every check-in. It lists helplines you can call straight from the app. Nothing in the app ever opens it for you because of a score. The same helplines are on <a href="/urgent-help">urgent help</a>.</p>
+<p>In Settings, and at the foot of every mind check-in. It lists helplines you can call straight from the app. Nothing in the app ever opens it for you because of a score. The same helplines are on <a href="/urgent-help">urgent help</a>.</p>
 </details>
 
 <h2 id="report">The report and your GP</h2>
 
 <details class="help-q" id="make-report"><summary>How do I make the report and get it to my GP?</summary>
-<p>Open Prepare, choose the dates, and tap Make the report. Your phone’s share sheet opens, so you can email it, save it, or print it. You can also just hold it up on your phone in the appointment. Making it needs a connection. There’s <a href="/for-your-gp">a one-page note for your GP</a> to go with it.</p>
+<p>Open Prepare, choose the dates, and tap Make the report. Your phone’s share sheet opens, so you can email it, save it, or print it. You can also just hold it up on your phone in the appointment. Making it needs a connection. There’s <a href="/for-your-gp">a one-page note for your GP</a> to go with it. <a href="/how-to-make-the-report">How to make the report, step by step</a>.</p>
 </details>
 
 <details class="help-q" id="report-look"><summary>What does the report look like? Is it a spreadsheet?</summary>
-<p>No. It’s a PDF laid out for a doctor to read: the clearest findings on page 1, each with how many days it rests on, and the detail behind them. There’s a basic one for a ten-minute appointment and a comprehensive one with everything. <a href="/report">Read the sample report</a> before you install anything.</p>
+<p>No. It’s a PDF laid out for a doctor to read: the clearest findings on page 1, each with how many days it rests on, and the detail behind them. There’s a summary report for a ten-minute appointment and a full report with everything. <a href="/report">Read the sample report</a> before you install anything.</p>
 <p>The spreadsheet files are separate. They’re your export, and they’re for you.</p>
 </details>
 
@@ -160,7 +160,7 @@ label: "Help"
 </details>
 
 <details class="help-q" id="leave-out"><summary>Can I leave things out of the report?</summary>
-<p>Yes. You choose the dates it covers. In the comprehensive version you can also leave out mind check-ins, body check-ins, body detail or cycle dates if they’re not for this appointment. <a href="/report#two-versions-of-the-same-record">The two versions</a>.</p>
+<p>Yes. You choose the dates it covers. In the full report you can also leave out mind check-ins, body check-ins, body detail or cycle dates if they’re not for this appointment. <a href="/report#two-versions-of-the-same-record">The two versions</a>.</p>
 </details>
 
 <details class="help-q" id="doctor-login"><summary>Can my doctor log in and see my record?</summary>
@@ -215,7 +215,7 @@ label: "Help"
 <h2 id="what-it-does">What it does, and what it doesn’t</h2>
 
 <details class="help-q" id="what-it-tells-me"><summary>What will it tell me that I couldn’t see myself?</summary>
-<p>Patterns that have been counted, not a summary of what you typed in. What moves together. Which day of the week runs harder. What follows a poor night. Whether something’s worse first thing than by evening.</p>
+<p>Patterns that have been counted, not a summary of what you typed in. What moves together. Which day of the week runs harder. What follows a poor night. Whether something’s higher first thing than by evening.</p>
 <p>Each one shows how many days it rests on and how sure it is: Early, Likely or Clear. In the sample (90 days of made-up check-ins), dizziness was higher first thing than by evening on 58 of 59 days. Everything is compared with your own typical level, not an average person’s. <a href="/report">Read the sample report</a> to see them on paper.</p>
 </details>
 
@@ -229,7 +229,7 @@ label: "Help"
 </details>
 
 <details class="help-q" id="medication"><summary>Can I track my medication?</summary>
-<p>You can log starting, stopping or changing a dose as a dated event. Therapy and life events work the same way. They sit on the same timeline as your check-ins, and the report shows how your measures moved afterwards, with how many logged days sit either side.</p>
+<p>You can log starting, stopping or changing a dose as a dated event. Therapy and life events work the same way. They sit on the same timeline as your check-ins, and the report shows how your measures moved afterwards, with how many logged days sit either side. <a href="/how-to-record-a-medication-change">How to record a medication change, step by step</a>.</p>
 <p>What it doesn’t do: remind you to take anything, or keep a list of your doses. <a href="/what-it-tracks#core-h">What you can log</a>.</p>
 </details>
 
@@ -262,7 +262,7 @@ label: "Help"
 </details>
 
 <details class="help-q" id="easy-on-eyes"><summary>Is it easy on the eyes?</summary>
-<p>There’s a dark theme and a light one. Comfort mode goes further: one calm colour, larger text and no countdown. <a href="/accessibility">Accessibility</a>, including what we haven’t tested yet.</p>
+<p>There’s a dark theme and a light one. Comfort mode goes further: warmer, softer colours, larger text and no countdown. <a href="/accessibility">Accessibility</a>, including what we haven’t tested yet.</p>
 </details>
 
 <details class="help-q" id="languages"><summary>Which languages is it in?</summary>

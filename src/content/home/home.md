@@ -18,7 +18,7 @@ record:
   followUp: Follow-up
   nothing: Nothing recorded between visits
   keptLabel: What you kept
-  caption: 'Sample data: 90 days of made-up check-ins, not a real person’s. Thicker means higher. The dashed outline is each measure’s typical level; a shaded column is a day with no check-in. The two appointments are made up too.'
+  caption: '90 days of made-up check-ins, not a real person’s. Thicker means higher. The dashed outline is typical; a shaded column is a day with no check-in.'
   tag: Sample data
 oneTap:
   heading: Track only what you experience.
@@ -44,7 +44,7 @@ insights:
     colour: anxiety
     evidence: pain-anxiety
   - label: Time of day
-    headline: Dizziness is worse first thing.
+    headline: Dizziness is higher first thing.
     text: 'Your **dizziness** tends to be higher first thing than by evening: true on 58 of 59 days.'
     colour: body
     evidence: dizziness
@@ -66,13 +66,13 @@ journey:
     - when: Week 3
       figure: 14 days
       title: 'Until it knows what’s typical for you.'
-      text: 'Worked out from your own check-ins. Everything after that is compared with you, not an average person.'
+      text: 'Calculated from your own check-ins. Everything after that is compared with you, not an average person.'
       do: Nothing extra.
       get: 'Your typical level for each measure, from your own check-ins.'
     - when: Week 5
       figure: '{consistent} of {weeks} weeks'
       title: 'In the sample, sensory overwhelm ran higher on {dayName}s.'
-      text: '{standout} on average, against {comparison} on other days. It tells you what it noticed and how often. The why is for you and your doctor.'
+      text: '{standout} on average, against {comparison} on other days. It tells you what it found and how often. The why is for you and your doctor.'
       do: Read one sentence.
       get: 'Patterns, each with its count and how sure it is: Early, Likely or Clear.'
     - when: Day 90
@@ -86,7 +86,7 @@ journey:
     day1Unsaved: 'Finish the check-in above and it becomes day 1 here.'
     untracked: 'The sample doesn’t track {list}, so it stays empty here: your check-ins would be its first days.'
     week1: 'Seven days in. Each lane is one measure: the thicker the ribbon, the higher the score.'
-    week3: 'The dashed outline on each lane is typical, worked out from the check-ins so far.'
+    week3: 'The dashed outline on each lane is typical, calculated from the check-ins so far.'
     week6: 'Five weeks in date order. The Wednesdays are in there, but they’re hard to pick out by eye.'
     week6Added: 'Sensory overwhelm isn’t on your list, so it’s shown from the sample for this step. Five weeks in date order: the Wednesdays are hard to pick out by eye.'
     noScript: 'The sample’s five mind measures over {days} days. Thicker means higher; a darker column is a day with no check-in.'
@@ -95,12 +95,10 @@ journey:
   reportMine: 'The first three findings on page 1 of the sample report, as it prints them. Yours would be about your own list.'
   noData: no sample data
   fromSample: from the sample
-  reportGp: 'Will your GP read it? Page 1 takes about two minutes, and here’s [a one-page note for them](/for-your-gp).'
   reportFull: Read the sample report
 showMe:
   eyebrow: 'When someone says “show me”'
   alsoLabel: '{i} of {n}. Also found:'
-  fromReport: From the sample report.
   reportLabel: Read the sample report
 wontTell:
   heading: What symetric won’t tell you.
@@ -133,7 +131,7 @@ price:
   terms: Every feature, from day one. No in-app purchases, nothing locked.
   included:
     - 'Mind, sleep and body check-ins, for only the measures you choose'
-    - 'Comfort mode for bad days: one calm colour, larger text, no countdown, reminders paused if you want, and a one-tap entry'
+    - 'Comfort mode for bad days: warmer, softer colours, larger text, no countdown, reminders paused if you want, and a one-tap entry'
     - 'Insights from your own baseline, calculated on your phone'
     - 'The full report, as often as you need it'
     - 'Export or delete everything, any time'

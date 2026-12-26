@@ -31,7 +31,7 @@ core:
   sleepReport: 'After a poor night, concentration ran 2.9 points lower the next day, and energy 2.2 lower.'
   eventsReport: 'Anxiety decreased by 2.7 points in the 21 days after a dose change (12 logged days before, 20 after).'
   dayTitle: How reminders work
-  dayText: "In a meeting when one’s due? Snooze it for five minutes, or move it to later. Missed it entirely? It waits on Today as “from earlier today”. Something happen between check-ins? Add one whenever you like. **Do not disturb has its own hours**, and reminders only ever say a check-in is ready."
+  dayText: "In a meeting when one’s due? Snooze it for five minutes, or move it to later. Missed it entirely? It waits on Today as “from earlier today”. Something happen between check-ins? Add one whenever you like. **Quiet hours are set separately**, and reminders only ever say a check-in is ready."
   eventsTitle: What was going on
   eventsText: "Add a dose change, a new therapist or a house move as a dated event. It sits on the same timeline as your check-ins, so **when something shifts, you and your doctor can see what else was happening that week**. Notes you write show up next to the patterns they belong to."
   events:

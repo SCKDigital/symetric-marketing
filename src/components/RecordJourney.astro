@@ -43,7 +43,6 @@ interface Props {
   reportMine: string;
   noData: string;
   fromSample: string;
-  reportGp: string;
   reportFull: string;
 }
 const p = Astro.props;
@@ -141,14 +140,13 @@ const json = JSON.stringify({
         </div>
 
         <div class="jr-report" data-jr-report hidden>
-          <div class="jr-head"><b>{p.reportTitle}</b><span class="jr-tag">Sample data</span></div>
+          <div class="jr-head"><b>{p.reportTitle}</b></div>
           <ol>
             {page1.map((f) => (
               <li><p>{f.sentence}</p><span>{cap(f.basis)} (<b>{f.confidence}</b>)</span></li>
             ))}
           </ol>
           <p class="fine">{p.reportMine}</p>
-          <p class="jr-gp" set:html={inline(p.reportGp)} />
           <a class="btn btn-ghost jr-full" href="/symetric-sample-report-basic.pdf" target="_blank" rel="noopener">{p.reportFull}<span class="sr-only"> (PDF, opens in a new tab)</span></a>
           <p class="jr-ccn">Correlation is not causation.</p>
         </div>
@@ -415,7 +413,6 @@ const json = JSON.stringify({
   .jr-report :global(li p b) { color: var(--ink); font-weight: 800; }
   .jr-report :global(li span) { font-size: 13px; color: var(--ink-2); }
   .jr-report :global(li span b) { color: var(--ink); }
-  .jr-gp { font-size: 15px; line-height: 1.5; color: var(--ink); }
   .jr-full { align-self: flex-start; }
   .jr-ccn { font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: 12px; }
 

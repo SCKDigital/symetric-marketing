@@ -30,12 +30,12 @@ It wasn't vibe coded in a couple of prompts over a long weekend. I spent months 
 <div class="arch-diagram">
   <div class="arch-node">
     <p class="arch-label">Your phone</p>
-    <p class="arch-detail">Patterns, insights and your report: everything symetric works out about you is calculated here, on your device.</p>
+    <p class="arch-detail">Patterns, insights and your report: everything symetric finds about you is calculated here, on your device.</p>
   </div>
   <div class="arch-link" aria-hidden="true">&darr;</div>
   <div class="arch-node">
     <p class="arch-label">Your encrypted account</p>
-    <p class="arch-detail">Stores your entries, walled off from every other account. The one sum it does is a weekly median: your baseline.</p>
+    <p class="arch-detail">Stores your entries, walled off from every other account. It calculates nothing from them.</p>
   </div>
   <div class="arch-excluded">
     <span class="tick no" aria-hidden="true">&#10005;</span>
@@ -50,7 +50,7 @@ A lot of the people symetric is for have one diagnosis, a couple of suspected on
 <div class="plain">
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>It describes, it never labels.</b> You'll see things like "anxiety and widespread pain moved together" or "dizziness is worst in the mornings". You'll never see "this looks like POTS" or "this looks like ADHD". That conversation is for you and your doctor.</span>
+    <span class="txt"><b>It describes, it never labels.</b> You'll see things like "anxiety and widespread pain moved together" or "dizziness is higher in the mornings". You'll never see "this looks like POTS" or "this looks like ADHD". That conversation is for you and your doctor.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
@@ -62,7 +62,7 @@ A lot of the people symetric is for have one diagnosis, a couple of suspected on
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
-    <span class="txt"><b>Your normal is yours.</b> Everything is measured against your own baseline, the middle of your own recent scores, so one awful day doesn't shift what counts as typical for you.</span>
+    <span class="txt"><b>Your baseline is yours.</b> Everything is measured against your own baseline, the middle of your own recent scores, so one awful day doesn't shift what counts as typical for you.</span>
   </div>
   <div class="line">
     <span class="tick" aria-hidden="true">&check;</span>
@@ -80,11 +80,11 @@ You sign in with a one-time link sent to your email, so there's no password to s
 
 <p><b>Storage and access.</b> Entries are stored in Supabase (Postgres) in Sydney. Access rules live in the database as Row Level Security rather than in the app, so every query is limited to the signed-in account. Sign-in is passwordless through Supabase Auth, so there is no hand-rolled credential or session handling. Real-time sync is switched off in the client, which keeps open connections and attack surface down.</p>
 
-<p><b>Almost no server-side analysis.</b> Pattern detection runs in the app. The one exception is a weekly database job that recalculates each baseline as the median of your own recent scores. The small server functions that exist schedule check-ins, send reminders, record consent, handle the website's forms and delete accounts, and none of them read your scores. No health data is sent to any model provider.</p>
+<p><b>No server-side analysis.</b> Pattern detection runs in the app. So does each baseline, the median of your own recent scores, which the app recalculates about once a week. The small server functions that exist schedule check-ins, send reminders, record consent, handle the website's forms and delete accounts, and none of them read your scores. No health data is sent to any model provider.</p>
 
-<p><b>Reminders.</b> Push notifications go through Expo's push service to Apple and Google, honour your do-not-disturb hours, and obvious failures, like a phone that's no longer registered, are caught and cleaned up. Settings has a test that checks your phone end to end.</p>
+<p><b>Reminders.</b> Push notifications go through Expo's push service to Apple and Google, honour your quiet hours, and obvious failures, like a phone that's no longer registered, are caught and cleaned up. Settings has a test that checks your phone end to end.</p>
 
-<p><b>Data integrity.</b> Check-ins carry an edit count and an edited-at time. Baselines are a rolling median over the last 30 days, recalculated weekly, because a median resists a single outlier far better than a mean. Correlations need 14 overlapping check-ins. Check-in windows are timezone aware, with a 30-minute window to answer and a 90-minute rescue window for a late one, and there's one sleep log per date.</p>
+<p><b>Data integrity.</b> Check-ins carry an edit count and an edited-at time. Baselines are a rolling median over the last 30 days, recalculated on the phone about once a week, because a median resists a single outlier far better than a mean. Correlations need 14 overlapping check-ins. Check-in windows are timezone aware, with a 30-minute window to answer and a 90-minute rescue window for a late one, and there's one sleep log per date.</p>
 
 </details>
 </div>

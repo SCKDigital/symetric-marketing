@@ -16,7 +16,7 @@ Your record is yours to take. You can export it at any time, as often as you lik
 1. Open **Settings** and scroll down to **Your data**.
 2. Tap **Export my data**.
 3. Choose **CSV** or **JSON**.
-   - **CSV** gives you separate files that open in any spreadsheet: check-ins, sleep, patterns and markers, plus two body files if you track body symptoms.
+   - **CSV** gives you separate files that open in any spreadsheet: check-ins, sleep, patterns and events, plus two body files if you track body symptoms.
    - **JSON** gives you one file with everything, including your appointments and questions.
 4. Tap **Export**. Your phone’s share sheet opens, so you can save the file or send it wherever you like.
 5. For CSV, the app asks before each further file: **Share next** or **Stop**.
