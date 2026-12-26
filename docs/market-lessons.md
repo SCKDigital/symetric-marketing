@@ -92,7 +92,7 @@ Not proposed: a subscription for users. It would break the promise on `/why-it-i
 
 Every company here grew through a free app or free tier. A paid download asks people to pay before they have seen a single check-in, which makes it hard to recommend in a community.
 
-Today the 28-day guarantee does this job: pay, use it, get a refund. Its mechanics are still open (`docs/open-questions.md`): store refunds are not ours to grant, and there is no claim deadline.
+Today the 28-day guarantee does this job: pay, use it, get a refund. Its mechanics were settled on 2026-12-26 (`docs/open-questions.md`): any 28 of the first 90 days, six months to claim, Google Play refunds from us, and on iPhone Apple first, then a direct payment from us.
 
 Proposed: move to a free download with everything open for the first 30 days, then the one-off payment to continue, with export always free. This would replace most of the guarantee's work and settle its open questions.
 

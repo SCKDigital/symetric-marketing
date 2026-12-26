@@ -289,7 +289,7 @@ label: "Help"
 </details>
 
 <details class="help-q" id="refund"><summary>How does the refund work?</summary>
-<p>Check in at least twice a day on any 28 of your first 60 days. If it’s no use to you, you get a full refund. <a href="/guarantee">The guarantee, in full</a>.</p>
+<p>Check in at least twice a day on any 28 of your first 90 days, and ask within six months of buying. If it’s no use to you, you get a full refund. On iPhone the request goes to Apple first, and we pay you back ourselves if Apple says no. <a href="/guarantee">The guarantee, in full</a>.</p>
 </details>
 
 <h2 id="data">Your data and privacy</h2>

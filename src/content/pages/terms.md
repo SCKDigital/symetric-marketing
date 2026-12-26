@@ -116,9 +116,9 @@ You are responsible for what you do with reports you generate. Once you share a 
 
 symetric is a one-off purchase. There is no subscription and no recurring charge.
 
-The launch price is AU$9.99 for purchases made on or before 31 March 2027. From 1 April 2027 the price for new purchases is AU$19.99. If you bought at the launch price, you are not charged again and you keep everything you paid for. This purchase is covered by the [28-day guarantee](/guarantee).
+The launch price is AU$9.99 for purchases made on or before 31 March 2027. From 1 April 2027 the price for new purchases is AU$19.99. If you bought at the launch price, you are not charged again and you keep everything you paid for. This purchase is covered by the [28-day guarantee](/guarantee). The guarantee applies if you check in at least twice a day on any 28 of the first 90 days after your purchase, and ask for the refund within 180 days of your purchase.
 
-Your purchase is made and billed through the Apple App Store or Google Play under their terms, and you would manage any refund request through us as described in the guarantee, or through your App Store or Google Play account settings.
+Your purchase is made and billed through the Apple App Store or Google Play under their terms. Refunds under the guarantee follow the steps on the [guarantee page](/guarantee). For Google Play purchases, we refund the price through Google Play. For App Store purchases, the request goes to Apple first, because Apple does not let us refund a purchase. If Apple declines, we pay the price back to you directly. You can also ask for a refund through your App Store or Google Play account, under their terms.
 
 We may introduce additional paid features in future. If we do:
 

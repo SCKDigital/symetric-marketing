@@ -12,7 +12,7 @@
 
 **Product type:** Consumer mobile app, Android and iOS.
 
-**Business model:** One-off payment. Launch price AU$9.99 until 31 March 2027, then AU$19.99 for new buyers (launch buyers are never charged again). No subscription, no ads, no in-app purchases. Backed by a 28-day guarantee: track twice a day for 28 days, and if there's no use in it, a no-questions-asked refund.
+**Business model:** One-off payment. Launch price AU$9.99 until 31 March 2027, then AU$19.99 for new buyers (launch buyers are never charged again). No subscription, no ads, no in-app purchases. Backed by a 28-day guarantee: check in at least twice a day on any 28 of the first 90 days, and if it's no use, a no-questions-asked refund, claimed within six months (180 days) of buying. Android refunds go through Google Play; on iPhone the customer asks Apple first, and we pay directly if Apple declines.
 
 **Launch geography:** Australia only at launch. Both platforms (Android and iOS) are ready; the restriction is geographic, not platform-based. International visitors are directed to a waitlist for the international launch, not turned away silently.
 
@@ -145,7 +145,7 @@ No fabricated metrics, testimonials, or user counts. The one real proof point is
 ## Goals
 
 **Primary business goal:** Get the reader to open the sample report, then install.
-**Conversion action (Australia):** Download the sample PDF report (low-friction, no email) as the primary path to install, AU$9.99 one-off, 28-day no-questions-asked guarantee (track twice daily for 28 days) as the risk reversal.
+**Conversion action (Australia):** Download the sample PDF report (low-friction, no email) as the primary path to install, AU$9.99 one-off, 28-day no-questions-asked guarantee (check in twice a day on any 28 of the first 90 days, claim within six months) as the risk reversal.
 **Conversion action (rest of world):** Join the waitlist for international launch, since the product isn't purchasable outside Australia yet.
 **Current metrics:** None yet, pre-launch.
 

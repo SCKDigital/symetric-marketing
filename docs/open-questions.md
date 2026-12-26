@@ -6,10 +6,14 @@ These were sitting as visible `[TODO: ...]` markers in published pages, where si
 
 Removed from `src/content/pages/guarantee.md`, along with a "Draft, not yet legal advice" banner that was showing at the top of the page.
 
-The page now says only what's actually settled: track twice a day for 28 days, full refund if it hasn't been useful, no questions asked, claimed by getting in touch via support. Still undecided:
+Settled 2026-12-26: check in at least twice a day on any 28 of the first 90 days, full refund if it hasn't been useful, no questions asked, claimed within six months (180 days) of buying.
 
-- Whether refund requests are handled directly or pushed through the Apple App Store / Google Play refund flow. This matters, because an app store refund isn't yours to grant or refuse, which sits awkwardly with "no questions asked".
-- How long after the 28-day mark someone has to ask. Right now the page implies no deadline, so as written the guarantee is open-ended.
+- ~~Whether refund requests are handled directly or pushed through the store refund flow.~~ Settled 2026-12-26: on Android we refund through Google Play; on iPhone, where Apple gives app makers no way to refund, the customer asks Apple first and we pay directly by bank transfer if Apple declines.
+- ~~How long someone has to ask.~~ Settled 2026-12-26: six months (180 days) from purchase.
+
+Still undecided:
+
+- Whether Google Play lets a developer refund an order as old as six months. Google's help page states no limit. If it fails, pay directly as on iPhone.
 - ~~Whether the support form needs a refund-specific reason option.~~ Added 2026-12-26: the guarantee page links to the form with the refund reason chosen.
 - Legal review of the whole guarantee alongside the Terms of Use, by an Australian lawyer, given it interacts with Australian Consumer Law guarantees.
 
