@@ -1,7 +1,7 @@
 // The reading list on /research ("What the research says").
 //
 // Source: the second draft of the reading list, searched 19 December 2026
-// (docs/research-reading-list.md; first draft in docs/research-reading-draft.md,
+// (docs/research-reading-list.md; first draft in docs/history/research-reading-draft.md,
 // prompt for the next round in docs/research-reading-prompt.md).
 //
 // Rules for an entry, and why:

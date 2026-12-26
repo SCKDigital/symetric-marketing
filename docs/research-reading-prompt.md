@@ -6,14 +6,16 @@ Research what the evidence says about people with fluctuating, hard-to-diagnose 
 
 The reader is "Aisha", a design persona: 29, Australian, one diagnosis (anxiety) and three suspected ones still on waitlists (ADHD, POTS, hypermobile EDS). She has been told it is anxiety, has quit other trackers, and wants evidence she can show a GP or family. Her three questions about any source: is this about people like me, can I use it, and what's the catch.
 
-## Build on the first draft
+## Build on what is already there
 
-c:\Users\Sam\Symetric\symetric-marketing\docs\research-reading-draft.md has 12 entries and a list of sources held back. Don't repeat that research. Instead:
+This prompt was first run on 19 December 2026. For a quarterly review, start from the current list: c:\Users\Sam\Symetric\symetric-marketing\docs\research-reading-list.md, and the entries live on the site in c:\Users\Sam\Symetric\symetric-marketing\src\lib\research.ts. Don't repeat that research. Instead:
 
-1. Resolve every item marked **Check** in it, from the full source.
-2. Settle each source in its "Held back" table: add it with verified figures, or say why it stays out.
-3. Fill the two gaps it names: mind and body symptoms together (Australian evidence especially), and whether a symptom record helps diagnosis or appointments.
-4. Find new sources published in the last five years that the draft missed.
+1. Open every link on the live list and check it still works and still gives free full text.
+2. Check whether any listed source has been corrected, withdrawn or superseded by a newer edition.
+3. Revisit the list's "left out" sources and its gaps: has anything changed that would let one in, or fill one?
+4. Find new sources published since the last review that the list missed.
+
+The persona this is written for is in c:\Users\Sam\Symetric\symetric-marketing\docs\persona-aisha.md.
 
 ## Themes (one researcher each)
 

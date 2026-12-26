@@ -40,11 +40,9 @@ A blog, a community, careers, partner pages, a status page and comparison pages.
 
 ## To confirm
 
-These are written as below and need the owner's eye, because they are promises or claims about testing:
-
-- **Legal requests** (`your-data.md`): "hand over only what the order names, and tell you unless the law forbade it" is a new commitment.
-- **Accessibility known limits**: says neither the site nor the app has been tested end to end with VoiceOver or TalkBack, or independently audited. Correct this if any testing has been done.
-- **"Not a medical device"**: plain-language statement only. No claim about TGA status is made anywhere; get advice before adding one.
+Moved to `docs/open-questions.md` on 26 December 2026: the legal-requests
+commitment, the accessibility known limits and the "not a medical device"
+statement.
 
 ## Sources
 

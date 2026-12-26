@@ -120,7 +120,7 @@ wontTell:
   soonButton: Tell me when
 yourData:
   heading: Your record stays yours.
-  text: 'Your entries sit in your own encrypted account in Sydney, under Australian law. Never sold, and no ads. **No AI summaries, no AI chatbot, and no AI reading your record.** Used for research only if you say yes. Export or delete everything, any time.'
+  text: 'Your entries sit in your own encrypted account in Sydney, under Australian law. The people who run symetric can read them only to answer a support request you’ve made, fix a fault or keep the service secure, and every access is logged. Never sold, and no ads. **No AI summaries, no AI chatbot, and no AI reading your record.** Used for research only if you say yes. Export or delete everything, any time.'
   buttonLabel: Where your data goes
   linkLabel: Read the privacy policy
 price:

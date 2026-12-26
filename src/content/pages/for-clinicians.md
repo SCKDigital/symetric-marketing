@@ -56,7 +56,7 @@ Everything logged is self reported, on a schedule the patient sets rather than o
 
 **Body domains (optional).** Nine symptom domains (fatigue across the day, joint and muscle pain, widespread pain, joint instability, breathlessness, orthostatic symptoms, gut symptoms, brain fog, end of day exhaustion) and seven loggable events (joint subluxation, presyncope episode, headache onset, crash, reaction, injury or strain, palpitations), for patients who opt in. End of day exhaustion is asked every evening; the rest are chosen by the patient, and an optional morning check-in repeats up to four of them on waking so morning and evening readings can be compared. Pain and instability can be located on a body map, and pain and breathlessness described with character words (for example aching, burning, electric or shooting), which the report lists by date alongside the scores.
 
-**Day 1 cycle logging (optional).** The date a period starts, and nothing else. The app counts days since that date and resets on the next entry. It does not estimate cycle phase and does not predict a next date.
+**Day 1 cycle logging (optional).** The date a period starts, and nothing else. The app counts days since that date and resets on the next entry. It does not estimate cycle phase and does not predict a next date. Once two or more Day 1s are logged, it compares the patient's scores around those dates with their other days (section 9).
 
 **Medication and intervention markers.** Dose changes, therapy sessions and other life events, logged as dated markers on the same timeline as the symptom data rather than in a separate log.
 
@@ -165,6 +165,8 @@ Check ins and sleep entries also record whether they were edited, how many times
 ## 9. A note on optional cycle logging
 
 Day 1 cycle logging records only the date a period starts. The app counts days elapsed and resets on the next entry. It does not model phase and does not predict.
+
+From the logged dates alone, and only once at least two Day 1s exist, the app makes two descriptive comparisons: each area's mean within three days either side of a Day 1 against all other days, and the seven days before a Day 1 that closes a completed cycle (15 to 45 days long) against the rest of that cycle. A difference is shown only above a minimum number of days in each group and a minimum size. The full report also lists the length of each logged cycle. Days are counted back from a logged Day 1, never forward to an assumed one.
 
 The reason for including it at all is that cycle timing is a genuine and under-recognised source of structured symptom variation in the conditions this app is most used for. A retrospective analysis of prospectively collected symptom tracking data from 948 users with long COVID, myalgic encephalomyelitis or both found that symptoms worsened around menstruation, and that users of combined hormonal contraception reported a lower overall symptom burden [28]. That analysis is a preprint and has not completed peer review, and it is cited here as an indication of why the field is worth logging rather than as settled evidence.
 

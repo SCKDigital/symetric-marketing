@@ -2,8 +2,8 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// TODO: replace with the real production domain before deploying. @astrojs/sitemap
-// and the canonical/OG URLs in BaseLayout.astro both derive from this.
+// The live domain. @astrojs/sitemap and the canonical/OG URLs in
+// BaseLayout.astro both derive from this.
 export default defineConfig({
   site: "https://symetric.app",
   // The pages the forms redirect to aren't destinations in their own right.

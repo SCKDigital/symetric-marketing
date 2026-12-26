@@ -1,6 +1,6 @@
 # What the research says: reading list, second draft
 
-Searched 19 December 2026. Builds on the first draft (docs/research-reading-draft.md). Nothing here is on the site yet.
+Searched 19 December 2026. Builds on the first draft (docs/history/research-reading-draft.md). The `/research` page was built from this list the same day; its entries are in `src/lib/research.ts`, which keeps only sources with free full text.
 
 Every figure below was read in the source itself or its official summary. Australian sources come first in each theme. Sources from overseas are marked as not Australian.
 

@@ -196,7 +196,7 @@ label: "Help"
 
 <details class="help-q" id="not-a-period-tracker"><summary>Is it a period tracker? My symptoms have nothing to do with my cycle</summary>
 <p>No. Nothing in symetric is arranged around a cycle, and cycle tracking is off unless you turn it on.</p>
-<p>If you do want it, you log Day 1, the day your period starts, and symetric counts the days from there. That’s all. It doesn’t predict your next period or guess which phase you’re in. <a href="/what-it-tracks#cycle-h">Day 1, and nothing more</a>.</p>
+<p>If you do want it, you log Day 1, the day your period starts, and symetric counts the days from there. That’s all you enter. It doesn’t predict your next period or guess which phase you’re in. Once you’ve logged Day 1 more than once, it can show whether your scores ran differently in the days around it. <a href="/what-it-tracks#cycle-h">Day 1, and nothing more</a>.</p>
 </details>
 
 <details class="help-q" id="only-women"><summary>Is it only for women?</summary>

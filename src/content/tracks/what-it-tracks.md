@@ -111,7 +111,7 @@ cycle:
   heading: Day 1. Nothing more.
   text: Log Day 1, the day your period starts. That’s the only thing you enter. symetric then counts the days, Day 13, Day 24, until you log the next Day 1 and it starts again.
   callout:
-    - It doesn’t predict your next period, guess your phase, or read anything into the date.
+    - 'It doesn’t predict your next period or guess your phase. Once you’ve logged Day 1 more than once, it does one thing with the dates: it shows whether your scores ran higher or lower in the days around Day 1, and in the week before it, than on your other days. That is a count from days you logged, like every other finding.'
     - Plenty of apps will tell you which phase you’re probably in. symetric just tells you how many days it’s been, so you and your doctor have the count, **not a guess dressed up as a fact**.
 closing:
   heading: Start with mind and sleep. Add the rest when it helps.
