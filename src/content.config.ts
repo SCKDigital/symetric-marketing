@@ -83,6 +83,7 @@ const home = defineCollection({
       bodyLabel: z.string(),
       minNote: z.string(),
       bodyNote: z.string(),
+      bodyStepLabel: z.string(),
       skipLabel: z.string(),
       countLabel: z.string(),
       todayText: z.string(),

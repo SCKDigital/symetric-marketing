@@ -168,6 +168,7 @@ export default defineConfig({
             str("bodyLabel", "Body group"),
             str("minNote", "At-least-two note"),
             str("bodyNote", "Note under the list", { component: "textarea" }),
+            str("bodyStepLabel", "Label on body questions"),
             str("skipLabel", "Skip link"),
             str("countLabel", "Question count", {}, "{i} and {n} are filled in."),
             str("todayText", "After an answer", {}, "{v} is the answer, {t} the sample's typical."),

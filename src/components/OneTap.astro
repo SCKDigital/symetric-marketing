@@ -2,10 +2,12 @@
 // "Track only what you experience": the list, and one question at a time.
 //
 // The list is every measure the visitor can turn on or off, mind and body.
-// The card asks about the mind measures that are on, one at a time, the way
-// the app's Numbers check-in does: tap a number and it's answered. Each answer
-// lands at the end of that measure's ninety days of sample data, as an
-// outlined bar. Nothing is sent or stored.
+// The card asks about every measure that is on, one at a time, the way the
+// app's Numbers check-in does: tap a number and it's answered. Mind comes
+// first, then the body measures, marked as the evening body check-in (in the
+// app that is a check-in of its own). Each answer lands at the end of that
+// measure's ninety days of sample data, as an outlined bar. Nothing is sent
+// or stored.
 //
 // The record journey below reads this section (RecordJourney.astro): the
 // pressed chips are its lanes, and a finished check-in is its day 1. That
@@ -17,7 +19,8 @@
 //
 // The questions and scale ends are the app's own (symetric-native
 // src/components/checkin/numbers-check-in.tsx and src/lib/domains.ts, the
-// latter through evidence.json). "Gut" is left off this list on purpose.
+// latter through evidence.json; for body, BODY_DOMAINS in
+// src/lib/body/constants.ts). "Gut" is left off this list on purpose.
 import ev from "../data/evidence.json";
 import { colourOf, type JourneyRow } from "../lib/journey-chart";
 
@@ -29,6 +32,7 @@ interface Props {
   bodyLabel: string;
   minNote: string;
   bodyNote: string;
+  bodyStepLabel: string;
   skipLabel: string;
   countLabel: string;
   todayText: string;
@@ -60,13 +64,24 @@ const mind = MIND.map((k) => {
   const s = sp.sliders.find((x) => x.key === k)!;
   return { ...toRow(row(k)), low: s.low, high: s.high, question: QUESTIONS[k] };
 });
-const body = sp.rows.filter((r) => r.area === "body" && r.key !== "gut").map(toRow);
+// What the app's evening body check-in says under each measure, and its scale ends.
+const BODY_ASKS: Record<string, { question: string; low: string; high: string }> = {
+  fatigue: { question: "Taking the day as a whole, how heavy did your body feel?", low: "Light", high: "Heavy all day" },
+  pain_mechanical: { question: "Specific places you could point to.", low: "None", high: "Severe" },
+  pain_widespread: { question: "Aching or burning all over, skin sore to touch.", low: "None", high: "Severe" },
+  joint_instability: { question: "Joints that feel loose or give way, and the work of holding yourself together.", low: "Steady", high: "Unstable" },
+  breathlessness: { question: "Air hunger, breathless on effort, or a tight chest.", low: "Easy", high: "Hard work" },
+  orthostatic: { question: "Lightheaded or greying out when you stand up, or your heart racing.", low: "None", high: "Severe" },
+  brain_fog: { question: "Woolly thinking, losing the thread, reaching for words.", low: "Clear", high: "Foggy" },
+  exhaustion: { question: "Right now, this evening, at the end of it.", low: "None", high: "Wrung out" },
+};
+const body = sp.rows.filter((r) => r.area === "body" && BODY_ASKS[r.key]).map((r) => ({ ...toRow(r), ...BODY_ASKS[r.key] }));
 // On to start with: what the sample tracks in mind, and the two body measures
 // in the picture above.
 const ON = new Set([...mind.filter((m) => m.values.length).map((m) => m.key), "orthostatic", "pain_widespread"]);
 
 const json = JSON.stringify({
-  mind, days: sp.dates.length, firstDate: sp.dates[0],
+  mind, body, days: sp.dates.length, firstDate: sp.dates[0],
   countLabel: p.countLabel, todayText: p.todayText, todayUntracked: p.todayUntracked,
 });
 const first = mind.find((m) => ON.has(m.key))!;
@@ -105,7 +120,7 @@ const first = mind.find((m) => ON.has(m.key))!;
     <!-- The question -->
     <div class="ot-card">
       <div class="ot-q" data-ot-q>
-        <p class="ot-measure"><i data-ot-dot style={`background:${colourOf(first)}`}></i><span data-ot-name>{first.label}</span></p>
+        <p class="ot-measure"><i data-ot-dot style={`background:${colourOf(first)}`}></i><span data-ot-name>{first.label}</span><span class="ot-when" data-ot-when hidden>{p.bodyStepLabel}</span></p>
         <p class="ot-question" data-ot-question>{first.question}</p>
         <div class="ot-scale" role="group" aria-labelledby="ot-h">
           {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => <button type="button" class={n === 0 ? "ot-n ot-zero" : "ot-n"} data-n={n} aria-pressed="false">{n}</button>)}
@@ -133,8 +148,8 @@ const first = mind.find((m) => ON.has(m.key))!;
 
       <p class="fine ot-private">{p.privacy}</p>
 
-      <!-- Read by the record journey: one answer per mind measure, hidden until given. -->
-      {mind.map((m) => <span data-slider hidden><input type="hidden" data-key={m.key} value="" /></span>)}
+      <!-- Read by the record journey: one answer per measure, hidden until given. -->
+      {[...mind, ...body].map((m) => <span data-slider hidden><input type="hidden" data-key={m.key} value="" /></span>)}
       <button type="button" data-save hidden tabindex="-1" aria-hidden="true"></button>
     </div>
   </div>
@@ -145,11 +160,11 @@ const first = mind.find((m) => ON.has(m.key))!;
 <script>
   import { buildChart, colourOf, type JourneyRow } from "../lib/journey-chart";
 
-  type Mind = JourneyRow & { low: string; high: string; question: string };
+  type Ask = JourneyRow & { low: string; high: string; question: string };
   const root = document.querySelector<HTMLElement>("[data-try]");
   const raw = document.getElementById("ot-data")?.textContent;
   if (root && raw) {
-    const data = JSON.parse(raw) as { mind: Mind[]; days: number; firstDate: string; countLabel: string; todayText: string; todayUntracked: string };
+    const data = JSON.parse(raw) as { mind: Ask[]; body: Ask[]; days: number; firstDate: string; countLabel: string; todayText: string; todayUntracked: string };
     const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
     const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-pick]")];
     const numbers = [...root.querySelectorAll<HTMLButtonElement>("[data-n]")];
@@ -168,9 +183,13 @@ const first = mind.find((m) => ON.has(m.key))!;
     const input = (key: string) => root.querySelector<HTMLInputElement>(`input[data-key="${key}"]`)!;
 
     const still = () => document.documentElement.getAttribute("data-theme") === "comfort" || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const picked = () => data.mind.filter((m) => chips.find((c) => c.dataset.pick === m.key)?.getAttribute("aria-pressed") === "true");
+    const when = $("[data-ot-when]");
+    const isOn = (m: Ask) => chips.find((c) => c.dataset.pick === m.key)?.getAttribute("aria-pressed") === "true";
+    const pickedMind = () => data.mind.filter(isOn);
+    // Mind first, then body, as the day runs in the app.
+    const picked = () => [...pickedMind(), ...data.body.filter(isOn)];
 
-    let order: Mind[] = [];
+    let order: Ask[] = [];
     let at = 0;
     let timer = 0;
     const answers = new Map<string, number>();
@@ -185,6 +204,7 @@ const first = mind.find((m) => ON.has(m.key))!;
       done.hidden = true;
       $("[data-ot-dot]").style.background = colourOf(m);
       $("[data-ot-name]").textContent = m.label;
+      when.hidden = m.area !== "body";
       $("[data-ot-question]").textContent = m.question;
       $("[data-ot-low]").textContent = m.low;
       $("[data-ot-high]").textContent = m.high;
@@ -218,7 +238,7 @@ const first = mind.find((m) => ON.has(m.key))!;
     function restart() {
       window.clearTimeout(timer);
       answers.clear();
-      for (const m of data.mind) {
+      for (const m of [...data.mind, ...data.body]) {
         const el = input(m.key);
         el.value = "";
         el.closest<HTMLElement>("[data-slider]")!.hidden = true;
@@ -255,13 +275,13 @@ const first = mind.find((m) => ON.has(m.key))!;
     chips.forEach((c) => c.addEventListener("click", () => {
       const on = c.getAttribute("aria-pressed") === "true";
       // The app asks for at least two mind measures.
-      if (on && c.dataset.area === "mind" && picked().length <= 2) {
+      if (on && c.dataset.area === "mind" && pickedMind().length <= 2) {
         note.innerHTML = noteMin;
         return;
       }
       c.setAttribute("aria-pressed", String(!on));
       note.innerHTML = noteBody;
-      if (c.dataset.area === "mind") restart();
+      restart();
     }));
 
     restart();
@@ -292,7 +312,9 @@ const first = mind.find((m) => ON.has(m.key))!;
   .ot-q, .ot-done { display: flex; flex-direction: column; gap: 16px; }
   .ot-q[hidden], .ot-done[hidden] { display: none; }
   .ot-measure { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }
-  .ot-measure i { width: 10px; height: 10px; border-radius: 50%; }
+  .ot-measure i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .ot-when { margin-left: auto; padding-left: 12px; font-size: 13px; text-align: right; }
+  .ot-when[hidden] { display: none; }
   .ot-question { font-family: var(--font-display); font-weight: 800; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); min-height: 2.2em; }
   .ot-scale { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
   /* As in the app: 0 has a row of its own above 1 to 10. */

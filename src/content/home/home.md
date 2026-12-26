@@ -27,7 +27,8 @@ oneTap:
   mindLabel: 'Mind (2 to 8), asked three times a day unless you change it'
   bodyLabel: 'Body (as many as you need, or none), asked once each evening'
   minNote: 'The app asks for at least two mind measures. Body is up to you.'
-  bodyNote: 'Body measures are their own check-in, once each evening, and sleep is asked once a day. Change the list any time in Settings.'
+  bodyNote: 'In the app, body measures are their own check-in, once each evening, and sleep is asked once a day. Here they follow the mind questions, so you can try both. Change the list any time in Settings.'
+  bodyStepLabel: Evening body check-in
   skipLabel: Skip this one
   countLabel: 'Question {i} of {n}'
   todayText: 'Today: {v}. Typical in the sample: {t}.'
