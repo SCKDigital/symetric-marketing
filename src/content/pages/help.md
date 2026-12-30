@@ -136,7 +136,7 @@ label: "Help"
 <p>For ten minutes after you finish one, Today shows Edit last check-in. After that it stays as you entered it. To remove a stretch of entries, delete that period in Settings. <a href="/your-data#taking-it-with-you-or-leaving">What deleting a period removes</a>.</p>
 </details>
 
-<details class="help-q" id="support-now"><summary>Where’s Support now in the app?</summary>
+<details class="help-q" id="support-now"><summary>Where’s “Get support now” in the app?</summary>
 <p>In Settings, and at the foot of every mind check-in. It lists helplines you can call straight from the app. Nothing in the app ever opens it for you because of a score. The same helplines are on <a href="/urgent-help">urgent help</a>.</p>
 </details>
 
